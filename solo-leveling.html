@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLO LEVELING - ANIME X STUDIO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#050610;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+
+header{
+ background:#080b1c;
+ padding:22px;
+ text-align:center;
+ border-bottom:2px solid #713cff;
+ box-shadow:0 0 25px #5522ff55;
+}
+
+header h1{
+ margin:0;
+ color:#a98aff;
+ letter-spacing:4px;
+ text-shadow:0 0 15px #793dff;
+}
+
+header p{color:#aaa}
+
+.back{
+ display:inline-block;
+ margin:20px;
+ color:#a98aff;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.hero{
+ min-height:520px;
+ padding:50px 7%;
+ display:flex;
+ align-items:center;
+ gap:40px;
+ flex-wrap:wrap;
+ background:
+ linear-gradient(90deg,#050610 15%,#08091b99 65%,#050610),
+ url("https://sololeveling-anime.net/assets/img/top/visual2.jpg")
+ center/cover;
+}
+
+.poster{
+ width:270px;
+ height:380px;
+ flex-shrink:0;
+ border-radius:15px;
+ background:url("https://sololeveling-anime.net/assets/img/top/visual2.jpg")
+ center/cover;
+ border:2px solid #804bff;
+ box-shadow:0 0 25px #753cff,0 0 65px #401aff55;
+ animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+ from{box-shadow:0 0 15px #713cff}
+ to{box-shadow:0 0 45px #a855ff,0 0 85px #3b55ff}
+}
+
+.details{flex:1;min-width:270px}
+
+.details h2{
+ font-size:45px;
+ color:#b99aff;
+ text-shadow:0 0 20px #773bff;
+ margin:10px 0;
+}
+
+.details p{
+ color:#ccc;
+ line-height:1.7;
+}
+
+.tag{
+ display:inline-block;
+ background:#17112f;
+ border:1px solid #713cff;
+ color:#c7b0ff;
+ padding:8px 14px;
+ border-radius:20px;
+ margin:4px;
+ font-size:13px;
+}
+
+.story,.season-area,.player-box,.character{
+ max-width:1100px;
+ margin:30px auto;
+ padding:25px;
+}
+
+.story{
+ background:#101326;
+ border-left:4px solid #814cff;
+ border-radius:12px;
+}
+
+h2.section-title{
+ color:#b99aff;
+ text-shadow:0 0 12px #713cff;
+}
+
+.story p{
+ color:#ccc;
+ line-height:1.9;
+}
+
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:20px 0;
+}
+
+.toolbar input,.toolbar select{
+ background:#11152b;
+ color:white;
+ border:1px solid #713cff;
+ border-radius:8px;
+ padding:13px;
+ flex:1;
+ min-width:180px;
+ outline:none;
+}
+
+.season{
+ background:#101326;
+ border:1px solid #47317d;
+ border-radius:12px;
+ margin:18px 0;
+ overflow:hidden;
+}
+
+.season-head{
+ width:100%;
+ padding:20px;
+ background:linear-gradient(90deg,#201342,#101326);
+ color:#c5a9ff;
+ border:0;
+ text-align:left;
+ font-size:19px;
+ font-weight:bold;
+ cursor:pointer;
+ display:flex;
+ justify-content:space-between;
+}
+
+.episodes{
+ display:none;
+ padding:15px;
+}
+
+.episodes.show{display:block}
+
+.episode{
+ background:#171b32;
+ padding:17px;
+ margin:13px 0;
+ border-radius:10px;
+ border-left:3px solid #824dff;
+ transition:.3s;
+}
+
+.episode:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 18px #713cff55;
+}
+
+.episode h3{color:#d2c0ff}
+
+.episode p{
+ color:#bbb;
+ font-size:14px;
+ line-height:1.6;
+}
+
+.status{
+ color:#9e83ff;
+ font-size:12px;
+ margin:8px 0;
+}
+
+.watch{
+ background:linear-gradient(90deg,#6935e9,#2458ff);
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+ box-shadow:0 0 12px #713cff66;
+}
+
+.watch:hover{
+ box-shadow:0 0 25px #884dff;
+ transform:scale(1.04);
+}
+
+.player-box{
+ background:#101326;
+ border:1px solid #5536a0;
+ border-radius:15px;
+}
+
+video{
+ width:100%;
+ max-height:550px;
+ background:#000;
+ border-radius:10px;
+}
+
+#nowPlaying{color:#c5b3ff}
+
+.character-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+}
+
+.stat{
+ background:#141831;
+ border:1px solid #533a91;
+ padding:18px;
+ border-radius:10px;
+ text-align:center;
+}
+
+.stat h3{color:#b99aff}
+.stat p{color:#ccc}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+ background:#080b18;
+ border-top:1px solid #35205c;
+ margin-top:40px;
+}
+
+@media(max-width:650px){
+ .hero{justify-content:center;text-align:center;padding:30px 18px}
+ .poster{width:220px;height:310px}
+ .details h2{font-size:32px}
+ .story,.season-area,.player-box,.character{margin:15px;padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ANIME X STUDIO</h1>
+<p>ENTER THE SHADOW WORLD</p>
+</header>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<section class="hero">
+
+<div class="poster"></div>
+
+<div class="details">
+<h2>SOLO LEVELING</h2>
+
+<span class="tag">Action</span>
+<span class="tag">Fantasy</span>
+<span class="tag">Adventure</span>
+<span class="tag">Supernatural</span>
+
+<p><b>Japanese:</b> 俺だけレベルアップな件</p>
+<p><b>Alternative:</b> Ore dake Level Up na Ken</p>
+<p><b>Main Character:</b> Sung Jinwoo</p>
+<p><b>Studio:</b> A-1 Pictures</p>
+<p><b>Seasons:</b> 2</p>
+<p><b>Season 1:</b> 12 Episodes</p>
+<p><b>Season 2:</b> 13 Episodes</p>
+<p><b>Status:</b> Season 2 Completed</p>
+
+</div>
+</section>
+
+<section class="story">
+<h2 class="section-title">ANIME STORY</h2>
+
+<p>
+In a world where mysterious gates connect Earth to dangerous
+dungeons, hunters fight terrifying monsters to protect humanity.
+</p>
+
+<p>
+Sung Jinwoo is known as the weakest hunter of all mankind.
+During a dangerous dungeon raid, he encounters a mysterious
+System that gives him the unique ability to level up.
+</p>
+
+<p>
+With every battle, Jinwoo becomes stronger, unlocking incredible
+powers and building his own shadow army. His journey takes him
+from the weakest hunter to one of the most powerful beings in
+the world.
+</p>
+</section>
+
+<section class="character">
+<h2 class="section-title">SHADOW MONARCH - JINWOO STATS</h2>
+
+<div class="character-grid">
+<div class="stat">
+<h3>NAME</h3>
+<p>Sung Jinwoo</p>
+</div>
+
+<div class="stat">
+<h3>CLASS</h3>
+<p>Shadow Monarch</p>
+</div>
+
+<div class="stat">
+<h3>POWER</h3>
+<p>Shadow Extraction</p>
+</div>
+
+<div class="stat">
+<h3>ABILITY</h3>
+<p>Level Up System</p>
+</div>
+
+<div class="stat">
+<h3>SHADOW ARMY</h3>
+<p>Igris, Beru, Bellion</p>
+</div>
+</div>
+</section>
+
+<section class="season-area">
+
+<h2 class="section-title">ALL SEASONS & EPISODES</h2>
+
+<p style="color:#aaa">
+Search episodes or choose a season.
+</p>
+
+<div class="toolbar">
+<input type="search" id="searchBox"
+placeholder="Search episode...">
+
+<select id="seasonFilter">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+<option value="2">Season 2</option>
+</select>
+</div>
+
+<div id="seasonList"></div>
+
+</section>
+
+<section class="player-box" id="playerSection">
+
+<h2 class="section-title">▶ WATCH SOLO LEVELING</h2>
+
+<p id="nowPlaying">Select an episode and press Watch Now.</p>
+
+<video id="videoPlayer" controls playsinline>
+Your browser does not support video playback.
+</video>
+
+</section>
+
+<footer>
+ANIME X STUDIO © 2026 | ALL RIGHTS RESERVED
+</footer>
+
+<script>
+
+const seasons = [
+{
+number:1,
+name:"Solo Leveling - Season 1",
+episodes:[
+["I'm Used to It",
+"Sung Jinwoo enters a dangerous dungeon raid and faces a terrifying discovery."],
+["If I Had One More Chance",
+"Jinwoo encounters a mysterious System that changes his life."],
+["It's Like a Game",
+"Jinwoo begins his unusual journey of leveling up."],
+["I've Gotta Get Stronger",
+"Jinwoo trains and discovers the power of his new abilities."],
+["A Pretty Good Deal",
+"Jinwoo takes on a dangerous challenge."],
+["The Real Hunt Begins",
+"His strength continues to grow as new threats appear."],
+["Let's See How Far I Can Go",
+"Jinwoo pushes his limits in a dangerous dungeon."],
+["This Is Frustrating",
+"Jinwoo faces new enemies and difficult decisions."],
+["You've Been Hiding Your Skills",
+"His growing power begins attracting attention."],
+["What Is This, a Picnic?",
+"Jinwoo enters another dangerous battle."],
+["A Knight Who Defends an Empty Throne",
+"A powerful enemy stands in Jinwoo's way."],
+["Arise",
+"Jinwoo faces the final challenge of the season."]
+]
+},
+{
+number:2,
+name:"Solo Leveling - Season 2: Arise from the Shadow",
+episodes:[
+["You Aren't E-Rank, Are You",
+"Jinwoo's strength surprises those around him."],
+["I Suppose You Aren't Aware",
+"A new challenge tests Jinwoo's abilities."],
+["Still a Long Way to Go",
+"Jinwoo continues his journey toward greater power."],
+["I Need to Stop Faking",
+"Jinwoo takes another step toward revealing his true strength."],
+["This Is What We're Trained to Do",
+"An intense battle pushes the hunters to their limits."],
+["Don't Look Down on My Guys",
+"Jinwoo protects those fighting alongside him."],
+["The 10th S-Rank Hunter",
+"Powerful hunters become involved in the unfolding events."],
+["Looking Up Was Tiring Me Out",
+"Jinwoo confronts an increasingly dangerous situation."],
+["It Was All Worth It",
+"A major battle changes everything."],
+["We Need a Hero",
+"The hunters face a serious threat."],
+["It's Going to Get Even More Intense",
+"Jinwoo prepares for a major confrontation."],
+["Are You the King of Humans",
+"A powerful enemy challenges Jinwoo."],
+["On to the Next Target",
+"The season reaches an explosive conclusion."]
+]
+}
+];
+
+const seasonList=document.getElementById("seasonList");
+
+function renderSeasons(){
+
+seasonList.innerHTML="";
+
+const search=document.getElementById("searchBox").value.toLowerCase();
+const filter=document.getElementById("seasonFilter").value;
+
+seasons.forEach(seasonData=>{
+
+if(filter!=="all" && filter!=seasonData.number)return;
+
+const season=document.createElement("div");
+season.className="season";
+
+const head=document.createElement("button");
+head.className="season-head";
+
+head.innerHTML=
+`<span>${seasonData.name} - ${seasonData.episodes.length} Episodes</span>
+<span>＋</span>`;
+
+const episodeBox=document.createElement("div");
+episodeBox.className="episodes";
+
+head.addEventListener("click",()=>{
+const open=episodeBox.classList.toggle("show");
+head.querySelector("span:last-child").textContent=open?"−":"＋";
+});
+
+seasonData.episodes.forEach((item,index)=>{
+
+const number=index+1;
+const title=`Episode ${number}: ${item[0]}`;
+
+if(!title.toLowerCase().includes(search) &&
+!item[1].toLowerCase().includes(search))return;
+
+const card=document.createElement("div");
+card.className="episode";
+
+const h3=document.createElement("h3");
+h3.textContent=title;
+
+const status=document.createElement("div");
+status.className="status";
+status.textContent="● Episode";
+
+const desc=document.createElement("p");
+desc.textContent=item[1];
+
+const btn=document.createElement("button");
+btn.className="watch";
+btn.textContent="▶ Watch Now";
+
+btn.addEventListener("click",()=>{
+playEpisode(seasonData.number,number);
+});
+
+card.append(h3,status,desc,btn);
+episodeBox.appendChild(card);
+
+});
+
+if(episodeBox.children.length===0)return;
+
+season.append(head,episodeBox);
+seasonList.appendChild(season);
+
+});
+
+}
+
+function playEpisode(season,episode){
+
+const video=document.getElementById("videoPlayer");
+const player=document.getElementById("playerSection");
+
+const path=
+`videos/solo-leveling/season-${season}/episode-${episode}.mp4`;
+
+document.getElementById("nowPlaying").textContent=
+`SOLO LEVELING - Season ${season} Episode ${episode}`;
+
+video.src=path;
+video.load();
+
+player.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+video.play().catch(()=>{
+alert(
+"Video file nahi mili!\n\nCheck karo ke file yahan mojood hai:\n"+path
+);
+});
+
+}
+
+document.getElementById("searchBox")
+.addEventListener("input",renderSeasons);
+
+document.getElementById("seasonFilter")
+.addEventListener("change",renderSeasons);
+
+renderSeasons();
+
+</script>
+
+</body>
+</html>
