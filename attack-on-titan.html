@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATTACK ON TITAN - ANIME X STUDIO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080910;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:22px;
+ background:#151522;
+ border-bottom:2px solid #b23b39;
+}
+header h1{color:#e66b62;letter-spacing:3px}
+.back{
+ display:inline-block;margin:20px;
+ color:#ff8580;text-decoration:none
+}
+.hero{
+ display:flex;gap:30px;align-items:center;
+ flex-wrap:wrap;padding:45px 7%;
+ background:linear-gradient(90deg,#080910,#17121b,#080910);
+}
+.poster{
+ width:260px;height:360px;border-radius:12px;
+ background:url("https://cdn.myanimelist.net/images/anime/10/47347.jpg") center/cover;
+ box-shadow:0 0 30px #c23d38;
+}
+.details{flex:1;min-width:260px}
+.details h2{font-size:40px;color:#ff7770}
+.details p{color:#ccc;line-height:1.7}
+.tag{
+ display:inline-block;padding:8px 13px;
+ background:#301d24;border:1px solid #a63d3d;
+ color:#ffaaa4;border-radius:20px;margin:4px;
+ font-size:13px;
+}
+.story,.season-area,.player-box,.character{
+ max-width:1100px;margin:25px auto;padding:22px;
+}
+.story,.player-box{
+ background:#171724;border-radius:12px;
+ border-left:4px solid #c34a43;
+}
+h2.section-title{color:#ff827a}
+.story p{color:#ccc;line-height:1.8}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.toolbar input,.toolbar select{
+ flex:1;min-width:180px;padding:13px;
+ background:#151522;color:white;
+ border:1px solid #a94340;border-radius:8px;
+}
+.season{
+ background:#171724;border:1px solid #603333;
+ border-radius:10px;margin:15px 0;overflow:hidden;
+}
+.season-head{
+ width:100%;padding:18px;
+ background:#2b1b20;color:#ff9990;
+ border:0;text-align:left;font-size:18px;
+ font-weight:bold;cursor:pointer;
+ display:flex;justify-content:space-between;
+}
+.episodes{display:none;padding:15px}
+.episodes.show{display:block}
+.episode{
+ background:#222231;padding:16px;
+ margin:12px 0;border-radius:9px;
+ border-left:3px solid #d74c45;
+}
+.episode h3{color:#ffaaa3}
+.episode p{color:#bbb;line-height:1.6}
+.status{color:#ff8178;font-size:12px;margin:8px 0}
+.watch{
+ background:#b83d39;color:white;border:0;
+ padding:11px 18px;border-radius:7px;
+ font-weight:bold;cursor:pointer;
+}
+.watch:hover{background:#ed625a}
+video{width:100%;max-height:550px;background:black;border-radius:10px}
+.character-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;
+}
+.stat{
+ background:#171724;border:1px solid #613c3c;
+ padding:17px;text-align:center;border-radius:10px;
+}
+.stat h3{color:#ff8981}
+footer{text-align:center;padding:25px;background:#11111c;color:#777}
+@media(max-width:600px){
+ .hero{justify-content:center;text-align:center}
+ .poster{width:210px;height:290px}
+ .details h2{font-size:30px}
+ .story,.season-area,.player-box,.character{margin:15px;padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ANIME X STUDIO</h1>
+<p>THE WORLD OF TITANS</p>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<section class="hero">
+<div class="poster"></div>
+<div class="details">
+<h2>ATTACK ON TITAN</h2>
+<span class="tag">Action</span>
+<span class="tag">Dark Fantasy</span>
+<span class="tag">Drama</span>
+<span class="tag">Adventure</span>
+
+<p><b>Japanese:</b> Shingeki no Kyojin</p>
+<p><b>Main Character:</b> Eren Yeager</p>
+<p><b>Other Characters:</b> Mikasa, Armin, Levi</p>
+<p><b>Studio:</b> Wit Studio / MAPPA</p>
+<p><b>Seasons:</b> 4</p>
+<p><b>Episodes:</b> 94 TV episodes</p>
+<p><b>Status:</b> Completed</p>
+</div>
+</section>
+
+<section class="story">
+<h2 class="section-title">ANIME STORY</h2>
+<p>
+Humanity lives behind enormous walls to protect itself from
+giant creatures known as Titans. When the walls are breached,
+Eren Yeager watches his world fall apart.
+</p>
+<p>
+Determined to destroy every Titan, Eren joins the Survey Corps
+alongside Mikasa Ackerman and Armin Arlert.
+</p>
+<p>
+Their journey reveals secrets about the Titans, humanity,
+freedom and the true history of their world.
+</p>
+</section>
+
+<section class="character">
+<h2 class="section-title">MAIN CHARACTERS</h2>
+<div class="character-grid">
+<div class="stat"><h3>EREN YEAGER</h3><p>Attack Titan</p></div>
+<div class="stat"><h3>MIKASA</h3><p>Elite Soldier</p></div>
+<div class="stat"><h3>ARMIN</h3><p>Colossal Titan</p></div>
+<div class="stat"><h3>LEVI</h3><p>Humanity's Strongest</p></div>
+</div>
+</section>
+
+<section class="season-area">
+<h2 class="section-title">ALL SEASONS & EPISODES</h2>
+
+<div class="toolbar">
+<input id="searchBox" placeholder="Search episode..." type="search">
+<select id="seasonFilter">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+<option value="2">Season 2</option>
+<option value="3">Season 3</option>
+<option value="4">Season 4</option>
+</select>
+</div>
+
+<div id="seasonList"></div>
+</section>
+
+<section class="player-box" id="playerSection">
+<h2 class="section-title">▶ WATCH ATTACK ON TITAN</h2>
+<p id="nowPlaying">Select an episode to watch.</p>
+<video id="videoPlayer" controls playsinline>
+Your browser does not support video playback.
+</video>
+</section>
+
+<footer>ANIME X STUDIO © 2026</footer>
+
+<script>
+
+const seasons=[
+{
+number:1,
+name:"Season 1",
+episodes:[
+["To You, in 2000 Years","The fall of Wall Maria changes Eren's life forever."],
+["That Day","Humanity struggles to survive after the Titan invasion."],
+["A Dim Light Amid Despair","The survivors face the harsh reality of war."],
+["The Night of the Closing Ceremony","Eren begins military training."],
+["First Battle","The cadets encounter their first major battle."],
+["The World the Girl Saw","Mikasa's past and determination are revealed."],
+["Small Blade","The battle for humanity becomes more desperate."],
+["I Can Hear His Heartbeat","The mystery surrounding Eren deepens."],
+["Whereabouts of His Left Arm","The military investigates Eren's strange powers."],
+["Response","The fate of Eren is debated."],
+["Idol","The Survey Corps prepares for a new mission."],
+["Wound","Eren struggles with his Titan abilities."],
+["Primal Desire","Humanity fights to reclaim its future."],
+["Can't Look Into His Eyes Yet","The struggle inside the walls continues."],
+["Special Operations Squad","Eren joins a special squad."],
+["What Needs to Be Done Now","The Survey Corps prepares for an expedition."],
+["Female Titan","A mysterious Titan threatens the mission."],
+["Forest of Giant Trees","The expedition faces a dangerous enemy."],
+["Bite","The Female Titan's identity becomes a mystery."],
+["Erwin Smith","The Survey Corps makes a risky decision."],
+["Erwin Smith: 57th Expedition","The truth begins to emerge."],
+["Defeated","The battle reaches a turning point."],
+["Smile","Secrets and sacrifices change everything."],
+["Mercy","The season's conflict reaches its conclusion."]
+]
+},
+{
+number:2,
+name:"Season 2",
+episodes:[
+["Beast Titan","A strange new Titan appears."],
+["I'm Home","The walls face another mysterious threat."],
+["Southwestward","The soldiers investigate a dangerous discovery."],
+["Soldier","A desperate struggle for survival begins."],
+["Historia","The past of an important character is explored."],
+["Warrior","A shocking revelation changes everything."],
+["Close Combat","The battle between Titans intensifies."],
+["The Hunters","The Survey Corps searches for answers."],
+["Opening","The mystery surrounding the Titans deepens."],
+["Children","Secrets about the world are revealed."],
+["Charge","The soldiers prepare for a final confrontation."],
+["Scream","The battle reaches an emotional climax."]
+]
+},
+{
+number:3,
+name:"Season 3",
+episodes:[
+["Smoke Signal","The Survey Corps faces a new enemy."],
+["Pain","Political secrets threaten humanity."],
+["Old Story","The truth about the royal family emerges."],
+["Trust","A dangerous confrontation begins."],
+["Reply","The soldiers fight for their future."],
+["Sin","The mystery of the Reiss family deepens."],
+["Wish","A difficult decision must be made."],
+["Outside the Walls of Orvud District","Humanity prepares for battle."],
+["Ruler of the Walls","The battle for the throne reaches its climax."],
+["Friends","The soldiers move toward a new mission."],
+["Bystander","The past of a key character is revealed."],
+["Night of the Battle to Retake the Wall","The operation begins."],
+["The Town Where Everything Began","The Survey Corps returns to Shiganshina."],
+["Thunder Spears","A dangerous battle unfolds."],
+["Descent","The Titans attack."],
+["Perfect Game","The battle becomes desperate."],
+["Hero","Humanity faces an impossible choice."],
+["Midnight Sun","A painful decision must be made."],
+["The Basement","The truth about the world is discovered."],
+["That Day","The history of the Titans is revealed."]
+]
+},
+{
+number:4,
+name:"Season 4 - The Final Season",
+episodes:[
+["The Other Side of the Sea","A new perspective on the world is introduced."],
+["Midnight Train","War continues beyond the island."],
+["The Door of Hope","A character's painful past is explored."],
+["From One Hand to Another","Plans and loyalties begin to change."],
+["Declaration of War","A dramatic confrontation begins."],
+["The War Hammer Titan","A powerful new Titan appears."],
+["Assault","The battle for freedom intensifies."],
+["Assassin's Bullet","The consequences of war unfold."],
+["Brave Volunteers","The island's future becomes uncertain."],
+["A Sound Argument","New alliances are formed."],
+["Deceiver","The truth becomes harder to distinguish."],
+["Guides","The characters face difficult choices."],
+["Children of the Forest","Conflicts between generations emerge."],
+["Savagery","The situation becomes increasingly violent."],
+["Sole Salvation","A dangerous plan takes shape."],
+["Above and Below","The battle reaches new heights."],
+["Judgment","The final conflict approaches."],
+["Sneak Attack","A new assault begins."],
+["Two Brothers","A crucial confrontation takes place."],
+["Memories of the Future","The past and future become connected."],
+["From You, 2000 Years Ago","The origin of a mysterious power is revealed."],
+["Thaw","The world faces a devastating threat."],
+["Sunset","The survivors confront the consequences."],
+["Pride","The final struggle continues."],
+["Night of the End","The remaining fighters prepare."],
+["The Dawn of Humanity","The truth behind the conflict emerges."],
+["Traitor","Old friends face each other."],
+["The Rumbling","The world confronts an unprecedented disaster."],
+["The Final Chapters Special 1","The final battle moves forward."],
+["The Final Chapters Special 2","The story reaches its conclusion."]
+]
+}
+];
+
+function renderSeasons(){
+const list=document.getElementById("seasonList");
+list.innerHTML="";
+const search=document.getElementById("searchBox").value.toLowerCase();
+const filter=document.getElementById("seasonFilter").value;
+
+seasons.forEach(s=>{
+if(filter!=="all" && filter!=s.number)return;
+
+const season=document.createElement("div");
+season.className="season";
+
+const head=document.createElement("button");
+head.className="season-head";
+head.innerHTML=`<span>${s.name} - ${s.episodes.length} Episodes</span><span>＋</span>`;
+
+const box=document.createElement("div");
+box.className="episodes";
+
+head.onclick=()=>{
+const open=box.classList.toggle("show");
+head.querySelector("span:last-child").textContent=open?"−":"＋";
+};
+
+s.episodes.forEach((ep,i)=>{
+const n=i+1;
+if(!(`Episode ${n} ${ep[0]} ${ep[1]}`).toLowerCase().includes(search))return;
+
+const card=document.createElement("div");
+card.className="episode";
+
+const h=document.createElement("h3");
+h.textContent=`Episode ${n}: ${ep[0]}`;
+
+const status=document.createElement("div");
+status.className="status";
+status.textContent="● Episode";
+
+const p=document.createElement("p");
+p.textContent=ep[1];
+
+const btn=document.createElement("button");
+btn.className="watch";
+btn.textContent="▶ Watch Now";
+btn.onclick=()=>playEpisode(s.number,n);
+
+card.append(h,status,p,btn);
+box.appendChild(card);
+});
+
+if(box.children.length===0)return;
+season.append(head,box);
+list.appendChild(season);
+});
+}
+
+function playEpisode(season,episode){
+const video=document.getElementById("videoPlayer");
+const path=`videos/attack-on-titan/season-${season}/episode-${episode}.mp4`;
+
+document.getElementById("nowPlaying").textContent=
+`ATTACK ON TITAN - Season ${season} Episode ${episode}`;
+
+video.src=path;
+video.load();
+
+document.getElementById("playerSection").scrollIntoView({
+behavior:"smooth"
+});
+
+video.play().catch(()=>{
+alert("Video file nahi mili!\nCheck karo:\n"+path);
+});
+}
+
+document.getElementById("searchBox").addEventListener("input",renderSeasons);
+document.getElementById("seasonFilter").addEventListener("change",renderSeasons);
+
+renderSeasons();
+
+</script>
+</body>
+</html>

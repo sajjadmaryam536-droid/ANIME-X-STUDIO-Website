@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK TORCH | Anime X Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#0b111c;border-bottom:1px solid #318bff55}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#56aaff}
+.home{border:1px solid #56aaff;padding:10px 17px;border-radius:25px}
+.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 45%,#1261a655,transparent 36%),linear-gradient(110deg,#070b12,#0b1b32)}
+.hero:after{content:"影";position:absolute;right:12%;font-size:370px;color:#58aaff18}
+.content{position:relative;z-index:2;max-width:650px}
+.tag{color:#83c6ff;border:1px solid #56aaff;padding:9px 15px;border-radius:25px;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(60px,10vw,110px);line-height:.9;margin:27px 0;text-shadow:0 0 30px #168fff66}
+h1 span{color:#56aaff}
+.hero p,.sub{color:#b4c6dc;line-height:1.8;margin:20px 0}
+.btn{display:inline-block;padding:14px 22px;background:#1685e9;color:white;border-radius:5px;font-weight:bold;margin:8px 8px 0 0}
+.outline{background:transparent;border:1px solid #56aaff}
+section{padding:60px 8%}
+h2{font-size:30px;margin-bottom:12px}
+h2 span{color:#56aaff}
+.story,.card,.episode,.player{background:#101a29;border:1px solid #234c77;border-radius:10px;padding:23px}
+.story{color:#c0d0e2;line-height:1.9}
+.info,.characters,.episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.card small{display:block;color:#92a8c2;margin-bottom:9px}
+.card strong{color:#81c3ff}
+.characters .card p{font-size:13px;color:#b4c6dc;line-height:1.6;margin-top:9px}
+.dark{background:#0b111c}
+.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+input,select{padding:13px;background:#111e30;border:1px solid #32649b;color:white;border-radius:5px}
+input{flex:1;min-width:190px}
+.episode{padding:18px}
+.episode small{color:#69b7ff}
+.episode h3{margin:12px 0}
+.episode p{color:#b4c6dc;font-size:13px;line-height:1.6}
+button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;background:#1685e9;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#55b1ff}
+.player h3{color:#69b7ff;margin-bottom:15px}
+video{width:100%;background:#000;border-radius:6px}
+.note{color:#92a8c2;font-size:13px;line-height:1.6;margin-top:12px}
+footer{text-align:center;background:#04070c;padding:27px;color:#8396aa;font-size:13px}
+footer strong{color:#56aaff}
+@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%}.hero:after{right:-50px}.info,.characters,.episodes{grid-template-columns:1fr 1fr}}
+@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">ANIME X STUDIO</a>
+<a class="home" href="index.html">⌂ Home</a>
+</header>
+
+<div class="hero">
+<div class="content">
+<div class="tag">ACTION • SUPERNATURAL • NINJA</div>
+<h1>BLACK<br><span>TORCH</span></h1>
+<p>A young man with a special ability to communicate with animals encounters a mysterious black cat. An extraordinary supernatural journey begins as hidden powers and dangerous spirits enter his life.</p>
+<a class="btn" href="#episodes">▶ Explore Episodes</a>
+<a class="btn outline" href="#details">View Details</a>
+</div>
+</div>
+
+<section id="details">
+<h2>About <span>Black Torch</span></h2>
+<p class="sub">A supernatural action story filled with ninja powers and mysterious spirits.</p>
+<div class="story">Jiro Azuma has an unusual connection with animals and comes from a family with a ninja heritage. His encounter with a mysterious black cat named Rago draws him into a hidden world of supernatural beings and dangerous battles.</div>
+<div class="info">
+<div class="card"><small>GENRE</small><strong>Action / Supernatural</strong></div>
+<div class="card"><small>MAIN CHARACTER</small><strong>Jiro Azuma</strong></div>
+<div class="card"><small>KEY COMPANION</small><strong>Rago</strong></div>
+</div>
+</section>
+
+<section class="dark">
+<h2>Main <span>Characters</span></h2>
+<p class="sub">Discover the people and spirits of Black Torch.</p>
+<div class="characters">
+<div class="card"><h3>🐈‍⬛ Jiro Azuma</h3><p>A young man with a remarkable ability to communicate with animals.</p></div>
+<div class="card"><h3>🌑 Rago</h3><p>A mysterious black cat with a powerful supernatural identity.</p></div>
+<div class="card"><h3>⚔️ Ninja Legacy</h3><p>A hidden family heritage connected to combat and special abilities.</p></div>
+</div>
+</section>
+
+<section id="episodes">
+<h2>Episode <span>Library</span></h2>
+<p class="sub">Demo episode entries. Replace these with confirmed adaptation episodes when available.</p>
+<div class="controls">
+<input id="search" placeholder="Search episode...">
+<select id="season"><option value="all">All Seasons</option><option value="1">Season 1</option></select>
+</div>
+<div class="episodes" id="grid"></div>
+</section>
+
+<section id="watch">
+<h2>Watch <span>Now</span></h2>
+<p class="sub">Choose an episode to load your video.</p>
+<div class="player">
+<h3 id="playerTitle">BLACK TORCH — Select an Episode</h3>
+<video id="video" controls playsinline></video>
+<p class="note">Add your legally obtained MP4 videos to the matching folders.</p>
+</div>
+</section>
+
+<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+
+<script>
+const episodes=Array.from({length:12},(_,i)=>({number:i+1,title:"Demo Episode "+(i+1)}));
+const grid=document.getElementById("grid");
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+grid.innerHTML="";
+const found=episodes.filter(e=>e.title.toLowerCase().includes(q)||String(e.number).includes(q));
+if(!found.length){grid.innerHTML="<p>No episodes found.</p>";return}
+found.forEach(e=>{
+const d=document.createElement("div");
+d.className="episode";
+d.innerHTML=`<small>SEASON 1 • EPISODE ${e.number}</small><h3>${e.title}</h3><p>Black Torch demo episode entry.</p><button>▶ WATCH NOW</button>`;
+d.querySelector("button").onclick=()=>play(e);
+grid.appendChild(d);
+});
+}
+function play(e){
+const v=document.getElementById("video");
+document.getElementById("playerTitle").textContent="BLACK TORCH — Episode "+e.number;
+v.src=`videos/black-torch/season-1/episode-${e.number}.mp4`;
+v.load();
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+v.play().catch(()=>{});
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

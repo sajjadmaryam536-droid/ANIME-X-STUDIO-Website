@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLEACH | Anime X Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --orange:#ff6a21;
+ --blue:#39baff;
+ --dark:#08090e;
+ --panel:#14151d;
+}
+body{background:var(--dark);color:#fff;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+
+header{
+ height:75px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#08090ef5;
+ border-bottom:1px solid #ff6a2155;position:sticky;top:0;z-index:10
+}
+.logo{font-size:24px;font-weight:900;color:var(--orange);letter-spacing:2px}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:var(--orange)}
+
+.hero{
+ min-height:680px;display:flex;align-items:center;padding:70px 8%;
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,#08090ef5 5%,#08090ecb 48%,#08090e30),
+ linear-gradient(0deg,#08090e,transparent 35%),
+ url("https://cdn.myanimelist.net/images/anime/3/40451.jpg") center/cover;
+}
+.hero:before{
+ content:"";position:absolute;width:450px;height:450px;
+ right:7%;top:100px;border:2px solid #ff6a2177;
+ border-radius:50%;box-shadow:0 0 65px #ff6a2144,inset 0 0 65px #ff6a2122;
+ animation:spin 20s linear infinite;
+}
+.hero:after{
+ content:"";position:absolute;width:300px;height:300px;
+ right:13%;top:175px;border:1px dashed #39baff99;
+ border-radius:50%;animation:spin 13s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-content{max-width:680px;position:relative;z-index:2}
+.tag{color:var(--orange);letter-spacing:5px;font-size:13px;font-weight:bold}
+h1{
+ font-size:clamp(65px,11vw,125px);line-height:.95;
+ margin:25px 0;color:#fff;
+ text-shadow:0 0 35px #ff6a2166;
+}
+h1 span{color:var(--orange)}
+.hero p{color:#d0d0d0;line-height:1.9;max-width:590px;font-size:16px}
+.buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 25px;text-decoration:none;border-radius:4px;font-weight:bold;transition:.3s}
+.primary{background:var(--orange);color:#111}
+.secondary{border:1px solid var(--orange);color:var(--orange)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #ff6a2166}
+
+.section{padding:75px 8%}
+.section-title{
+ font-size:30px;margin-bottom:30px;
+ border-left:4px solid var(--orange);padding-left:15px
+}
+.about{
+ background:var(--panel);border:1px solid #ffffff12;
+ padding:30px;border-radius:12px;color:#c7c7c7;line-height:1.9
+}
+.about strong{color:var(--orange)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.card{
+ background:var(--panel);border:1px solid #ffffff12;
+ padding:25px;border-radius:10px;transition:.3s
+}
+.card:hover{
+ transform:translateY(-7px);border-color:var(--orange);
+ box-shadow:0 10px 30px #ff6a211a
+}
+.symbol{font-size:40px;margin-bottom:15px}
+.card h3{color:var(--orange);margin-bottom:10px}
+.card p{color:#aaa;font-size:14px;line-height:1.7}
+
+.arc-box{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px
+}
+.arc{
+ padding:22px;background:linear-gradient(135deg,#191b24,#101116);
+ border:1px solid #ff6a2144;border-radius:9px
+}
+.arc h3{color:var(--orange);margin-bottom:8px}
+.arc p{color:#aaa;font-size:13px;line-height:1.6}
+
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input,select{
+ background:#151720;color:white;border:1px solid #444;padding:13px;
+ border-radius:5px;outline:none
+}
+input{flex:1;min-width:200px}
+select{min-width:160px}
+.episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.episode{
+ background:var(--panel);padding:20px;border:1px solid #ffffff12;border-radius:8px
+}
+.episode h3{font-size:16px;margin-bottom:9px}
+.episode p{font-size:13px;color:#999;margin-bottom:15px}
+.episode button{
+ background:var(--orange);color:#111;border:0;border-radius:4px;
+ padding:10px 15px;font-weight:bold;cursor:pointer
+}
+.episode button:hover{background:white}
+
+.player-box{
+ background:var(--panel);border:1px solid #ff6a2155;padding:25px;border-radius:12px
+}
+video{width:100%;max-height:550px;background:#000;border-radius:8px;margin-top:15px}
+#nowPlaying{color:var(--orange);margin-top:12px}
+.note{color:#999;font-size:13px;line-height:1.7;margin-top:15px}
+footer{
+ text-align:center;padding:30px;background:#050609;
+ border-top:1px solid #ff6a2144;color:#888;font-size:13px
+}
+
+@media(max-width:650px){
+ header{padding:0 5%}
+ nav a{margin-left:9px;font-size:12px}
+ .hero{padding:65px 6%;min-height:580px}
+ .hero:before{right:-220px;opacity:.4}
+ .hero:after{right:-150px;opacity:.4}
+ .section{padding:55px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ANIME <span>X STUDIO</span></div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="#story">Story</a>
+  <a href="#arcs">Arcs</a>
+  <a href="#episodes">Episodes</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="tag">SOUL REAPERS • SPIRITUAL POWER</div>
+  <h1>BLE<span>ACH</span></h1>
+  <p>
+   When supernatural spirits threaten the living world, one teenager
+   receives the power of a Soul Reaper. Ichigo Kurosaki enters a dangerous
+   world filled with powerful enemies, unforgettable battles and hidden secrets.
+  </p>
+  <div class="buttons">
+   <a href="#episodes" class="btn primary">▶ WATCH EPISODES</a>
+   <a href="#story" class="btn secondary">VIEW DETAILS</a>
+ </div>
+ </div>
+</section>
+
+<section class="section" id="story">
+ <h2 class="section-title">BLEACH STORY</h2>
+ <div class="about">
+  <p>
+   <strong>BLEACH</strong> follows Ichigo Kurosaki, a teenager who can see
+   ghosts. His life changes when he meets Rukia Kuchiki, a Soul Reaper
+   responsible for protecting humans from dangerous spirits known as Hollows.
+  </p>
+  <br>
+  <p>
+   After receiving Soul Reaper powers, Ichigo takes on the responsibility
+   of protecting his family and friends. His journey leads him into the
+   Soul Society and beyond, where he faces powerful enemies and discovers
+   secrets about his own origins.
+  </p>
+  <br>
+  <p><strong>Genre:</strong> Action, Adventure, Supernatural, Fantasy</p>
+  <p><strong>Main Character:</strong> Ichigo Kurosaki</p>
+  <p><strong>Studio:</strong> Pierrot</p>
+  <p><strong>Original Series:</strong> 2004</p>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="section-title">MAIN CHARACTERS</h2>
+ <div class="cards">
+  <div class="card">
+   <img src="ichigo.jpg" class="character-img" alt="Ichigo">
+   <h3>Ichigo Kurosaki</h3>
+   <p>A determined teenager who becomes a powerful Soul Reaper.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🌸</div>
+   <h3>Rukia Kuchiki</h3>
+   <p>The Soul Reaper who introduces Ichigo to the supernatural world.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🔥</div>
+   <h3>Renji Abarai</h3>
+   <p>A powerful Soul Reaper with a fierce fighting spirit.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">❄️</div>
+   <h3>Toshiro Hitsugaya</h3>
+   <p>A young captain known for his incredible ice abilities.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🦋</div>
+   <h3>Sosuke Aizen</h3>
+   <p>A mysterious and highly intelligent former Soul Reaper captain.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🏹</div>
+   <h3>Uryu Ishida</h3>
+   <p>A Quincy fighter who uses spiritual energy to battle Hollows.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="arcs">
+ <h2 class="section-title">BLEACH STORY ARCS</h2>
+ <div class="arc-box">
+  <div class="arc">
+   <h3>Agent of the Shinigami</h3>
+   <p>Ichigo discovers his Soul Reaper powers.</p>
+  </div>
+  <div class="arc">
+   <h3>Soul Society</h3>
+   <p>A dangerous rescue mission inside Soul Society.</p>
+  </div>
+  <div class="arc">
+   <h3>Arrancar Saga</h3>
+   <p>New enemies emerge as the conflict grows.</p>
+  </div>
+  <div class="arc">
+   <h3>Fake Karakura Town</h3>
+   <p>The battle against Aizen reaches its peak.</p>
+  </div>
+  <div class="arc">
+   <h3>Lost Agent</h3>
+   <p>Ichigo faces a new challenge after losing his powers.</p>
+  </div>
+  <div class="arc">
+   <h3>Thousand-Year Blood War</h3>
+   <p>The Soul Reapers face the terrifying Quincy army.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="episodes">
+ <h2 class="section-title">SEASONS & EPISODES</h2>
+
+ <div class="controls">
+  <input id="search" type="text" placeholder="Search episode..." oninput="filterEpisodes()">
+  <select id="season" onchange="filterEpisodes()">
+   <option value="all">All Seasons</option>
+   <option value="1">Season 1</option>
+   <option value="2">Season 2</option>
+   <option value="3">Season 3</option>
+   <option value="4">Season 4</option>
+   <option value="5">Season 5</option>
+  </select>
+ </div>
+
+ <div class="episode-grid" id="episodeList"></div>
+ <p class="note">
+  Season groups are a website organization for the original Bleach series.
+  Episode titles are demo labels, not official episode titles.
+  Thousand-Year Blood War can be added as a separate collection.
+ </p>
+</section>
+
+<section class="section" id="player">
+ <h2 class="section-title">WATCH BLEACH</h2>
+ <div class="player-box">
+  <h3>Now Playing</h3>
+  <p id="nowPlaying">Select an episode to start watching.</p>
+  <video id="videoPlayer" controls preload="metadata">
+   <source id="videoSource" src="" type="video/mp4">
+   Your browser does not support HTML video.
+  </video>
+  <p class="note">Add your legally obtained MP4 files to the matching folders.</p>
+ </div>
+</section>
+
+<footer>
+ ANIME X STUDIO © 2026 | All Rights Reserved
+</footer>
+
+<script>
+const seasonCounts={
+ 1:20,
+ 2:21,
+ 3:22,
+ 4:22,
+ 5:22
+};
+
+const episodes=[];
+
+for(let season=1;season<=5;season++){
+ for(let ep=1;ep<=seasonCounts[season];ep++){
+  episodes.push({
+   season:season,
+   number:ep,
+   title:"BLEACH - Episode "+ep,
+   description:"Season "+season+" • Episode "+ep
+  });
+ }
+}
+
+function renderEpisodes(list){
+ const container=document.getElementById("episodeList");
+ container.innerHTML="";
+
+ if(!list.length){
+  container.innerHTML="<p>No episodes found.</p>";
+  return;
+ }
+
+ list.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="episode";
+
+  const heading=document.createElement("h3");
+  heading.textContent=item.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+
+  const button=document.createElement("button");
+  button.textContent="▶ Watch Now";
+  button.onclick=()=>playEpisode(item.season,item.number,item.title);
+
+  card.append(heading,desc,button);
+  container.appendChild(card);
+ });
+}
+
+function filterEpisodes(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const season=document.getElementById("season").value;
+
+ const filtered=episodes.filter(ep=>
+  ep.title.toLowerCase().includes(query)&&
+  (season==="all"||String(ep.season)===season)
+ );
+
+ renderEpisodes(filtered);
+}
+
+function playEpisode(season,episode,title){
+ const video=document.getElementById("videoPlayer");
+ const source=document.getElementById("videoSource");
+
+ source.src="videos/bleach/season-"+season+
+ "/episode-"+episode+".mp4";
+
+ document.getElementById("nowPlaying").textContent=title;
+ video.load();
+
+ video.play().catch(()=>{
+  document.getElementById("nowPlaying").textContent=
+  title+" — Video file not found. Check your MP4 folder.";
+ });
+
+ document.getElementById("player").scrollIntoView({behavior:"smooth"});
+}
+
+renderEpisodes(episodes);
+</script>
+
+</body>
+</html>

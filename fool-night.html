@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOL NIGHT | Anime X Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080d0d;
+  --panel:#101a18;
+  --green:#a5f5b5;
+  --cyan:#68e8d0;
+  --text:#e9f5ed;
+  --muted:#91a69a;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+header{
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#080d0df2;
+  border-bottom:1px solid #a5f5b522;
+  position:relative;
+  z-index:5;
+}
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--green);
+  text-shadow:0 0 15px #a5f5b577;
+}
+.logo span{color:white}
+.home{
+  color:var(--green);
+  border:1px solid #a5f5b566;
+  padding:10px 19px;
+  border-radius:25px;
+  transition:.3s;
+}
+.home:hover{background:var(--green);color:#06100b}
+.hero{
+  min-height:570px;
+  padding:80px 8%;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 78% 48%,#174d3a88,transparent 38%),
+    linear-gradient(110deg,#080d0d 35%,#10241c 100%);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:10%;top:70px;
+  border:1px solid #a5f5b522;
+  border-radius:50%;
+  box-shadow:0 0 80px #62d99a22,inset 0 0 80px #62d99a11;
+}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.tag{
+  display:inline-block;
+  color:var(--green);
+  border:1px solid #a5f5b566;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(55px,9vw,105px);
+  line-height:.9;
+  letter-spacing:-5px;
+  color:#eaffed;
+  text-shadow:0 0 30px #8bffad44;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+  color:#b4c8bb;
+  line-height:1.8;
+  margin:25px 0;
+  max-width:580px;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:14px 24px;
+  border-radius:5px;
+  font-weight:bold;
+  display:inline-block;
+  cursor:pointer;
+  border:1px solid var(--green);
+  background:var(--green);
+  color:#07120b;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #a5f5b566}
+.btn-outline{background:transparent;color:var(--green)}
+.hero-art{
+  position:absolute;
+  right:9%;
+  width:310px;height:390px;
+  border:1px solid #a5f5b544;
+  background:
+    radial-gradient(circle at 50% 35%,#b2ffc044,transparent 30%),
+    linear-gradient(145deg,#244d3b,#091310 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transform:rotate(3deg);
+  box-shadow:0 20px 80px #000;
+}
+.hero-art:before,.hero-art:after{
+  content:"";
+  position:absolute;
+  width:170px;height:330px;
+  border:2px solid #a5f5b566;
+  border-radius:100% 0 100% 0;
+  transform:rotate(35deg);
+}
+.hero-art:after{transform:rotate(-35deg);width:110px}
+.art-title{
+  position:relative;z-index:2;
+  font-size:43px;font-weight:900;
+  text-align:center;letter-spacing:4px;
+  color:#eaffed;
+  text-shadow:0 0 20px #a5f5b5;
+}
+.art-title small{display:block;font-size:12px;letter-spacing:7px;color:var(--green)}
+section{padding:65px 8%}
+.section-title{
+  font-size:30px;
+  margin-bottom:12px;
+}
+.section-title span{color:var(--green)}
+.subtitle{color:var(--muted);line-height:1.7;margin-bottom:28px}
+.story-box{
+  background:linear-gradient(135deg,#12221a,#0b1210);
+  border:1px solid #a5f5b522;
+  border-radius:12px;
+  padding:30px;
+  line-height:1.9;
+  color:#b8cabe;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+.info-card{
+  background:var(--panel);
+  border:1px solid #a5f5b522;
+  border-radius:10px;
+  padding:20px;
+}
+.info-card small{color:var(--muted);display:block;margin-bottom:9px}
+.info-card strong{color:var(--green)}
+.episodes-section{background:#0b1210}
+.controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+.controls input,.controls select{
+  background:#101b17;
+  border:1px solid #a5f5b544;
+  color:white;
+  padding:13px 15px;
+  border-radius:6px;
+  outline:none;
+  min-width:190px;
+}
+.controls input{flex:1}
+.episode-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.episode{
+  background:linear-gradient(145deg,#15241c,#0c1310);
+  border:1px solid #a5f5b522;
+  border-radius:10px;
+  padding:20px;
+  transition:.3s;
+}
+.episode:hover{
+  transform:translateY(-5px);
+  border-color:var(--green);
+  box-shadow:0 10px 30px #0008;
+}
+.ep-number{color:var(--green);font-size:12px;letter-spacing:2px}
+.episode h3{margin:12px 0 8px}
+.episode p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}
+.episode button{
+  margin-top:17px;
+  width:100%;
+  border:0;
+  padding:12px;
+  border-radius:5px;
+  background:var(--green);
+  color:#07120b;
+  font-weight:bold;
+  cursor:pointer;
+}
+.episode button:hover{background:white}
+.player-section{background:#080d0d}
+.player-box{
+  background:#101a16;
+  border:1px solid #a5f5b544;
+  padding:22px;
+  border-radius:12px;
+}
+.player-box h3{margin-bottom:15px;color:var(--green)}
+video{
+  width:100%;
+  max-height:520px;
+  background:#000;
+  border-radius:7px;
+}
+.player-note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
+.characters{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.character{
+  min-height:180px;
+  padding:25px;
+  background:linear-gradient(145deg,#14241b,#0c1310);
+  border:1px solid #a5f5b522;
+  border-radius:10px;
+}
+.character .symbol{font-size:30px;color:var(--green);margin-bottom:15px}
+.character h3{margin-bottom:10px}
+.character p{color:var(--muted);font-size:13px;line-height:1.7}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  background:#050908;
+  border-top:1px solid #a5f5b522;
+  color:#81968a;
+  font-size:13px;
+}
+footer strong{color:var(--green)}
+@media(max-width:900px){
+  .hero-art{right:4%;width:230px;height:300px;opacity:.45}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .episode-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{padding:0 5%}
+  .logo{font-size:19px}
+  .hero{padding:70px 6%;min-height:520px}
+  .hero-art{right:-65px;opacity:.2}
+  .hero h1{letter-spacing:-3px}
+  section{padding:48px 6%}
+  .episode-grid,.characters{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .info-card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">ANIME<span> X </span>STUDIO</a>
+  <a class="home" href="index.html">⌂ Home</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">DARK SCI-FI • DYSTOPIAN WORLD</div>
+    <h1>FOOL<br><span>NIGHT</span></h1>
+    <p>
+      A dark and mysterious world where nature has disappeared
+      and humanity faces an uncertain future. Explore the story
+      of survival, sacrifice and a world waiting to bloom again.
+    </p>
+    <div class="hero-buttons">
+      <a href="#episodes" class="btn">▶ Explore Episodes</a>
+      <a href="#story" class="btn btn-outline">View Details</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-title">FOOL<br>NIGHT<small>THE LAST BLOOM</small></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <h2 class="section-title">About <span>Fool Night</span></h2>
+  <p class="subtitle">Enter a world where humanity is fighting against extinction.</p>
+
+  <div class="story-box">
+    In a dark future where the Earth has lost its ability to support
+    ordinary plant life, humanity struggles to survive. A mysterious
+    transformation offers a possible way forward, but it comes with
+    a terrible cost. This page is a fan-made viewing layout inspired
+    by the Fool Night story.
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <small>GENRE</small>
+      <strong>Drama / Sci-Fi</strong>
+    </div>
+    <div class="info-card">
+      <small>THEME</small>
+      <strong>Dystopian Future</strong>
+    </div>
+    <div class="info-card">
+      <small>MAIN CHARACTER</small>
+      <strong>Toshiro</strong>
+    </div>
+    <div class="info-card">
+      <small>PAGE STATUS</small>
+      <strong>Fan-made Demo</strong>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section>
+  <h2 class="section-title">World <span>Details</span></h2>
+  <p class="subtitle">A glimpse into the strange world of Fool Night.</p>
+
+  <div class="characters">
+    <div class="character">
+      <div class="symbol">✿</div>
+      <h3>Transfloration</h3>
+      <p>A mysterious transformation connected to the survival of humanity.</p>
+    </div>
+    <div class="character">
+      <div class="symbol">♧</div>
+      <h3>Last Green World</h3>
+      <p>A future where nature and plants have become precious resources.</p>
+    </div>
+    <div class="character">
+      <div class="symbol">◈</div>
+      <h3>Toshiro</h3>
+      <p>The central character whose journey explores difficult choices and survival.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section class="episodes-section" id="episodes">
+  <h2 class="section-title">Episode <span>Library</span></h2>
+  <p class="subtitle">
+    Demo episode list. Replace these sample entries with confirmed episode information.
+  </p>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search episode...">
+    <select id="seasonFilter">
+      <option value="all">All Seasons</option>
+      <option value="1">Season 1</option>
+    </select>
+  </div>
+
+  <div class="episode-grid" id="episodeGrid"></div>
+</section>
+
+<!-- VIDEO PLAYER -->
+<section class="player-section" id="watch">
+  <h2 class="section-title">Watch <span>Now</span></h2>
+  <p class="subtitle">Select an episode above to load your video.</p>
+
+  <div class="player-box">
+    <h3 id="playerTitle">FOOL NIGHT — Select an Episode</h3>
+
+    <video id="videoPlayer" controls playsinline preload="metadata">
+      Your browser does not support HTML video.
+    </video>
+
+    <p class="player-note">
+      Video not playing? Add your MP4 file to the correct episode folder
+      and check that the file name matches the code.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved
+</footer>
+
+<script>
+const episodes = [
+  {season:1, number:1, title:"The Last Green", description:"A glimpse into a world without nature."},
+  {season:1, number:2, title:"A New Beginning", description:"A mysterious path toward survival."},
+  {season:1, number:3, title:"The Transformation", description:"The cost of a strange new future."},
+  {season:1, number:4, title:"A Difficult Choice", description:"A decision that could change everything."},
+  {season:1, number:5, title:"The Greenhouse", description:"A closer look at the world around them."},
+  {season:1, number:6, title:"Hidden Truth", description:"Secrets begin to come to light."},
+  {season:1, number:7, title:"The Unknown", description:"An unexpected discovery."},
+  {season:1, number:8, title:"The Price of Hope", description:"Hope comes with a heavy price."},
+  {season:1, number:9, title:"A New Threat", description:"The future becomes more uncertain."},
+  {season:1, number:10, title:"The Last Chance", description:"A final chance to move forward."},
+  {season:1, number:11, title:"Fading Memories", description:"The past returns with new questions."},
+  {season:1, number:12, title:"A World to Bloom", description:"A new chapter begins."}
+];
+
+const grid = document.getElementById("episodeGrid");
+const searchInput = document.getElementById("searchInput");
+const seasonFilter = document.getElementById("seasonFilter");
+
+function renderEpisodes(){
+  const search = searchInput.value.toLowerCase();
+  const season = seasonFilter.value;
+
+  const filtered = episodes.filter(ep => {
+    const matchesSearch =
+      ep.title.toLowerCase().includes(search) ||
+      ep.description.toLowerCase().includes(search) ||
+      String(ep.number).includes(search);
+
+    const matchesSeason =
+      season === "all" || String(ep.season) === season;
+
+    return matchesSearch && matchesSeason;
+  });
+
+  grid.innerHTML = "";
+
+  if(filtered.length === 0){
+    grid.innerHTML = "<p>No episodes found.</p>";
+    return;
+  }
+
+  filtered.forEach(ep => {
+    const card = document.createElement("div");
+    card.className = "episode";
+
+    card.innerHTML = `
+      <div class="ep-number">SEASON ${ep.season} • EPISODE ${ep.number}</div>
+      <h3>${ep.title}</h3>
+      <p>${ep.description}</p>
+      <button type="button">▶ WATCH NOW</button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      playEpisode(ep);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function playEpisode(ep){
+  const player = document.getElementById("videoPlayer");
+  const title = document.getElementById("playerTitle");
+
+  const videoPath =
+    `videos/fool-night/season-${ep.season}/episode-${ep.number}.mp4`;
+
+  title.textContent =
+    `FOOL NIGHT — Season ${ep.season} Episode ${ep.number}: ${ep.title}`;
+
+  player.src = videoPath;
+  player.load();
+
+  document.getElementById("watch").scrollIntoView({
+    behavior:"smooth"
+  });
+
+  player.play().catch(() => {
+    console.log("Press play to start the video.");
+  });
+}
+
+searchInput.addEventListener("input", renderEpisodes);
+seasonFilter.addEventListener("change", renderEpisodes);
+
+renderEpisodes();
+</script>
+
+</body>
+</html>

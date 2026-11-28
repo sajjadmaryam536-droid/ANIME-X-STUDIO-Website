@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime | Anime X Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">ANIME <span>X STUDIO</span></a>
+  <nav><a href="index.html">Home</a><a href="admin.html">Admin</a></nav>
+</header>
+<main class="wrap">
+  <a class="back" href="index.html">← All Anime</a>
+  <section id="animeHero" class="anime-hero"><p class="muted">Loading anime...</p></section>
+  <section class="section-head"><h2>Seasons & Episodes</h2></section>
+  <div id="seasonList"></div>
+  <section id="watch" class="watch-panel">
+    <h2 id="nowPlaying">Choose an episode to watch</h2>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <p class="muted">Video URLs must point to a playable, legally hosted video file or authorized streaming source.</p>
+  </section>
+  <p id="error" class="error"></p>
+</main>
+<footer>ANIME X STUDIO © 2026</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const slug = params.get("slug");
+const hero = document.getElementById("animeHero");
+const seasonList = document.getElementById("seasonList");
+const errorBox = document.getElementById("error");
+const player = document.getElementById("player");
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+async function playEpisode(ep) {
+  if (!ep.video_url) {
+    document.getElementById("nowPlaying").textContent = ep.title + " — video URL not added.";
+    return;
+  }
+  player.src = ep.video_url;
+  document.getElementById("nowPlaying").textContent =
+    "S" + ep.season_number + " • E" + ep.episode_number + " — " + ep.title;
+  document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+  try { await player.play(); } catch (_) {}
+}
+async function loadPage() {
+  if (!slug) { errorBox.textContent = "Anime slug is missing."; return; }
+  const { data: anime, error } = await db.from("anime").select("*")
+    .eq("slug", slug).eq("published", true).maybeSingle();
+  if (error || !anime) {
+    errorBox.textContent = error ? error.message : "Anime not found.";
+    hero.innerHTML = "";
+    return;
+  }
+  document.title = anime.title + " | Anime X Studio";
+  hero.innerHTML = `
+    <div class="anime-hero-bg" style="background-image:linear-gradient(90deg,#080910 10%,#080910bb 70%,#08091066),url('${safe(anime.banner_url || anime.poster_url)}')"></div>
+    <div class="anime-hero-content">
+      <p class="eyebrow">${safe((anime.genres || []).join(" • "))}</p>
+      <h1>${safe(anime.title)}</h1>
+      <p>${safe(anime.synopsis || "Anime details coming soon.")}</p>
+      <p class="muted">${safe(anime.studio)} ${anime.release_year ? " • " + anime.release_year : ""} • ${safe(anime.status)}</p>
+    </div>`;
+  const { data: seasons, error: seasonError } = await db.from("seasons")
+    .select("id,season_number,title").eq("anime_id", anime.id)
+    .order("season_number");
+  if (seasonError) { errorBox.textContent = seasonError.message; return; }
+  if (!seasons?.length) { seasonList.innerHTML = '<p class="muted">No seasons added yet.</p>'; return; }
+
+  const ids = seasons.map(s => s.id);
+  const { data: episodes, error: episodeError } = await db.from("episodes")
+    .select("*").in("season_id", ids).eq("published", true)
+    .order("episode_number");
+  if (episodeError) { errorBox.textContent = episodeError.message; return; }
+
+  seasonList.innerHTML = seasons.map(s => {
+    const list = (episodes || []).filter(e => e.season_id === s.id);
+    return `<section class="season-block">
+      <h3>${safe(s.title || ("Season " + s.season_number))}</h3>
+      <div class="episode-grid">${list.length ? list.map(e => `
+        <article class="episode-card">
+          ${e.thumbnail_url ? `<img src="${safe(e.thumbnail_url)}" alt="">` : ""}
+          <div class="episode-content">
+            <h4>Episode ${e.episode_number}: ${safe(e.title)}</h4>
+            <p>${safe(e.description || "")}</p>
+            <button class="btn" data-episode="${safe(e.id)}">▶ Watch Now</button>
+          </div>
+        </article>`).join("") : '<p class="muted">No episodes in this season yet.</p>'}</div>
+    </section>`;
+  }).join("");
+
+  const episodeById = new Map((episodes || []).map(e => [e.id, e]));
+  seasonList.querySelectorAll("[data-episode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ep = episodeById.get(btn.dataset.episode);
+      playEpisode({...ep, season_number: seasons.find(s => s.id === ep.season_id).season_number});
+    });
+  });
+}
+loadPage();
+</script>
+</body>
+</html>

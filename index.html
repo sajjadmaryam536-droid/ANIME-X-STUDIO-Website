@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime X Studio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #17172a;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #ff1744;
+}
+
+header h1 {
+  color: #ff1744;
+  font-size: 28px;
+}
+
+nav {
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.search {
+  text-align: center;
+  padding: 20px;
+}
+
+.search input {
+  width: 90%;
+  max-width: 400px;
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+}
+
+
+.container {
+    padding: 20px;
+}
+
+.anime-list {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.anime-card {
+    background: #19192b;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+
+.anime-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.anime-card h3 {
+  padding: 12px 5px;
+  color: #ff4768;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+
+.details-btn {
+    display: inline-block;
+    background: #ff1744;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+.details-btn:hover {
+    background: #c90032;
+}
+
+.anime-card img {
+    cursor: pointer;
+}
+ .logo {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  
+  <img src="logo.png" alt="Anime X Studio Logo" class="logo">
+ 
+  <p>Welcome to Anime World</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="#anime">Anime</a>
+  <a href="#about">About</a>
+  <a href="login.html">Admin</a>
+</nav>
+
+<div class="search">
+  <input type="text" id="search" placeholder="Search Anime...">
+</div>
+
+<div class="container" id="anime">
+  <div class="anime-list" id="animeList">
+
+    
+<div class="anime-card">
+
+    <a href="naruto.html">
+        <img src="https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+             alt="Naruto">
+    </a>
+
+    <h3>Naruto</h3>
+
+    <a href="naruto.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+<div class="anime-card">
+
+    <a href="demon-slayer.html">
+        <img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg"
+             alt="Demon Slayer">
+    </a>
+
+    <h3>Demon Slayer</h3>
+
+    <a href="demon-slayer.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+    
+<div class="anime-card">
+
+    <a href="jujutsu-kaisen.html">
+        <img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg"
+             alt="Jujutsu Kaisen">
+    </a>
+
+    <h3>Jujutsu Kaisen </h3>
+
+    <a href="jujutsu-kaisen.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+
+    
+
+
+
+
+
+<div class="anime-card">
+
+    <a href="solo-leveling.html">
+        <img src="https://sololeveling-anime.net/assets/img/top/visual2.jpg"
+             alt="Solo Leveling">
+    </a>
+
+    <h3>Solo Leveling </h3>
+
+    <a href="solo-leveling.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+
+<div class="anime-card">
+
+    <a href="attack-on-titan.html">
+        <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg"
+             alt="Attack on Titan">
+    </a>
+
+    <h3>Attack on Titan</h3>
+
+    <a href="attack-on-titan.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+
+
+<div class="anime-card">
+
+    <a href="devil-crest.html">
+       <img src="devils-crest.jpg" alt="Devils Crest">
+    </a>
+
+    <h3>Devil Crest</h3>
+
+    <a href="devil-crest.html" class="details-btn">
+        View Details
+    </a>
+
+</div>
+
+
+<!-- FOOL NIGHT CARD -->
+<div class="anime-card">
+    <a href="fool-night.html">
+        <img src="fool-night.jpg"
+             alt="Fool Night">
+    </a>
+    <h3>Fool Night</h3>
+    <a href="fool-night.html" class="details-btn">
+        View Details
+    </a>
+</div>
+
+<!-- FIREFLY WEDDING CARD -->
+<div class="anime-card">
+    <a href="firefly-wedding.html">
+        <img src="firefly-wedding.jpg"
+             alt="Firefly Wedding">
+    </a>
+    <h3>Firefly Wedding</h3>
+    <a href="firefly-wedding.html" class="details-btn">
+        View Details
+    </a>
+</div>
+
+
+<!-- BLACK TORCH -->
+<div class="anime-card">
+    <a href="anime-details.html?show=black-torch">
+        <img src="black-torch.jpg" alt="BLACK TORCH">
+    </a>
+    <h3>BLACK TORCH</h3>
+    <a href="black-torch.html" class="details-btn">View Details</a>
+</div>
+
+<!-- PSYREN -->
+<div class="anime-card">
+    <a href="anime-details.html?show=psyren">
+        <img src="psyren.jpg" alt="PSYREN">
+    </a>
+    <h3>PSYREN</h3>
+    <a href="psyren.html" class="details-btn">View Details</a>
+</div>
+
+<!-- OVERGEARED -->
+<div class="anime-card">
+    <a href="anime-details.html?show=overgeared">
+        <img src="overgeared.jpg" alt="Overgeared">
+    </a>
+    <h3>Overgeared</h3>
+    <a href="overgeared.html" class="details-btn">View Details</a>
+</div>
+
+<!-- THE APOTHECARY DIARIES -->
+<div class="anime-card">
+    <a href="anime-details.html?show=apothecary">
+        <img src="apothecary-diaries.jpg" alt="The Apothecary Diaries">
+    </a>
+    <h3>The Apothecary Diaries</h3>
+    <a href="apothecary-diaries.html" class="details-btn">View Details</a>
+</div>
+
+<!-- SPARKS OF TOMORROW -->
+<div class="anime-card">
+    <a href="anime-details.html?show=sparks">
+        <img src="sparks-of-tomorrow.jpg" alt="Sparks of Tomorrow">
+    </a>
+    <h3>Sparks of Tomorrow</h3>
+    <a href="sparks-of-tomorrow.html" class="details-btn">View Details</a>
+</div>
+
+<!-- BLEACH -->
+<div class="anime-card">
+    <a href="anime-details.html?show=bleach">
+        <img src="https://cdn.myanimelist.net/images/anime/3/40451.jpg" alt="Bleach">
+    </a>
+    <h3>BLEACH</h3>
+    <a href="bleach.html" class="details-btn">View Details</a>
+</div>
+
+
+
+
+<footer id="about">
+  <p>© 2026 Anime X Studio</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".anime-card");
+
+search.addEventListener("input", function() {
+  const value = search.value.toLowerCase();
+
+  cards.forEach(function(card) {
+    const title = card.querySelector("h3").textContent.toLowerCase();
+    card.style.display = title.includes(value) ? "" : "none";
+  });
+});
+function showAnime(name) {
+  alert("Welcome to " + name + " Anime Details!");
+}
+</script>
+
+
+
+    
+
+</div>
+
+</body>
+</html>

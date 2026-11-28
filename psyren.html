@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSYREN | Anime X Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090817;color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100e24;border-bottom:1px solid #925cff66}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px;color:#b18aff}
+.home{border:1px solid #a77aff;padding:10px 17px;border-radius:25px}
+.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 45%,#6337bb66,transparent 36%),linear-gradient(110deg,#090817,#21103c)}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border:2px solid #a47aff55;border-radius:50%;right:10%;box-shadow:0 0 80px #864aff33,inset 0 0 80px #864aff33;animation:pulse 4s infinite alternate}
+.hero:after{content:"PSY";position:absolute;right:12%;font-size:170px;font-weight:900;color:#b18aff16;letter-spacing:10px}
+@keyframes pulse{to{transform:scale(1.1);box-shadow:0 0 100px #864aff66,inset 0 0 100px #864aff55}}
+.content{position:relative;z-index:2;max-width:650px}
+.tag{color:#c9aaff;border:1px solid #a77aff;padding:9px 15px;border-radius:25px;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(65px,11vw,120px);line-height:.9;margin:28px 0;letter-spacing:5px;text-shadow:0 0 35px #a77aff77}
+h1 span{color:#a77aff}
+.hero p,.sub{color:#c4b8d8;line-height:1.8;margin:20px 0}
+.btn{display:inline-block;background:#8651db;color:white;padding:14px 22px;border-radius:5px;font-weight:bold;margin:8px 8px 0 0}
+.outline{background:transparent;border:1px solid #a77aff}
+section{padding:60px 8%}
+h2{font-size:30px;margin-bottom:12px}
+h2 span{color:#b18aff}
+.story,.card,.episode,.player{background:#17142a;border:1px solid #49366f;border-radius:10px;padding:23px}
+.story{color:#d0c5e3;line-height:1.9}
+.info,.characters,.episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.card small{display:block;color:#a89bbd;margin-bottom:9px}
+.card strong{color:#c3a5ff}
+.characters .card p{font-size:13px;color:#c4b8d8;line-height:1.6;margin-top:9px}
+.dark{background:#100e20}
+.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+input,select{padding:13px;background:#201b36;border:1px solid #7657a9;color:white;border-radius:5px}
+input{flex:1;min-width:190px}
+.episode{padding:18px}
+.episode small{color:#c19aff}
+.episode h3{margin:12px 0}
+.episode p{color:#b8abc9;font-size:13px;line-height:1.6}
+button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;background:#8651db;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#ae86ff}
+.player h3{color:#c19aff;margin-bottom:15px}
+video{width:100%;background:#000;border-radius:6px}
+.note{color:#a89bbd;font-size:13px;line-height:1.6;margin-top:12px}
+footer{text-align:center;background:#05040b;padding:27px;color:#9689aa;font-size:13px}
+footer strong{color:#b18aff}
+@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%}.hero:after{right:-50px}.info,.characters,.episodes{grid-template-columns:1fr 1fr}}
+@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">ANIME X STUDIO</a>
+<a class="home" href="index.html">⌂ Home</a>
+</header>
+
+<div class="hero">
+<div class="content">
+<div class="tag">PSYCHIC POWER • ACTION • SCI-FI</div>
+<h1>PSY<span>REN</span></h1>
+<p>A mysterious phone card opens the door to a dangerous unknown world. Enter a strange dimension filled with psychic abilities, terrifying creatures and a fight for survival.</p>
+<a class="btn" href="#episodes">▶ Explore Episodes</a>
+<a class="btn outline" href="#details">View Details</a>
+</div>
+</div>
+
+<section id="details">
+<h2>About <span>Psyren</span></h2>
+<p class="sub">A mysterious world where psychic powers decide survival.</p>
+<div class="story">Ageha Yoshina becomes involved in a mysterious game after discovering a strange phone card connected to Psyren. He and other participants are drawn into a dangerous world where they must develop extraordinary psychic abilities to survive and uncover the truth behind the mysterious dimension.</div>
+<div class="info">
+<div class="card"><small>GENRE</small><strong>Action / Sci-Fi</strong></div>
+<div class="card"><small>MAIN CHARACTER</small><strong>Ageha Yoshina</strong></div>
+<div class="card"><small>WORLD</small><strong>Psyren</strong></div>
+</div>
+</section>
+
+<section class="dark">
+<h2>Main <span>Characters</span></h2>
+<p class="sub">Discover the people connected to the mysterious Psyren world.</p>
+<div class="characters">
+<div class="card"><h3>⚡ Ageha Yoshina</h3><p>A young man pulled into the dangerous Psyren game.</p></div>
+<div class="card"><h3>✦ Sakurako Amamiya</h3><p>A mysterious girl connected to the secrets of Psyren.</p></div>
+<div class="card"><h3>◈ Psychic Fighters</h3><p>People who develop powerful abilities to survive the strange world.</p></div>
+</div>
+</section>
+
+<section id="episodes">
+<h2>Episode <span>Library</span></h2>
+<p class="sub">Demo episode entries. Replace with official adaptation episodes if available.</p>
+<div class="controls">
+<input id="search" placeholder="Search episode...">
+<select id="season"><option value="all">All Seasons</option><option value="1">Season 1</option></select>
+</div>
+<div class="episodes" id="grid"></div>
+</section>
+
+<section id="watch">
+<h2>Watch <span>Now</span></h2>
+<p class="sub">Choose an episode to load your video.</p>
+<div class="player">
+<h3 id="playerTitle">PSYREN — Select an Episode</h3>
+<video id="video" controls playsinline></video>
+<p class="note">Add your legally obtained MP4 videos to the matching folders.</p>
+</div>
+</section>
+
+<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+
+<script>
+const episodes=Array.from({length:12},(_,i)=>({number:i+1,title:"Demo Episode "+(i+1)}));
+const grid=document.getElementById("grid");
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+grid.innerHTML="";
+const found=episodes.filter(e=>e.title.toLowerCase().includes(q)||String(e.number).includes(q));
+if(!found.length){grid.innerHTML="<p>No episodes found.</p>";return}
+found.forEach(e=>{
+const d=document.createElement("div");
+d.className="episode";
+d.innerHTML=`<small>SEASON 1 • EPISODE ${e.number}</small><h3>${e.title}</h3><p>Psyren demo episode entry.</p><button>▶ WATCH NOW</button>`;
+d.querySelector("button").onclick=()=>play(e);
+grid.appendChild(d);
+});
+}
+function play(e){
+const v=document.getElementById("video");
+document.getElementById("playerTitle").textContent="PSYREN — Episode "+e.number;
+v.src=`videos/psyren/season-1/episode-${e.number}.mp4`;
+v.load();
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+v.play().catch(()=>{});
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firefly Wedding | Anime X Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10090b;color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#160d10;border-bottom:1px solid #a94a43}
+.logo{font-size:22px;font-weight:900;color:#e7a36f;letter-spacing:2px}
+.home{border:1px solid #d88d69;padding:10px 17px;border-radius:25px}
+.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;background:radial-gradient(circle at 80% 45%,#8d342c66,transparent 35%),linear-gradient(110deg,#10090b,#32151b);position:relative;overflow:hidden}
+.hero:after{content:"✿";position:absolute;right:12%;font-size:350px;color:#f4b58b18}
+.content{position:relative;z-index:2;max-width:650px}
+.tag{color:#ffc49a;letter-spacing:3px;font-size:12px;border:1px solid #d88d69;padding:9px 14px;border-radius:30px}
+h1{font-size:clamp(55px,9vw,100px);line-height:.9;margin:28px 0;text-shadow:0 0 30px #e77b5544}
+h1 span{color:#eaa06f}
+.hero p,.sub{color:#c5afb0;line-height:1.8;margin:20px 0}
+.btn{display:inline-block;background:#bd634d;color:white;padding:14px 22px;border-radius:5px;font-weight:bold;margin:8px 8px 0 0}
+.outline{background:transparent;border:1px solid #d88d69}
+section{padding:60px 8%}
+h2{font-size:30px;margin-bottom:12px}
+h2 span{color:#eaa06f}
+.story,.card,.episode,.player{background:#1d1216;border:1px solid #66352f;border-radius:10px;padding:23px}
+.story{color:#d4bfc0;line-height:1.9}
+.info,.characters,.episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.card small{display:block;color:#aa8d8d;margin-bottom:9px}
+.card strong{color:#f0b58b}
+.characters .card p{font-size:13px;color:#c5afb0;line-height:1.6;margin-top:9px}
+.dark{background:#170e12}
+.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+input,select{padding:13px;background:#25171c;border:1px solid #8b4c45;color:white;border-radius:5px}
+input{flex:1;min-width:190px}
+.episode{padding:18px}
+.episode small{color:#eaa06f}
+.episode h3{margin:12px 0}
+.episode p{color:#bba9aa;font-size:13px;line-height:1.6}
+button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;background:#bd634d;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#e99a76}
+.player h3{color:#eaa06f;margin-bottom:15px}
+video{width:100%;background:#000;border-radius:6px}
+.note{color:#aa999a;font-size:13px;line-height:1.6;margin-top:12px}
+footer{text-align:center;background:#090608;padding:27px;color:#9c8587;font-size:13px}
+footer strong{color:#eaa06f}
+@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%}.hero:after{right:-60px}.info,.characters,.episodes{grid-template-columns:1fr 1fr}}
+@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">ANIME X STUDIO</a>
+<a class="home" href="index.html">⌂ Home</a>
+</header>
+
+<div class="hero">
+<div class="content">
+<div class="tag">ROMANCE • HISTORICAL • DARK DRAMA</div>
+<h1>FIREFLY<br><span>WEDDING</span></h1>
+<p>A mysterious romance set in the Meiji era. A young woman facing a difficult fate makes an unexpected proposal to a dangerous assassin. Love, danger and secrets collide.</p>
+<a class="btn" href="#episodes">▶ Explore Episodes</a>
+<a class="btn outline" href="#details">View Details</a>
+</div>
+</div>
+
+<section id="details">
+<h2>About <span>Firefly Wedding</span></h2>
+<p class="sub">A dramatic story of love, danger and survival.</p>
+<div class="story">Satoko Kirigaya is a young woman from a wealthy family whose life takes an unexpected turn when she encounters Shinpei Goto, a mysterious assassin. In a desperate situation, she makes him an unusual marriage proposal. Their relationship unfolds through danger, tension and unexpected emotions.</div>
+<div class="info">
+<div class="card"><small>GENRE</small><strong>Romance / Drama</strong></div>
+<div class="card"><small>SETTING</small><strong>Meiji Era Japan</strong></div>
+<div class="card"><small>MAIN CHARACTERS</small><strong>Satoko & Shinpei</strong></div>
+</div>
+</section>
+
+<section class="dark">
+<h2>Main <span>Characters</span></h2>
+<p class="sub">The central characters of this dramatic story.</p>
+<div class="characters">
+<div class="card"><h3>✿ Satoko Kirigaya</h3><p>A young woman from a wealthy family facing a difficult future.</p></div>
+<div class="card"><h3>🗡 Shinpei Goto</h3><p>A mysterious assassin whose life becomes connected to Satoko.</p></div>
+<div class="card"><h3>🌸 Their Story</h3><p>A complicated bond shaped by danger, trust and unexpected feelings.</p></div>
+</div>
+</section>
+
+<section id="episodes">
+<h2>Episode <span>Library</span></h2>
+<p class="sub">Demo episode entries. Replace with official episodes if an adaptation is available.</p>
+<div class="controls">
+<input id="search" placeholder="Search episode...">
+<select id="season"><option value="all">All Seasons</option><option value="1">Season 1</option></select>
+</div>
+<div class="episodes" id="grid"></div>
+</section>
+
+<section id="watch">
+<h2>Watch <span>Now</span></h2>
+<p class="sub">Choose an episode to load your video.</p>
+<div class="player">
+<h3 id="playerTitle">FIREFLY WEDDING — Select an Episode</h3>
+<video id="video" controls playsinline></video>
+<p class="note">Add your legally obtained MP4 videos to the matching folders.</p>
+</div>
+</section>
+
+<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+
+<script>
+const episodes=Array.from({length:12},(_,i)=>({number:i+1,title:"Demo Episode "+(i+1)}));
+const grid=document.getElementById("grid");
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+grid.innerHTML="";
+const found=episodes.filter(e=>e.title.toLowerCase().includes(q)||String(e.number).includes(q));
+if(!found.length){grid.innerHTML="<p>No episodes found.</p>";return}
+found.forEach(e=>{
+const d=document.createElement("div");
+d.className="episode";
+d.innerHTML=`<small>SEASON 1 • EPISODE ${e.number}</small><h3>${e.title}</h3><p>Firefly Wedding demo episode entry.</p><button>▶ WATCH NOW</button>`;
+d.querySelector("button").onclick=()=>play(e);
+grid.appendChild(d);
+});
+}
+function play(e){
+const v=document.getElementById("video");
+document.getElementById("playerTitle").textContent="FIREFLY WEDDING — Episode "+e.number;
+v.src=`videos/firefly-wedding/season-1/episode-${e.number}.mp4`;
+v.load();
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+v.play().catch(()=>{});
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

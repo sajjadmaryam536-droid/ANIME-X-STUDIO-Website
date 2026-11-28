@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Apothecary Diaries - ANIME X STUDIO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#090b16;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+header{
+    background:#17172a;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #d69b42;
+}
+header h1{
+    margin:0;
+    color:#e8b45d;
+    letter-spacing:2px;
+}
+.back{
+    display:inline-block;
+    margin:20px;
+    color:#e8b45d;
+    text-decoration:none;
+}
+.hero{
+    display:flex;
+    gap:25px;
+    padding:25px;
+    max-width:1100px;
+    margin:auto;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.poster{
+    width:220px;
+    height:310px;
+    border-radius:12px;
+    object-fit:cover;
+    box-shadow:0 5px 25px #000;
+}
+.details{flex:1;min-width:250px}
+.details h2{color:#e8b45d;font-size:30px}
+.details p{line-height:1.7;color:#ccc}
+.tag{
+    display:inline-block;
+    background:#292338;
+    color:#e8b45d;
+    padding:7px 12px;
+    border-radius:20px;
+    margin:4px;
+    font-size:13px;
+}
+.story,.season-area{
+    max-width:1050px;
+    margin:20px auto;
+    padding:20px;
+}
+.story{
+    background:#151827;
+    border-left:4px solid #d69b42;
+    border-radius:10px;
+}
+.story h2,.season-area h2{color:#e8b45d}
+.story p{color:#ccc;line-height:1.8}
+.season{
+    background:#151827;
+    border:1px solid #343044;
+    border-radius:10px;
+    margin:15px 0;
+    overflow:hidden;
+}
+.season-head{
+    width:100%;
+    padding:18px;
+    background:#211e31;
+    color:#e8b45d;
+    border:0;
+    text-align:left;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+.season-head:hover{background:#30283b}
+.episodes{
+    display:none;
+    padding:15px;
+}
+.episodes.show{display:block}
+.episode{
+    background:#202337;
+    padding:15px;
+    margin:12px 0;
+    border-radius:8px;
+    border-left:3px solid #d69b42;
+}
+.episode h3{margin:0 0 8px;color:#fff}
+.episode p{color:#bbb;line-height:1.6;font-size:14px}
+.status{
+    color:#e8b45d;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.watch{
+    background:#d69b42;
+    color:#111;
+    border:0;
+    padding:10px 17px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.watch:hover{background:#f0c477}
+.watch:disabled{
+    background:#555;
+    color:#bbb;
+    cursor:not-allowed;
+}
+.player-box{
+    max-width:1050px;
+    margin:25px auto;
+    padding:20px;
+    background:#151827;
+    border-radius:12px;
+}
+.player-box h2{color:#e8b45d}
+video{
+    width:100%;
+    max-height:550px;
+    background:#000;
+    border-radius:10px;
+}
+#nowPlaying{color:#ccc}
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    background:#121421;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    .hero{justify-content:center;text-align:center}
+    .details h2{font-size:24px}
+    .poster{width:190px;height:270px}
+    .story,.season-area,.player-box{margin:15px;padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ANIME X STUDIO</h1>
+    <p>The Anime Universe</p>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<section class="hero">
+    <img class="poster"
+    src="https://cdn.myanimelist.net/images/anime/1708/138033.jpg"
+    alt="The Apothecary Diaries Poster"
+    onerror="this.style.display='none'">
+
+    <div class="details">
+        <h2>The Apothecary Diaries</h2>
+        <span class="tag">Mystery</span>
+        <span class="tag">Drama</span>
+        <span class="tag">Historical</span>
+        <span class="tag">Medical</span>
+
+        <p><b>Japanese:</b> Kusuriya no Hitorigoto</p>
+        <p><b>Main Character:</b> Maomao</p>
+        <p><b>Seasons:</b> 3 (Season 3 ongoing)</p>
+        <p><b>Studio:</b> TOHO animation STUDIO / OLM</p>
+        <p><b>Status:</b> Season 3 ongoing</p>
+    </div>
+</section>
+
+<section class="story">
+    <h2>Anime Story</h2>
+    <p>
+        Maomao is a young girl who was raised by an apothecary
+        and has deep knowledge of medicines, herbs and poisons.
+        After being taken to the Imperial Palace, she becomes
+        involved in mysterious incidents surrounding the royal
+        family and palace residents.
+    </p>
+    <p>
+        Her intelligence and curiosity attract the attention of
+        Jinshi, a powerful palace official. Together, they become
+        involved in dangerous secrets, strange illnesses,
+        political mysteries and hidden conspiracies.
+    </p>
+</section>
+
+<section class="season-area">
+    <h2>All Seasons & Episodes</h2>
+    <p style="color:#aaa">
+        Select a season to see its episodes. Add your own MP4 files
+        to the matching video folders to use Watch Now.
+    </p>
+
+    <div id="seasonList"></div>
+</section>
+
+<section class="player-box" id="playerSection">
+    <h2>Watch Anime</h2>
+    <p id="nowPlaying">Select an episode and press Watch Now.</p>
+    <video id="videoPlayer" controls playsinline>
+        Your browser does not support video playback.
+    </video>
+</section>
+
+<footer>
+    ANIME X STUDIO © 2026 | All Rights Reserved
+</footer>
+
+<script>
+const seasons = [
+    {
+        name: "Season 1",
+        folder: "season-1",
+        count: 24,
+        released: 24,
+        description:
+        "Maomao begins her life in the Imperial Palace, where she uses her medical knowledge to investigate strange illnesses, poisonings and palace mysteries."
+    },
+    {
+        name: "Season 2",
+        folder: "season-2",
+        count: 24,
+        released: 24,
+        description:
+        "Maomao becomes involved in more complicated palace cases, dangerous secrets and political mysteries while her connection with Jinshi develops."
+    },
+    {
+        name: "Season 3 - Cour 1",
+        folder: "season-3-cour-1",
+        count: 12,
+        released: 8,
+        description:
+        "After the Shi Clan rebellion, Maomao returns to her apothecary life. New clues, unusual events and a warning of disaster lead to another mystery."
+    },
+    {
+        name: "Season 3 - Cour 2 (April 2027)",
+        folder: "season-3-cour-2",
+        count: 12,
+        released: 0,
+        description:
+        "The second cour of Season 3 is scheduled for April 2027. Episodes will become available after their official release."
+    }
+];
+
+const seasonList = document.getElementById("seasonList");
+
+seasons.forEach((season, seasonIndex) => {
+    const card = document.createElement("div");
+    card.className = "season";
+
+    const head = document.createElement("button");
+    head.className = "season-head";
+    head.innerHTML =
+        `<span>${season.name}</span><span>＋</span>`;
+
+    const episodes = document.createElement("div");
+    episodes.className = "episodes";
+
+    head.addEventListener("click", () => {
+        const isOpen = episodes.classList.toggle("show");
+        head.querySelector("span:last-child").textContent =
+            isOpen ? "−" : "＋";
+    });
+
+    for (let i = 1; i <= season.count; i++) {
+        const released = i <= season.released;
+        const episode = document.createElement("div");
+        episode.className = "episode";
+
+        const title = document.createElement("h3");
+        title.textContent = `Episode ${i}`;
+
+        const status = document.createElement("div");
+        status.className = "status";
+        status.textContent = released
+            ? "● Released"
+            : "● Upcoming / Not released yet";
+
+        const description = document.createElement("p");
+        description.textContent = season.description;
+
+        const button = document.createElement("button");
+        button.className = "watch";
+        button.textContent = released ? "▶ Watch Now" : "Coming Soon";
+        button.disabled = !released;
+
+        if (released) {
+            button.addEventListener("click", () => {
+                playEpisode(season.folder, i, season.name);
+            });
+        }
+
+        episode.appendChild(title);
+        episode.appendChild(status);
+        episode.appendChild(description);
+        episode.appendChild(button);
+        episodes.appendChild(episode);
+    }
+
+    card.appendChild(head);
+    card.appendChild(episodes);
+    seasonList.appendChild(card);
+});
+
+function playEpisode(folder, number, seasonName) {
+    const video = document.getElementById("videoPlayer");
+    const playerSection = document.getElementById("playerSection");
+    const nowPlaying = document.getElementById("nowPlaying");
+
+    const path =
+        `videos/apothecary/${folder}/episode-${number}.mp4`;
+
+    nowPlaying.textContent =
+        `${seasonName} - Episode ${number}`;
+
+    video.src = path;
+    video.load();
+
+    playerSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    video.play().catch(() => {
+        alert(
+            "Video file nahi mili ya play nahi ho saki.\n\n" +
+            "Check karo ke MP4 file is location par mojood hai:\n" +
+            path
+        );
+    });
+}
+</script>
+
+</body>
+</html>

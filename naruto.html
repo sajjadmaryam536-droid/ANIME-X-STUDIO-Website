@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NARUTO ULTIMATE | Anime X Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--orange:#ff7b18;
+--gold:#ffc34d;
+--red:#ed3030;
+--bg:#08090d;
+--panel:#13151d;
+--muted:#a8a8b4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+header{
+height:76px;padding:0 6%;
+display:flex;align-items:center;justify-content:space-between;
+background:#090a0ff2;border-bottom:1px solid #ff8b2944;
+position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--orange)}
+.logo span{color:white}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{font-size:13px;color:#ddd;transition:.3s}
+.nav a:hover{color:var(--orange)}
+.home{
+border:1px solid var(--orange);padding:10px 17px;
+border-radius:25px;color:var(--orange)!important
+}
+
+.hero{
+min-height:650px;display:flex;align-items:center;
+padding:80px 8%;position:relative;overflow:hidden;
+background:
+radial-gradient(ellipse at 80% 50%,#d85b183b,transparent 40%),
+linear-gradient(110deg,#08090d 20%,#24130d 100%);
+}
+.hero:before{
+content:"";position:absolute;width:520px;height:520px;
+border:2px solid #ff9b2933;border-radius:50%;
+right:8%;top:60px;box-shadow:0 0 80px #ff721522,inset 0 0 90px #ff721522;
+animation:spin 22s linear infinite
+}
+.hero:after{
+content:"火";position:absolute;right:13%;top:70px;
+font-size:420px;color:#ff8a1710;font-weight:bold;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{position:relative;z-index:3;max-width:680px}
+.eyebrow{
+display:inline-block;color:var(--gold);border:1px solid #ff9e4777;
+padding:9px 16px;border-radius:25px;font-size:12px;letter-spacing:3px
+}
+.hero h1{
+font-size:clamp(65px,10vw,120px);line-height:.85;
+letter-spacing:-5px;margin:28px 0;
+text-shadow:0 0 35px #ff6c2877
+}
+.hero h1 span{color:var(--orange)}
+.hero h2{font-size:19px;color:#ffd18c;letter-spacing:3px}
+.hero p{color:#c5c2c0;line-height:1.9;margin:22px 0;max-width:570px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+display:inline-block;padding:15px 24px;background:var(--orange);
+color:#111;font-weight:900;border-radius:5px;cursor:pointer;border:0;
+transition:.3s
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #ff8b3988}
+.btn-outline{background:transparent;color:white;border:1px solid var(--orange)}
+.hero-stats{display:flex;gap:30px;margin-top:35px;flex-wrap:wrap}
+.stat strong{display:block;color:var(--gold);font-size:22px}
+.stat small{color:#999;font-size:11px;letter-spacing:1px}
+
+.section{padding:75px 8%}
+.section-heading{font-size:34px;margin-bottom:10px}
+.section-heading span{color:var(--orange)}
+.subtitle{color:var(--muted);line-height:1.7;margin-bottom:30px}
+
+.story{
+background:linear-gradient(120deg,#1d1b1a,#11131b);
+border:1px solid #ff873533;border-radius:13px;padding:30px;
+line-height:1.9;color:#d0c9c2
+}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.info-card{background:var(--panel);padding:20px;border:1px solid #ffffff12;border-radius:9px}
+.info-card small{display:block;color:#999;margin-bottom:9px}
+.info-card strong{color:var(--gold)}
+
+.character-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.character{
+min-height:200px;padding:22px;border-radius:10px;
+background:linear-gradient(145deg,#282019,#11131a);
+border:1px solid #ff873533;transition:.3s
+}
+.character:hover{transform:translateY(-7px);border-color:var(--orange);box-shadow:0 10px 35px #ff701522}
+.character-icon{font-size:35px;margin-bottom:15px}
+.character h3{color:#ffbd70;margin-bottom:9px}
+.character p{font-size:13px;color:#aaa;line-height:1.7}
+
+.saga-section{background:#0d0e14}
+.saga-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.saga{
+padding:25px 20px;background:linear-gradient(145deg,#26180f,#15141a);
+border:1px solid #ff8b3033;border-radius:10px;cursor:pointer;transition:.3s
+}
+.saga:hover{transform:translateY(-5px);border-color:var(--orange)}
+.saga .number{font-size:12px;color:var(--orange);letter-spacing:2px}
+.saga h3{margin:13px 0;color:#fff}
+.saga p{font-size:13px;color:#aaa;line-height:1.6}
+.saga button{
+margin-top:17px;padding:10px 15px;background:var(--orange);
+border:0;border-radius:4px;font-weight:bold;cursor:pointer
+}
+
+.episodes{background:#101017}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tab{
+padding:12px 18px;border:1px solid #ffffff25;border-radius:5px;
+background:#1b1b25;color:white;cursor:pointer
+}
+.tab.active{background:var(--orange);color:#111;border-color:var(--orange);font-weight:bold}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.filters input,.filters select{
+background:#1c1c26;border:1px solid #ff913344;color:white;
+padding:14px;border-radius:6px;outline:none
+}
+.filters input{flex:1;min-width:200px}
+.episode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.episode{
+padding:20px;background:linear-gradient(145deg,#211b19,#15151d);
+border:1px solid #ffffff12;border-radius:10px;transition:.3s
+}
+.episode:hover{border-color:var(--orange);transform:translateY(-4px)}
+.ep-tag{color:var(--gold);font-size:11px;letter-spacing:1px}
+.episode h3{margin:12px 0 8px}
+.episode p{color:#aaa;font-size:13px;line-height:1.6}
+.episode button{
+width:100%;padding:12px;margin-top:17px;border:0;
+background:var(--orange);color:#111;font-weight:900;border-radius:5px;cursor:pointer
+}
+.episode button:hover{background:var(--gold)}
+.empty{color:#aaa;padding:20px}
+
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.movie{
+padding:23px;background:#17151b;border:1px solid #ff963333;border-radius:10px
+}
+.movie h3{color:var(--gold);margin-bottom:10px}
+.movie p{color:#aaa;font-size:13px;line-height:1.7}
+.movie button{
+margin-top:15px;width:100%;padding:11px;background:transparent;
+color:var(--orange);border:1px solid var(--orange);border-radius:5px;cursor:pointer
+}
+
+.player-box{
+background:#15151e;padding:23px;border:1px solid #ff963355;border-radius:12px
+}
+.player-box h3{color:var(--gold);margin-bottom:15px}
+video{width:100%;max-height:550px;background:#000;border-radius:7px}
+.player-note{color:#999;font-size:13px;line-height:1.7;margin-top:13px}
+footer{
+text-align:center;padding:30px;background:#050609;color:#888;
+border-top:1px solid #ff873322;font-size:13px
+}
+footer strong{color:var(--orange)}
+
+@media(max-width:900px){
+.character-grid{grid-template-columns:repeat(3,1fr)}
+.saga-grid{grid-template-columns:repeat(2,1fr)}
+.info-grid{grid-template-columns:repeat(2,1fr)}
+.episode-grid,.movie-grid{grid-template-columns:repeat(2,1fr)}
+.nav{gap:12px}
+}
+@media(max-width:600px){
+header{padding:0 5%}
+.logo{font-size:18px}
+.nav a:not(.home){display:none}
+.hero{padding:75px 6%;min-height:620px}
+.hero:after{right:-60px;font-size:300px}
+.hero:before{right:-130px}
+.hero h1{letter-spacing:-3px}
+.section{padding:50px 6%}
+.character-grid,.episode-grid,.movie-grid{grid-template-columns:1fr}
+.saga-grid{grid-template-columns:1fr 1fr}
+.info-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">ANIME <span>X</span> STUDIO</a>
+<nav class="nav">
+<a href="#details">Details</a>
+<a href="#characters">Characters</a>
+<a href="#sagas">Series</a>
+<a href="#episodes">Episodes</a>
+<a href="index.html" class="home">⌂ Home</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">THE LEGENDARY NINJA UNIVERSE</div>
+<h1>NARUTO<br><span>ULTIMATE</span></h1>
+<h2>THE WILL OF FIRE 🔥</h2>
+<p>
+Believe it! Join Naruto Uzumaki on an unforgettable journey
+from a lonely ninja to a legendary hero. Experience powerful
+battles, friendships, rivalries and the legendary world of shinobi.
+</p>
+<div class="hero-buttons">
+<a href="#sagas" class="btn">▶ EXPLORE SERIES</a>
+<a href="#characters" class="btn btn-outline">MEET CHARACTERS</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><strong>忍</strong><small>NINJA WORLD</small></div>
+<div class="stat"><strong>🔥</strong><small>WILL OF FIRE</small></div>
+<div class="stat"><strong>⚡</strong><small>CHAKRA POWER</small></div>
+</div>
+</div>
+</section>
+
+<!-- DETAILS -->
+<section class="section" id="details">
+<h2 class="section-heading">THE WORLD OF <span>NARUTO</span></h2>
+<p class="subtitle">A legendary journey of courage, friendship and determination.</p>
+<div class="story">
+Naruto Uzumaki dreams of becoming the Hokage, the strongest
+ninja and leader of his village. Carrying a powerful secret
+within him, Naruto faces challenges, makes lifelong friends
+and discovers what it truly means to protect the people he loves.
+<br><br>
+This ultimate fan-made page brings together Naruto, Naruto
+Shippuden, Boruto and the Naruto movie collection in one place.
+</div>
+<div class="info-grid">
+<div class="info-card"><small>MAIN HERO</small><strong>Naruto Uzumaki</strong></div>
+<div class="info-card"><small>WORLD</small><strong>Hidden Leaf Village</strong></div>
+<div class="info-card"><small>POWER</small><strong>Chakra / Jutsu</strong></div>
+<div class="info-card"><small>LEGACY</small><strong>Will of Fire</strong></div>
+</div>
+</section>
+
+<!-- CHARACTERS -->
+<section class="section" id="characters">
+<h2 class="section-heading">LEGENDARY <span>SHINOBI</span></h2>
+<p class="subtitle">Meet the powerful ninjas of the Naruto universe.</p>
+<div class="character-grid">
+<div class="character"><div class="character-icon">🔥</div><h3>Naruto</h3><p>The ninja who never gives up and dreams of becoming Hokage.</p></div>
+<div class="character"><div class="character-icon">🔴</div><h3>Sasuke</h3><p>A talented Uchiha ninja with powerful Sharingan abilities.</p></div>
+<div class="character"><div class="character-icon">⚡</div><h3>Kakashi</h3><p>The Copy Ninja and legendary teacher of Team 7.</p></div>
+<div class="character"><div class="character-icon">🌙</div><h3>Itachi</h3><p>An extraordinary Uchiha whose story hides many secrets.</p></div>
+<div class="character"><div class="character-icon">☠️</div><h3>Madara</h3><p>One of the most powerful and feared shinobi in history.</p></div>
+</div>
+</section>
+
+<!-- SERIES -->
+<section class="section saga-section" id="sagas">
+<h2 class="section-heading">CHOOSE YOUR <span>UNIVERSE</span></h2>
+<p class="subtitle">Four sections. One legendary ninja world.</p>
+<div class="saga-grid">
+<div class="saga" onclick="selectSeries('naruto')">
+<div class="number">01 • ORIGINAL SERIES</div>
+<h3>NARUTO</h3>
+<p>Discover Naruto's early journey, Team 7 and the Hidden Leaf Village.</p>
+<button>Explore Episodes →</button>
+</div>
+<div class="saga" onclick="selectSeries('shippuden')">
+<div class="number">02 • THE NEXT CHAPTER</div>
+<h3>NARUTO SHIPPUDEN</h3>
+<p>Follow Naruto's return and the great battles of the shinobi world.</p>
+<button>Explore Episodes →</button>
+</div>
+<div class="saga" onclick="selectSeries('boruto')">
+<div class="number">03 • NEW GENERATION</div>
+<h3>BORUTO</h3>
+<p>Enter a new era with Boruto Uzumaki and the next generation.</p>
+<button>Explore Episodes →</button>
+</div>
+<div class="saga" onclick="selectSeries('movies')">
+<div class="number">04 • MOVIE COLLECTION</div>
+<h3>NARUTO MOVIES</h3>
+<p>Explore cinematic adventures from the Naruto universe.</p>
+<button>Explore Movies →</button>
+</div>
+</div>
+</section>
+
+<!-- EPISODES -->
+<section class="section episodes" id="episodes">
+<h2 class="section-heading">EPISODE <span>DATABASE</span></h2>
+<p class="subtitle">Select your series, search episodes and start watching.</p>
+
+<div class="tabs">
+<button class="tab active" data-series="naruto">Naruto</button>
+<button class="tab" data-series="shippuden">Shippuden</button>
+<button class="tab" data-series="boruto">Boruto</button>
+</div>
+
+<div class="filters">
+<input id="search" placeholder="Search episode number or title...">
+<select id="seasonFilter">
+<option value="all">All Seasons</option>
+</select>
+</div>
+
+<div class="episode-grid" id="episodeGrid"></div>
+</section>
+
+<!-- MOVIES -->
+<section class="section" id="movies">
+<h2 class="section-heading">NARUTO <span>MOVIE COLLECTION</span></h2>
+<p class="subtitle">Select a movie to load it into the video player.</p>
+<div class="movie-grid" id="movieGrid"></div>
+</section>
+
+<!-- VIDEO PLAYER -->
+<section class="section" id="watch">
+<h2 class="section-heading">ULTIMATE <span>WATCH PLAYER</span></h2>
+<p class="subtitle">Your selected episode or movie plays here.</p>
+<div class="player-box">
+<h3 id="playerTitle">NARUTO — SELECT AN EPISODE</h3>
+<video id="videoPlayer" controls playsinline preload="metadata">
+Your browser does not support HTML video.
+</video>
+<p class="player-note">
+If a video does not play, check the MP4 filename and folder.
+Add your legally obtained video files to the matching folders.
+</p>
+</div>
+</section>
+
+<footer>
+<strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved
+</footer>
+
+<script>
+/* SERIES DATA */
+const seriesData={
+naruto:{
+name:"Naruto",
+folder:"naruto",
+seasons:[
+{name:"Original Naruto",count:220}
+]
+},
+shippuden:{
+name:"Naruto Shippuden",
+folder:"naruto-shippuden",
+seasons:[
+{name:"Shippuden Season 1",count:32},
+{name:"Shippuden Season 2",count:21},
+{name:"Shippuden Season 3",count:18},
+{name:"Shippuden Season 4",count:17},
+{name:"Shippuden Season 5",count:24},
+{name:"Shippuden Season 6",count:31},
+{name:"Shippuden Season 7",count:8},
+{name:"Shippuden Season 8",count:24},
+{name:"Shippuden Season 9",count:21},
+{name:"Shippuden Season 10",count:25},
+{name:"Shippuden Season 11",count:21},
+{name:"Shippuden Season 12",count:33},
+{name:"Shippuden Season 13",count:20},
+{name:"Shippuden Season 14",count:25},
+{name:"Shippuden Season 15",count:28},
+{name:"Shippuden Season 16",count:13},
+{name:"Shippuden Season 17",count:11},
+{name:"Shippuden Season 18",count:21},
+{name:"Shippuden Season 19",count:20},
+{name:"Shippuden Season 20",count:21}
+]
+},
+boruto:{
+name:"Boruto",
+folder:"boruto",
+seasons:[
+{name:"Boruto Season 1",count:51},
+{name:"Boruto Season 2",count:50},
+{name:"Boruto Season 3",count:50},
+{name:"Boruto Season 4",count:44}
+]
+}
+};
+
+let currentSeries="naruto";
+let episodes=[];
+
+function buildEpisodes(){
+episodes=[];
+const data=seriesData[currentSeries];
+
+data.seasons.forEach((season,index)=>{
+for(let i=1;i<=season.count;i++){
+episodes.push({
+series:currentSeries,
+season:index+1,
+number:i,
+title:"Episode "+i,
+arc:season.name
+});
+}
+});
+}
+
+function renderSeasonOptions(){
+const select=document.getElementById("seasonFilter");
+select.innerHTML='<option value="all">All Seasons</option>';
+
+seriesData[currentSeries].seasons.forEach((s,index)=>{
+const option=document.createElement("option");
+option.value=String(index+1);
+option.textContent=s.name;
+select.appendChild(option);
+});
+}
+
+function renderEpisodes(){
+const term=document.getElementById("search").value.toLowerCase();
+const selected=document.getElementById("seasonFilter").value;
+const grid=document.getElementById("episodeGrid");
+
+const filtered=episodes.filter(ep=>{
+const seasonMatch=selected==="all"||String(ep.season)===selected;
+const textMatch=(ep.title+" "+ep.arc+" "+ep.number).toLowerCase().includes(term);
+return seasonMatch&&textMatch;
+});
+
+grid.innerHTML="";
+
+if(!filtered.length){
+grid.innerHTML='<p class="empty">No episodes found.</p>';
+return;
+}
+
+filtered.forEach(ep=>{
+const card=document.createElement("div");
+card.className="episode";
+card.innerHTML=`
+<div class="ep-tag">${seriesData[currentSeries].name.toUpperCase()} • SEASON ${ep.season} • EPISODE ${ep.number}</div>
+<h3>${ep.title}</h3>
+<p>${ep.arc} — Episode ${ep.number}</p>
+<button type="button">▶ WATCH NOW</button>`;
+
+card.querySelector("button").addEventListener("click",()=>playEpisode(ep));
+grid.appendChild(card);
+});
+}
+
+function selectSeries(series){
+if(series==="movies"){
+document.getElementById("movies").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+currentSeries=series;
+document.getElementById("search").value="";
+document.getElementById("seasonFilter").value="all";
+
+document.querySelectorAll(".tab").forEach(tab=>{
+tab.classList.toggle("active",tab.dataset.series===series);
+});
+
+buildEpisodes();
+renderSeasonOptions();
+renderEpisodes();
+document.getElementById("episodes").scrollIntoView({behavior:"smooth"});
+}
+
+function playEpisode(ep){
+const player=document.getElementById("videoPlayer");
+const data=seriesData[ep.series];
+
+document.getElementById("playerTitle").textContent=
+`${data.name.toUpperCase()} — SEASON ${ep.season} EPISODE ${ep.number}`;
+
+player.src=`videos/${data.folder}/season-${ep.season}/episode-${ep.number}.mp4`;
+player.load();
+
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+player.play().catch(()=>{});
+}
+
+/* MOVIE COLLECTION */
+const movies=[
+"Naruto the Movie: Ninja Clash in the Land of Snow",
+"Naruto the Movie: Legend of the Stone of Gelel",
+"Naruto the Movie: Guardians of the Crescent Moon Kingdom",
+"Naruto Shippuden the Movie",
+"Naruto Shippuden the Movie: Bonds",
+"Naruto Shippuden the Movie: The Will of Fire",
+"Naruto Shippuden the Movie: The Lost Tower",
+"Naruto Shippuden the Movie: Blood Prison",
+"Naruto Shippuden the Movie: Road to Ninja",
+"The Last: Naruto the Movie",
+"Boruto: Naruto the Movie"
+];
+
+const movieGrid=document.getElementById("movieGrid");
+
+movies.forEach((name,index)=>{
+const card=document.createElement("div");
+card.className="movie";
+card.innerHTML=`
+<h3>${name}</h3>
+<p>Naruto Universe Movie Collection</p>
+<button type="button">▶ WATCH MOVIE</button>`;
+
+card.querySelector("button").addEventListener("click",()=>{
+const player=document.getElementById("videoPlayer");
+document.getElementById("playerTitle").textContent=name;
+player.src=`videos/naruto-movies/movie-${index+1}.mp4`;
+player.load();
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+player.play().catch(()=>{});
+});
+
+movieGrid.appendChild(card);
+});
+
+/* EVENTS */
+document.querySelectorAll(".tab").forEach(tab=>{
+tab.addEventListener("click",()=>selectSeries(tab.dataset.series));
+});
+
+document.getElementById("search").addEventListener("input",renderEpisodes);
+document.getElementById("seasonFilter").addEventListener("change",renderEpisodes);
+
+buildEpisodes();
+renderSeasonOptions();
+renderEpisodes();
+</script>
+
+</body>
+</html>
