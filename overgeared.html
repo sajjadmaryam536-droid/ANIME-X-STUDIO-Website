@@ -9,306 +9,170 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --purple:#9b5cff;
-  --blue:#20cfff;
-  --bg:#070810;
-  --card:#111321;
-}
-body{
-  background:var(--bg);
-  color:#fff;
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+--blue:#48c8ff;
+--orange:#ff9b43;
+--bg:#070b13;
+--panel:#111a28;
+--panel2:#172438;
+--text:#fff;
+--muted:#aebdce;
 }
 html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
 nav{
-  height:70px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#080912;
-  border-bottom:1px solid #24243b;
-  position:sticky;
-  top:0;
-  z-index:100;
+height:70px;padding:0 7%;display:flex;align-items:center;
+justify-content:space-between;background:#080e18;
+border-bottom:1px solid #26384b;position:sticky;top:0;z-index:100
 }
-.logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:2px;
-  color:white;
-}
-.logo span{color:var(--purple)}
-nav a{
-  color:#ddd;
-  text-decoration:none;
-  font-size:14px;
-  margin-left:22px;
-}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:white}
+.logo span{color:var(--orange)}
+nav a{color:#ddd;font-size:14px;margin-left:22px}
 nav a:hover{color:var(--blue)}
 
 .hero{
-  min-height:590px;
-  padding:90px 8%;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  background:
-  linear-gradient(90deg,#070810 5%,rgba(7,8,16,.94) 40%,rgba(7,8,16,.25) 100%),
-  radial-gradient(circle at 75% 45%,#5425a8 0%,#15102d 32%,#070810 72%);
+min-height:620px;padding:85px 8%;display:flex;align-items:center;
+position:relative;overflow:hidden;
+background:
+linear-gradient(90deg,#070b13 4%,rgba(7,11,19,.95) 36%,rgba(7,11,19,.35) 100%),
+url("https://raw.githubusercontent.com/Anime-Sama/IMG/img/contenu/overgeared.jpg") center 30%/cover no-repeat;
 }
 .hero:before{
-  content:"";
-  position:absolute;
-  width:420px;height:420px;
-  right:10%;top:12%;
-  border:2px solid rgba(155,92,255,.35);
-  border-radius:50%;
-  box-shadow:0 0 50px #7b35ff, inset 0 0 60px #5425a8;
-  animation:spin 18s linear infinite;
+content:"";position:absolute;width:430px;height:430px;right:9%;top:14%;
+border:2px solid rgba(72,200,255,.35);border-radius:50%;
+box-shadow:0 0 55px #48c8ff55,inset 0 0 60px #48c8ff22;
+animation:spin 20s linear infinite
 }
 .hero:after{
-  content:"";
-  position:absolute;
-  width:300px;height:300px;
-  right:14%;top:22%;
-  border:1px solid rgba(32,207,255,.5);
-  border-radius:50%;
-  box-shadow:0 0 35px #20cfff;
-  animation:spin 12s linear infinite reverse;
+content:"";position:absolute;width:310px;height:310px;right:13%;top:24%;
+border:2px solid rgba(255,155,67,.5);border-radius:50%;
+box-shadow:0 0 35px #ff9b4344;
+animation:spin 13s linear infinite reverse
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-content{position:relative;z-index:2;max-width:650px}
 .tag{
-  display:inline-block;
-  padding:8px 15px;
-  border:1px solid var(--purple);
-  color:#d6baff;
-  border-radius:30px;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:20px;
+display:inline-block;padding:8px 15px;border:1px solid var(--orange);
+color:#ffd2a8;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:20px
 }
 .hero h1{
-  font-size:clamp(48px,8vw,90px);
-  font-weight:1000;
-  letter-spacing:4px;
-  line-height:1;
-  background:linear-gradient(90deg,#fff,#c59aff,#42dfff);
-  -webkit-background-clip:text;
-  color:transparent;
-  text-shadow:0 0 35px rgba(155,92,255,.2);
+font-size:clamp(48px,8vw,90px);font-weight:1000;letter-spacing:4px;line-height:1;
+background:linear-gradient(90deg,#fff,#8cddff,#ffb36d);
+-webkit-background-clip:text;color:transparent
 }
-.subtitle{
-  color:#b9a4e7;
-  letter-spacing:5px;
-  margin:15px 0 22px;
-  font-size:14px;
-}
-.hero p{
-  color:#c3c3d0;
-  line-height:1.8;
-  max-width:570px;
-  font-size:15px;
-}
+.subtitle{color:var(--blue);letter-spacing:5px;margin:15px 0 22px;font-size:14px}
+.hero p{color:#d0d9e5;line-height:1.8;max-width:570px;font-size:15px}
 .hero-buttons{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.btn{
-  display:inline-block;
-  padding:14px 25px;
-  border-radius:5px;
-  text-decoration:none;
-  font-weight:bold;
-  transition:.3s;
-  cursor:pointer;
-  border:0;
-}
-.primary{
-  color:white;
-  background:linear-gradient(90deg,#7134d5,#248bdc);
-  box-shadow:0 0 22px #7439cf66;
-}
-.secondary{
-  color:white;
-  border:1px solid #777;
-  background:#171725;
-}
-.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #854aff}
+.btn{display:inline-block;padding:14px 25px;border-radius:5px;font-weight:bold;transition:.3s;cursor:pointer;border:0}
+.primary{color:#07111c;background:linear-gradient(90deg,var(--blue),var(--orange));box-shadow:0 0 22px #48c8ff44}
+.secondary{color:white;border:1px solid #71859a;background:#111a28}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #48c8ff66}
 
 .container{width:85%;max-width:1200px;margin:auto}
 section{padding:65px 0}
-.section-title{
-  font-size:27px;
-  margin-bottom:25px;
-  border-left:4px solid var(--purple);
-  padding-left:14px;
-}
-.about{
-  background:linear-gradient(180deg,#0b0c17,#090a12);
-}
-.about p{
-  color:#b9bacb;
-  line-height:1.9;
-  font-size:15px;
-  max-width:950px;
-}
-.info-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:14px;
-  margin-top:28px;
-}
-.info{
-  background:var(--card);
-  border:1px solid #25253b;
-  padding:18px;
-  border-radius:9px;
-}
-.info small{color:#999;display:block;margin-bottom:8px}
-.info strong{color:#c9a5ff}
+.section-title{font-size:27px;margin-bottom:25px;border-left:4px solid var(--orange);padding-left:14px}
+.about{background:linear-gradient(180deg,#0c1420,#090e17)}
+.about p{color:var(--muted);line-height:1.9;font-size:15px;max-width:950px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
+.info{background:var(--panel);border:1px solid #293d52;padding:18px;border-radius:9px}
+.info small{color:#9aaec2;display:block;margin-bottom:8px}
+.info strong{color:var(--blue)}
 
-.characters{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:18px;
-}
+.characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
 .character{
-  background:linear-gradient(145deg,#17152a,#0e101b);
-  border:1px solid #30264c;
-  border-radius:12px;
-  padding:25px 18px;
-  text-align:center;
-  transition:.3s;
+background:linear-gradient(145deg,#17263a,#0e1725);
+border:1px solid #2c4359;border-radius:12px;overflow:hidden;
+text-align:center;transition:.3s
 }
-.character:hover{
-  transform:translateY(-7px);
-  border-color:var(--purple);
-  box-shadow:0 0 25px #873dff35;
+.character:hover{transform:translateY(-7px);border-color:var(--orange);box-shadow:0 0 25px #ff9b4322}
+.character img{
+width:100%;height:230px;object-fit:cover;object-position:top center;
+display:block;background:#172438
 }
-.character .avatar{
-  width:90px;height:90px;
-  margin:0 auto 15px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:32px;
-  font-weight:bold;
-  color:white;
-  background:linear-gradient(135deg,#7134d5,#1689bd);
-  box-shadow:0 0 22px #854aff66;
-}
-.character h3{margin-bottom:8px}
-.character p{font-size:12px;color:#aaa;line-height:1.6}
+.character-info{padding:18px}
+.character h3{margin-bottom:8px;color:#fff}
+.character p{font-size:12px;color:#aebdce;line-height:1.6}
 
-.episodes-section{
-  background:radial-gradient(circle at top right,#20123c,#090a12 55%);
-}
-.episode-tools{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
+.episodes-section{background:radial-gradient(circle at top right,#152c40,#090e17 58%)}
+.episode-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
 .episode-tools input,.episode-tools select{
-  padding:13px 15px;
-  background:#141525;
-  border:1px solid #37334f;
-  color:white;
-  border-radius:6px;
-  outline:none;
+padding:13px 15px;background:#141f30;border:1px solid #38516b;
+color:white;border-radius:6px;outline:none
 }
 .episode-tools input{flex:1;min-width:200px}
 .episode-tools select{min-width:150px}
+
+.season{
+background:#111a28;border:1px solid #344c63;
+border-radius:10px;margin:15px 0;overflow:hidden
+}
+.season-head{
+width:100%;padding:19px 20px;
+background:linear-gradient(90deg,#173d58,#182437);
+border:0;color:#aee8ff;font-size:16px;font-weight:bold;
+cursor:pointer;display:flex;justify-content:space-between;
+align-items:center;text-align:left
+}
+.season-head:hover{background:linear-gradient(90deg,#205578,#202d40)}
+.season-content{display:none;padding:17px}
+.season-content.show{display:block}
+
 .episode-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:17px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px
 }
 .episode{
-  background:#111321;
-  border:1px solid #292941;
-  border-radius:9px;
-  overflow:hidden;
-  transition:.3s;
+background:#111a28;border:1px solid #293d52;
+border-radius:9px;overflow:hidden;transition:.3s
 }
-.episode:hover{
-  transform:translateY(-5px);
-  border-color:var(--blue);
-  box-shadow:0 0 20px #20cfff22;
-}
+.episode:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:0 0 20px #ff9b4322}
 .ep-art{
-  height:125px;
-  display:grid;
-  place-items:center;
-  background:
-  radial-gradient(circle,#6231a4 0%,#21133f 42%,#10111d 75%);
-  color:#e5d4ff;
-  font-size:35px;
-  font-weight:900;
-  position:relative;
+height:145px;display:grid;place-items:center;
+background:
+linear-gradient(0deg,rgba(5,12,21,.65),rgba(5,12,21,.15)),
+url("https://asianmoviepulse.com/wp-content/uploads/2023/10/overgeared-vol-1-review.jpg") center 25%/cover;
+color:white;font-size:35px;font-weight:900;position:relative
 }
-.ep-art span{
-  position:absolute;
-  bottom:10px;right:12px;
-  font-size:11px;
-  color:#c5b4e8;
-}
+.ep-art span{position:absolute;bottom:10px;right:12px;font-size:11px;color:#ffd0a6}
 .ep-info{padding:17px}
 .ep-info small{color:var(--blue)}
 .ep-info h3{font-size:16px;margin:8px 0}
-.ep-info p{font-size:12px;color:#999;line-height:1.6;min-height:38px}
+.ep-info p{font-size:12px;color:#aebdce;line-height:1.6;min-height:38px}
 .watch-btn{
-  width:100%;
-  padding:11px;
-  margin-top:14px;
-  background:linear-gradient(90deg,#743bd0,#147fb5);
-  border:0;border-radius:5px;
-  color:white;font-weight:bold;
-  cursor:pointer;
+width:100%;padding:11px;margin-top:14px;
+background:linear-gradient(90deg,var(--blue),var(--orange));
+border:0;border-radius:5px;color:#07111c;font-weight:bold;cursor:pointer
 }
-.watch-btn:hover{filter:brightness(1.2)}
+.watch-btn:hover{filter:brightness(1.12)}
+.empty{color:#aaa;padding:20px}
 
-.player-section{background:#080912}
-.player-box{
-  background:#111321;
-  padding:20px;
-  border:1px solid #30294b;
-  border-radius:12px;
+.player-section{background:#080e18}
+.player-box{background:#111a28;padding:20px;border:1px solid #344c63;border-radius:12px}
+#videoPlayer,#drivePlayer{
+width:100%;height:520px;max-height:550px;background:#000;border-radius:8px;border:0
 }
-#videoPlayer{
-  width:100%;
-  max-height:550px;
-  background:#000;
-  border-radius:8px;
-}
+#drivePlayer{display:none}
 .player-caption{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-top:15px;
-  color:#aaa;
+display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+margin-top:15px;color:#aebdce
 }
-#nowPlaying{color:#d6baff;font-weight:bold}
+#nowPlaying{color:#8cddff;font-weight:bold}
+.player-note{font-size:12px;color:#9eafc0;line-height:1.7;margin-top:13px}
 
-footer{
-  text-align:center;
-  padding:28px 15px;
-  color:#888;
-  background:#05060b;
-  border-top:1px solid #252139;
-  font-size:13px;
-}
-footer span{color:#b58aff}
+footer{text-align:center;padding:28px 15px;color:#8998a8;background:#05080e;border-top:1px solid #26384b;font-size:13px}
+footer span{color:var(--orange)}
 
 @media(max-width:700px){
-  nav{padding:0 5%}
-  nav a{margin-left:10px;font-size:12px}
-  .hero{padding:75px 7%;min-height:550px}
-  .hero:before{right:-100px;opacity:.5}
-  .hero:after{right:-50px;opacity:.5}
-  .container{width:90%}
+nav{padding:0 5%;height:64px}
+.logo{font-size:18px}
+nav a{margin-left:9px;font-size:11px}
+.hero{padding:75px 7%;min-height:550px;background-position:62% center}
+.hero:before{right:-100px;opacity:.5}
+.hero:after{right:-50px;opacity:.5}
+.container{width:90%}
+.character img{height:210px}
+#videoPlayer,#drivePlayer{height:300px}
 }
 </style>
 </head>
@@ -316,198 +180,371 @@ footer span{color:#b58aff}
 <body>
 
 <nav>
-  <div class="logo">ANIME <span>X</span> STUDIO</div>
-  <div>
-    <a href="index.html">Home</a>
-    <a href="#details">Details</a>
-    <a href="#episodes">Episodes</a>
-  </div>
+<div class="logo">ANIME <span>X</span> STUDIO</div>
+<div>
+<a href="index.html">Home</a>
+<a href="#details">Details</a>
+<a href="#characters">Characters</a>
+<a href="#episodes">Episodes</a>
+</div>
 </nav>
 
 <header class="hero">
-  <div class="hero-content">
-    <div class="tag">FANTASY • ACTION • ADVENTURE</div>
-    <h1>OVERGEARED</h1>
-    <div class="subtitle">THE LEGENDARY BLACKSMITH</div>
-    <p>
-      Shin Youngwoo, known in the virtual world as Grid, is an unlucky
-      player whose life changes after discovering a legendary class.
-      With the power to craft extraordinary equipment, he begins a
-      journey from an ordinary player to a legendary blacksmith.
-    </p>
-    <div class="hero-buttons">
-      <a href="#episodes" class="btn primary">▶ EXPLORE EPISODES</a>
-      <a href="#details" class="btn secondary">VIEW DETAILS</a>
-    </div>
-  </div>
+<div class="hero-content">
+<div class="tag">FANTASY • ACTION • ADVENTURE</div>
+<h1>OVERGEARED</h1>
+<div class="subtitle">THE LEGENDARY BLACKSMITH</div>
+<p>
+Shin Youngwoo, known in the virtual world as Grid, is an unlucky
+player whose life changes after discovering a legendary class.
+With the power to craft extraordinary equipment, he begins a
+journey from an ordinary player to a legendary blacksmith.
+</p>
+<div class="hero-buttons">
+<a href="#episodes" class="btn primary">▶ EXPLORE EPISODES</a>
+<a href="#details" class="btn secondary">VIEW DETAILS</a>
+</div>
+</div>
 </header>
 
 <section class="about" id="details">
-  <div class="container">
-    <h2 class="section-title">Anime Details</h2>
-    <p>
-      Overgeared follows Shin Youngwoo, a struggling gamer who spends
-      most of his time playing the virtual reality game Satisfy.
-      After finding a rare legendary class, he gains the ability to
-      create powerful weapons and armor. His crafting skills, battles,
-      friendships and ambition gradually change his destiny.
-    </p>
-
-    <div class="info-grid">
-      <div class="info"><small>Anime Name</small><strong>Overgeared</strong></div>
-      <div class="info"><small>Main Character</small><strong>Shin Youngwoo (Grid)</strong></div>
-      <div class="info"><small>Genre</small><strong>Action / Fantasy</strong></div>
-      <div class="info"><small>World</small><strong>Satisfy</strong></div>
-      <div class="info"><small>Theme</small><strong>Gaming / Adventure</strong></div>
-    </div>
-  </div>
+<div class="container">
+<h2 class="section-title">Anime Details</h2>
+<p>
+Overgeared follows Shin Youngwoo, a struggling gamer who spends
+most of his time playing the virtual reality game Satisfy.
+After finding a rare legendary class, he gains the ability to
+create powerful weapons and armor. His crafting skills, battles,
+friendships and ambition gradually change his destiny.
+</p>
+<div class="info-grid">
+<div class="info"><small>Anime Name</small><strong>Overgeared</strong></div>
+<div class="info"><small>Main Character</small><strong>Shin Youngwoo (Grid)</strong></div>
+<div class="info"><small>Genre</small><strong>Action / Fantasy</strong></div>
+<div class="info"><small>World</small><strong>Satisfy</strong></div>
+<div class="info"><small>Theme</small><strong>Gaming / Adventure</strong></div>
+</div>
+</div>
 </section>
 
-<section>
-  <div class="container">
-    <h2 class="section-title">Main Characters</h2>
-    <div class="characters">
-      <div class="character">
-        <div class="avatar">G</div>
-        <h3>Grid</h3>
-        <p>Shin Youngwoo, the legendary blacksmith and central hero.</p>
-      </div>
-      <div class="character">
-        <div class="avatar">Y</div>
-        <h3>Yura</h3>
-        <p>A powerful player known for her combat abilities.</p>
-      </div>
-      <div class="character">
-        <div class="avatar">J</div>
-        <h3>Jishuka</h3>
-        <p>A skilled archer and an important member of Grid's journey.</p>
-      </div>
-      <div class="character">
-        <div class="avatar">K</div>
-        <h3>Khan</h3>
-        <p>A blacksmith who plays an important role in Grid's early story.</p>
-      </div>
-      <div class="character">
-        <div class="avatar">B</div>
-        <h3>Braham</h3>
-        <p>A powerful legendary figure connected to magic and knowledge.</p>
-      </div>
-    </div>
-  </div>
+<section id="characters">
+<div class="container">
+<h2 class="section-title">Main Characters</h2>
+<div class="characters">
+
+<div class="character">
+<img src="https://raw.githubusercontent.com/Anime-Sama/IMG/img/contenu/overgeared.jpg" alt="Grid from Overgeared" loading="lazy">
+<div class="character-info">
+<h3>Grid</h3>
+<p>Shin Youngwoo, the legendary blacksmith and central hero.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://www.animenewsnetwork.com/images/cms/news.9/238075/yura.jpg" alt="Yura from Overgeared" loading="lazy">
+<div class="character-info">
+<h3>Yura</h3>
+<p>A powerful player known for her combat abilities.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://cdn.anime-planet.com/characters/primary/jishuka-1.webp?t=1629553989" alt="Jishuka from Overgeared" loading="lazy">
+<div class="character-info">
+<h3>Jishuka</h3>
+<p>A skilled archer and an important member of Grid's journey.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://yenpress.com/uploads/preview/9798400900952/single/027.jpg" alt="Khan from Overgeared" loading="lazy">
+<div class="character-info">
+<h3>Khan</h3>
+<p>A blacksmith who plays an important role in Grid's early story.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://static.promediateknologi.id/crop/0x0%3A0x0/1200x0/webp/photo/2023/01/09/2277595595.jpg" alt="Braham from Overgeared" loading="lazy">
+<div class="character-info">
+<h3>Braham</h3>
+<p>A powerful legendary figure connected to magic and knowledge.</p>
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
 <section class="episodes-section" id="episodes">
-  <div class="container">
-    <h2 class="section-title">Overgeared Episodes</h2>
-    <p style="color:#999;margin:-12px 0 22px;font-size:13px">
-      Demo episode cards — replace these entries with verified official episode information when available.
-    </p>
+<div class="container">
+<h2 class="section-title">Overgeared Episodes</h2>
+<p style="color:#aebdce;margin:-12px 0 22px;font-size:13px">
+Episode list — add your own verified video links below.
+</p>
 
-    <div class="episode-tools">
-      <input type="text" id="searchEpisode" placeholder="Search episode..." oninput="renderEpisodes()">
-      <select id="seasonFilter" onchange="renderEpisodes()">
-        <option value="all">All Seasons</option>
-        <option value="1">Season 1</option>
-      </select>
-    </div>
+<div class="episode-tools">
+<input type="text" id="searchEpisode" placeholder="Search episode...">
+<select id="seasonFilter">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+</select>
+</div>
 
-    <div class="episode-grid" id="episodeGrid"></div>
-  </div>
+<div id="episodeGrid"></div>
+</div>
 </section>
 
 <section class="player-section" id="player">
-  <div class="container">
-    <h2 class="section-title">Watch Anime</h2>
-    <div class="player-box">
-      <video id="videoPlayer" controls playsinline>
-        <source id="videoSource" src="" type="video/mp4">
-        Your browser does not support HTML video.
-      </video>
-      <div class="player-caption">
-        <span id="nowPlaying">Select an episode to start watching</span>
-        <span>ANIME X STUDIO PLAYER</span>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<h2 class="section-title">Watch Anime</h2>
+<div class="player-box">
+<video id="videoPlayer" controls playsinline preload="metadata">
+Your browser does not support HTML video.
+</video>
+
+<iframe id="drivePlayer"
+allow="autoplay; fullscreen; picture-in-picture"
+allowfullscreen
+title="Google Drive Video Player"></iframe>
+
+<div class="player-caption">
+<span id="nowPlaying">Select an episode to start watching</span>
+<span>ANIME X STUDIO PLAYER</span>
+</div>
+
+<p class="player-note">
+Google Drive videos must be shared as Anyone with the link — Viewer.
+If no Drive link is added, the player will try the local MP4 file.
+</p>
+</div>
+</div>
 </section>
 
 <footer>
-  <span>ANIME X STUDIO</span> © 2026 | All Rights Reserved
+<span>ANIME X STUDIO</span> © 2026 | All Rights Reserved
 </footer>
 
 <script>
+
+/* GOOGLE DRIVE VIDEO LINKS
+   Format: season-episode
+*/
+
+const driveLinks = {
+"1-1":"",
+"1-2":"",
+"1-3":"",
+"1-4":"",
+"1-5":"",
+"1-6":"",
+"1-7":"",
+"1-8":"",
+"1-9":"",
+"1-10":"",
+"1-11":"",
+"1-12":""
+};
+
+/* EPISODE DATA
+   These are editable placeholder episode titles,
+   not a verified official episode schedule.
+*/
+
 const episodes = [
-  {season:1, number:1, title:"The Legendary Class", desc:"Grid discovers an extraordinary opportunity."},
-  {season:1, number:2, title:"A New Beginning", desc:"A new chapter begins in the world of Satisfy."},
-  {season:1, number:3, title:"The Blacksmith's Path", desc:"Grid starts learning the power of crafting."},
-  {season:1, number:4, title:"First Challenge", desc:"A difficult challenge tests Grid's abilities."},
-  {season:1, number:5, title:"Legendary Equipment", desc:"The value of legendary equipment becomes clear."},
-  {season:1, number:6, title:"Power and Progress", desc:"Grid works to improve his skills."},
-  {season:1, number:7, title:"A Dangerous Encounter", desc:"A dangerous opponent appears."},
-  {season:1, number:8, title:"The World of Satisfy", desc:"New places and possibilities open up."},
-  {season:1, number:9, title:"A Stronger Grid", desc:"Grid continues his journey toward greatness."},
-  {season:1, number:10, title:"The Next Adventure", desc:"A new adventure awaits."},
-  {season:1, number:11, title:"The Road to Legend", desc:"Grid faces another test on his path."},
-  {season:1, number:12, title:"Beyond Limits", desc:"The journey continues beyond expectations."}
+{season:1,number:1,title:"The Legendary Class",desc:"Grid discovers an extraordinary opportunity."},
+{season:1,number:2,title:"A New Beginning",desc:"A new chapter begins in the world of Satisfy."},
+{season:1,number:3,title:"The Blacksmith's Path",desc:"Grid starts learning the power of crafting."},
+{season:1,number:4,title:"First Challenge",desc:"A difficult challenge tests Grid's abilities."},
+{season:1,number:5,title:"Legendary Equipment",desc:"The value of legendary equipment becomes clear."},
+{season:1,number:6,title:"Power and Progress",desc:"Grid works to improve his skills."},
+{season:1,number:7,title:"A Dangerous Encounter",desc:"A dangerous opponent appears."},
+{season:1,number:8,title:"The World of Satisfy",desc:"New places and possibilities open up."},
+{season:1,number:9,title:"A Stronger Grid",desc:"Grid continues his journey toward greatness."},
+{season:1,number:10,title:"The Next Adventure",desc:"A new adventure awaits."},
+{season:1,number:11,title:"The Road to Legend",desc:"Grid faces another test on his path."},
+{season:1,number:12,title:"Beyond Limits",desc:"The journey continues beyond expectations."}
 ];
 
+/* GOOGLE DRIVE LINK CONVERTER */
+
+function getGoogleDrivePreview(link){
+if(!link)return "";
+
+const clean=link.trim();
+let match=clean.match(/\/file\/d\/([^/]+)/);
+
+if(!match)match=clean.match(/[?&]id=([^&]+)/);
+
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
+}
+
+if(clean.includes("drive.google.com") && clean.includes("/preview")){
+return clean;
+}
+
+return "";
+}
+
+/* VIDEO PLAYER */
+
+function loadPlayer(title,driveLink,localPath){
+const video=document.getElementById("videoPlayer");
+const iframe=document.getElementById("drivePlayer");
+
+document.getElementById("nowPlaying").textContent="Now Playing: "+title;
+
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+iframe.src="about:blank";
+
+const previewURL=getGoogleDrivePreview(driveLink);
+
+if(previewURL){
+video.style.display="none";
+iframe.style.display="block";
+iframe.src=previewURL;
+}else{
+iframe.style.display="none";
+video.style.display="block";
+video.src=localPath;
+video.load();
+
+video.play().catch(()=>{
+document.getElementById("nowPlaying").textContent=
+"Selected: "+title+" — Check your local MP4 file or add a Google Drive link.";
+});
+}
+
+document.getElementById("player").scrollIntoView({behavior:"smooth"});
+}
+
+/* EPISODE RENDERING */
+
 function renderEpisodes(){
-  const grid = document.getElementById("episodeGrid");
-  const search = document.getElementById("searchEpisode").value.toLowerCase();
-  const season = document.getElementById("seasonFilter").value;
+const grid=document.getElementById("episodeGrid");
+const search=document.getElementById("searchEpisode").value.toLowerCase().trim();
+const season=document.getElementById("seasonFilter").value;
 
-  const filtered = episodes.filter(ep =>
-    (season === "all" || ep.season == season) &&
-    (`${ep.title} ${ep.number} ${ep.desc}`.toLowerCase().includes(search))
-  );
+const filtered=episodes.filter(ep=>
+(season==="all" || String(ep.season)===season) &&
+(`${ep.title} ${ep.number} ${ep.desc} ${ep.season}`.toLowerCase().includes(search))
+);
 
-  grid.innerHTML = "";
+grid.innerHTML="";
 
-  if(filtered.length === 0){
-    grid.innerHTML = "<p style='color:#aaa'>No episodes found.</p>";
-    return;
-  }
-
-  filtered.forEach(ep => {
-    const card = document.createElement("div");
-    card.className = "episode";
-    card.innerHTML = `
-      <div class="ep-art">
-        OG
-        <span>SEASON ${ep.season}</span>
-      </div>
-      <div class="ep-info">
-        <small>EPISODE ${ep.number}</small>
-        <h3>${ep.title}</h3>
-        <p>${ep.desc}</p>
-        <button class="watch-btn" onclick="watchEpisode(${ep.season},${ep.number},'${ep.title.replace(/'/g,"\\'")}')">
-          ▶ WATCH NOW
-        </button>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
+if(filtered.length===0){
+grid.innerHTML='<p class="empty">No episodes found.</p>';
+return;
 }
 
-function watchEpisode(season, episode, title){
-  const video = document.getElementById("videoPlayer");
-  const source = document.getElementById("videoSource");
+const groups={};
 
-  source.src = `videos/overgeared/season-${season}/episode-${episode}.mp4`;
-  video.load();
+filtered.forEach(ep=>{
+if(!groups[ep.season])groups[ep.season]=[];
+groups[ep.season].push(ep);
+});
 
-  document.getElementById("nowPlaying").textContent =
-    `Now Playing: Season ${season} • Episode ${episode} — ${title}`;
+Object.keys(groups).forEach(seasonNumber=>{
+const seasonEpisodes=groups[seasonNumber];
 
-  document.getElementById("player").scrollIntoView({behavior:"smooth"});
+const wrapper=document.createElement("div");
+wrapper.className="season";
 
-  video.play().catch(() => {
-    document.getElementById("nowPlaying").textContent =
-      `Selected: Season ${season} • Episode ${episode}. Add the MP4 file to the video folder to play.`;
-  });
+const head=document.createElement("button");
+head.className="season-head";
+head.type="button";
+
+const label=document.createElement("span");
+label.textContent="Season "+seasonNumber+" — "+seasonEpisodes.length+" Episodes";
+
+const icon=document.createElement("span");
+icon.textContent="＋";
+
+head.append(label,icon);
+
+const content=document.createElement("div");
+content.className="season-content";
+
+head.addEventListener("click",()=>{
+const opened=content.classList.toggle("show");
+icon.textContent=opened?"−":"＋";
+});
+
+const episodeGrid=document.createElement("div");
+episodeGrid.className="episode-grid";
+
+seasonEpisodes.forEach(ep=>{
+const card=document.createElement("div");
+card.className="episode";
+
+const art=document.createElement("div");
+art.className="ep-art";
+art.textContent="OVERGEARED";
+
+const seasonTag=document.createElement("span");
+seasonTag.textContent="SEASON "+ep.season;
+art.appendChild(seasonTag);
+
+const info=document.createElement("div");
+info.className="ep-info";
+
+const small=document.createElement("small");
+small.textContent="EPISODE "+ep.number;
+
+const title=document.createElement("h3");
+title.textContent=ep.title;
+
+const desc=document.createElement("p");
+desc.textContent=ep.desc;
+
+const button=document.createElement("button");
+button.className="watch-btn";
+button.type="button";
+button.textContent="▶ WATCH NOW";
+button.addEventListener("click",()=>watchEpisode(ep));
+
+info.append(small,title,desc,button);
+card.append(art,info);
+episodeGrid.appendChild(card);
+});
+
+content.appendChild(episodeGrid);
+wrapper.append(head,content);
+grid.appendChild(wrapper);
+
+if(search || season!=="all"){
+content.classList.add("show");
+icon.textContent="−";
 }
+});
+}
+
+/* WATCH EPISODE */
+
+function watchEpisode(ep){
+const driveLink=driveLinks[`${ep.season}-${ep.number}`] || "";
+
+const localPath=
+`videos/overgeared/season-${ep.season}/episode-${ep.number}.mp4`;
+
+loadPlayer(
+`OVERGEARED — SEASON ${ep.season} EPISODE ${ep.number} — ${ep.title}`,
+driveLink,
+localPath
+);
+}
+
+/* EVENTS */
+
+document.getElementById("searchEpisode").addEventListener("input",renderEpisodes);
+document.getElementById("seasonFilter").addEventListener("change",renderEpisodes);
 
 renderEpisodes();
+
 </script>
 
 </body>

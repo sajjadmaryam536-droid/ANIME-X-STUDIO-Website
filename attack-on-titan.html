@@ -7,9 +7,10 @@
 <title>ATTACK ON TITAN - ANIME X STUDIO</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
- margin:0;background:#080910;color:white;
+ background:#080910;color:white;
  font-family:Arial,sans-serif;
 }
 header{
@@ -18,29 +19,36 @@ header{
  border-bottom:2px solid #b23b39;
 }
 header h1{color:#e66b62;letter-spacing:3px}
+header p{color:#aaa;margin-top:7px}
 .back{
  display:inline-block;margin:20px;
  color:#ff8580;text-decoration:none
 }
+.back:hover{color:white}
+
 .hero{
  display:flex;gap:30px;align-items:center;
  flex-wrap:wrap;padding:45px 7%;
- background:linear-gradient(90deg,#080910,#17121b,#080910);
+ background:
+ linear-gradient(90deg,#080910eF,#17121bba,#080910eF),
+ url("https://1.bp.blogspot.com/-Dfln-FYmp3Y/XTjtX9d4-WI/AAAAAAAAAbU/d7n4piNTbQkaASlG9N5mCFwNpk4EquGBwCLcBGAs/s1600/attack-on-titan.jpg") center/cover;
 }
 .poster{
  width:260px;height:360px;border-radius:12px;
  background:url("https://cdn.myanimelist.net/images/anime/10/47347.jpg") center/cover;
  box-shadow:0 0 30px #c23d38;
+ border:1px solid #ff7770;
 }
 .details{flex:1;min-width:260px}
-.details h2{font-size:40px;color:#ff7770}
-.details p{color:#ccc;line-height:1.7}
+.details h2{font-size:40px;color:#ff7770;margin-bottom:15px}
+.details p{color:#eee;line-height:1.7;margin:5px 0}
 .tag{
  display:inline-block;padding:8px 13px;
  background:#301d24;border:1px solid #a63d3d;
  color:#ffaaa4;border-radius:20px;margin:4px;
  font-size:13px;
 }
+
 .story,.season-area,.player-box,.character{
  max-width:1100px;margin:25px auto;padding:22px;
 }
@@ -48,8 +56,31 @@ header h1{color:#e66b62;letter-spacing:3px}
  background:#171724;border-radius:12px;
  border-left:4px solid #c34a43;
 }
-h2.section-title{color:#ff827a}
-.story p{color:#ccc;line-height:1.8}
+h2.section-title{color:#ff827a;margin-bottom:22px}
+.story p{color:#ccc;line-height:1.8;margin-bottom:12px}
+
+.character-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:18px;
+}
+.character-card{
+ background:#171724;border:1px solid #613c3c;
+ border-radius:10px;overflow:hidden;transition:.3s;
+}
+.character-card:hover{
+ transform:translateY(-6px);
+ border-color:#ff7770;
+ box-shadow:0 10px 25px #b83d3933;
+}
+.character-card img{
+ width:100%;height:250px;object-fit:cover;
+ object-position:top;background:#090910;display:block;
+}
+.character-info{padding:16px}
+.character-info h3{color:#ff8981;margin-bottom:8px}
+.character-info p{color:#bbb;font-size:13px;line-height:1.6}
+
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .toolbar input,.toolbar select{
  flex:1;min-width:180px;padding:13px;
@@ -65,39 +96,56 @@ h2.section-title{color:#ff827a}
  background:#2b1b20;color:#ff9990;
  border:0;text-align:left;font-size:18px;
  font-weight:bold;cursor:pointer;
- display:flex;justify-content:space-between;
+ display:flex;justify-content:space-between;gap:10px;
 }
 .episodes{display:none;padding:15px}
 .episodes.show{display:block}
+
 .episode{
- background:#222231;padding:16px;
- margin:12px 0;border-radius:9px;
- border-left:3px solid #d74c45;
+ background:#222231;margin:12px 0;
+ border-radius:9px;border-left:3px solid #d74c45;
+ overflow:hidden;display:flex;gap:15px;align-items:center;
 }
-.episode h3{color:#ffaaa3}
-.episode p{color:#bbb;line-height:1.6}
-.status{color:#ff8178;font-size:12px;margin:8px 0}
+.episode-img{
+ width:145px;height:115px;object-fit:cover;
+ background:#090910;flex-shrink:0;
+}
+.episode-info{padding:13px 12px 13px 0;flex:1}
+.episode h3{color:#ffaaa3;font-size:16px;margin-bottom:7px}
+.episode p{color:#bbb;line-height:1.6;font-size:13px}
+.status{color:#ff8178;font-size:12px;margin:7px 0}
 .watch{
  background:#b83d39;color:white;border:0;
  padding:11px 18px;border-radius:7px;
- font-weight:bold;cursor:pointer;
+ font-weight:bold;cursor:pointer;margin-top:10px;
 }
 .watch:hover{background:#ed625a}
-video{width:100%;max-height:550px;background:black;border-radius:10px}
-.character-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;
+
+.player-box{scroll-margin-top:20px}
+video{
+ width:100%;max-height:550px;
+ background:black;border-radius:10px;margin-top:15px
 }
-.stat{
- background:#171724;border:1px solid #613c3c;
- padding:17px;text-align:center;border-radius:10px;
+#drivePlayer{
+ width:100%;height:550px;
+ border:0;border-radius:10px;background:black;margin-top:15px
 }
-.stat h3{color:#ff8981}
+#nowPlaying{color:#ff8981;margin:12px 0}
+.note{color:#aaa;font-size:13px;line-height:1.6;margin-top:15px}
 footer{text-align:center;padding:25px;background:#11111c;color:#777}
+
 @media(max-width:600px){
- .hero{justify-content:center;text-align:center}
+ .hero{justify-content:center;text-align:center;padding:35px 5%}
  .poster{width:210px;height:290px}
  .details h2{font-size:30px}
  .story,.season-area,.player-box,.character{margin:15px;padding:15px}
+ #drivePlayer{height:300px}
+ .character-card img{height:210px}
+ .episode{gap:10px}
+ .episode-img{width:105px;height:115px}
+ .episode-info{padding:10px 8px 10px 0}
+ .episode h3{font-size:14px}
+ .watch{padding:9px 12px;font-size:12px}
 }
 </style>
 </head>
@@ -113,6 +161,7 @@ footer{text-align:center;padding:25px;background:#11111c;color:#777}
 
 <section class="hero">
 <div class="poster"></div>
+
 <div class="details">
 <h2>ATTACK ON TITAN</h2>
 <span class="tag">Action</span>
@@ -125,7 +174,7 @@ footer{text-align:center;padding:25px;background:#11111c;color:#777}
 <p><b>Other Characters:</b> Mikasa, Armin, Levi</p>
 <p><b>Studio:</b> Wit Studio / MAPPA</p>
 <p><b>Seasons:</b> 4</p>
-<p><b>Episodes:</b> 94 TV episodes</p>
+<p><b>Episodes:</b> 87 TV episodes + 2 Final Chapter specials</p>
 <p><b>Status:</b> Completed</p>
 </div>
 </section>
@@ -147,13 +196,51 @@ freedom and the true history of their world.
 </p>
 </section>
 
-<section class="character">
+<section class="character" id="characters">
 <h2 class="section-title">MAIN CHARACTERS</h2>
+
 <div class="character-grid">
-<div class="stat"><h3>EREN YEAGER</h3><p>Attack Titan</p></div>
-<div class="stat"><h3>MIKASA</h3><p>Elite Soldier</p></div>
-<div class="stat"><h3>ARMIN</h3><p>Colossal Titan</p></div>
-<div class="stat"><h3>LEVI</h3><p>Humanity's Strongest</p></div>
+
+<div class="character-card">
+<img
+src="https://p2.bahamut.com.tw/B/2KU/29/0001020329.JPG"
+alt="Eren Yeager" loading="lazy">
+<div class="character-info">
+<h3>EREN YEAGER</h3>
+<p>The determined fighter whose journey changes the world.</p>
+</div>
+</div>
+
+<div class="character-card">
+<img
+src="https://www.4gamer.net/games/228/G022813/20131210077/SS/003.jpg"
+alt="Mikasa Ackerman" loading="lazy">
+<div class="character-info">
+<h3>MIKASA ACKERMAN</h3>
+<p>An elite soldier known for her strength and loyalty.</p>
+</div>
+</div>
+
+<div class="character-card">
+<img
+src="https://pbs.twimg.com/media/EsVxG3fVoAEm0oW.png"
+alt="Armin Arlert" loading="lazy">
+<div class="character-info">
+<h3>ARMIN ARLERT</h3>
+<p>A brilliant strategist who helps his friends survive.</p>
+</div>
+</div>
+
+<div class="character-card">
+<img
+src="https://static.zerochan.net/Levi.Ackerman.1024.3191394.webp"
+alt="Levi Ackerman" loading="lazy">
+<div class="character-info">
+<h3>LEVI ACKERMAN</h3>
+<p>Humanity's strongest soldier and a skilled captain.</p>
+</div>
+</div>
+
 </div>
 </section>
 
@@ -162,6 +249,7 @@ freedom and the true history of their world.
 
 <div class="toolbar">
 <input id="searchBox" placeholder="Search episode..." type="search">
+
 <select id="seasonFilter">
 <option value="all">All Seasons</option>
 <option value="1">Season 1</option>
@@ -172,19 +260,191 @@ freedom and the true history of their world.
 </div>
 
 <div id="seasonList"></div>
+
+<p class="note">
+Episode cards use promotional character artwork as thumbnails,
+not actual episode screenshots.
+</p>
 </section>
 
 <section class="player-box" id="playerSection">
 <h2 class="section-title">▶ WATCH ATTACK ON TITAN</h2>
 <p id="nowPlaying">Select an episode to watch.</p>
-<video id="videoPlayer" controls playsinline>
+
+<video id="videoPlayer" controls playsinline
+preload="metadata" style="display:none">
 Your browser does not support video playback.
 </video>
+
+<iframe id="drivePlayer"
+style="display:none"
+allow="autoplay; fullscreen"
+allowfullscreen>
+</iframe>
+
+<p class="note" id="playerNote">
+Select an episode to start watching.
+</p>
 </section>
 
 <footer>ANIME X STUDIO © 2026</footer>
 
 <script>
+
+/* =====================================
+   GOOGLE DRIVE EPISODE LINKS
+===================================== */
+
+const driveLinks = {
+
+ // SEASON 1
+ "season-1-1":"",
+ "season-1-2":"",
+ "season-1-3":"",
+ "season-1-4":"",
+ "season-1-5":"",
+ "season-1-6":"",
+ "season-1-7":"",
+ "season-1-8":"",
+ "season-1-9":"",
+ "season-1-10":"",
+ "season-1-11":"",
+ "season-1-12":"",
+ "season-1-13":"",
+ "season-1-14":"",
+ "season-1-15":"",
+ "season-1-16":"",
+ "season-1-17":"",
+ "season-1-18":"",
+ "season-1-19":"",
+ "season-1-20":"",
+ "season-1-21":"",
+ "season-1-22":"",
+ "season-1-23":"",
+ "season-1-24":"",
+ "season-1-25":"",
+
+ // SEASON 2
+ "season-2-1":"",
+ "season-2-2":"",
+ "season-2-3":"",
+ "season-2-4":"",
+ "season-2-5":"",
+ "season-2-6":"",
+ "season-2-7":"",
+ "season-2-8":"",
+ "season-2-9":"",
+ "season-2-10":"",
+ "season-2-11":"",
+ "season-2-12":"",
+
+ // SEASON 3
+ "season-3-1":"",
+ "season-3-2":"",
+ "season-3-3":"",
+ "season-3-4":"",
+ "season-3-5":"",
+ "season-3-6":"",
+ "season-3-7":"",
+ "season-3-8":"",
+ "season-3-9":"",
+ "season-3-10":"",
+ "season-3-11":"",
+ "season-3-12":"",
+ "season-3-13":"",
+ "season-3-14":"",
+ "season-3-15":"",
+ "season-3-16":"",
+ "season-3-17":"",
+ "season-3-18":"",
+ "season-3-19":"",
+ "season-3-20":"",
+ "season-3-21":"",
+ "season-3-22":"",
+
+ // SEASON 4
+ "season-4-1":"",
+ "season-4-2":"",
+ "season-4-3":"",
+ "season-4-4":"",
+ "season-4-5":"",
+ "season-4-6":"",
+ "season-4-7":"",
+ "season-4-8":"",
+ "season-4-9":"",
+ "season-4-10":"",
+ "season-4-11":"",
+ "season-4-12":"",
+ "season-4-13":"",
+ "season-4-14":"",
+ "season-4-15":"",
+ "season-4-16":"",
+ "season-4-17":"",
+ "season-4-18":"",
+ "season-4-19":"",
+ "season-4-20":"",
+ "season-4-21":"",
+ "season-4-22":"",
+ "season-4-23":"",
+ "season-4-24":"",
+ "season-4-25":"",
+ "season-4-26":"",
+ "season-4-27":"",
+ "season-4-28":"",
+ "season-4-29":"",
+ "season-4-30":""
+
+};
+
+
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
+
+function getGoogleDrivePreview(link){
+
+ if(!link) return "";
+
+ link=link.trim();
+
+ if(link.includes("/preview")){
+  return link;
+ }
+
+ let match=link.match(/\/file\/d\/([^/]+)/);
+
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"
+  +match[1]+"/preview";
+ }
+
+ match=link.match(/[?&]id=([^&]+)/);
+
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"
+  +match[1]+"/preview";
+ }
+
+ return "";
+}
+
+
+/* =====================================
+   EPISODE THUMBNAIL IMAGES
+===================================== */
+
+const episodeImages=[
+ "https://p2.bahamut.com.tw/B/2KU/29/0001020329.JPG",
+ "https://www.4gamer.net/games/228/G022813/20131210077/SS/003.jpg",
+ "https://pbs.twimg.com/media/EsVxG3fVoAEm0oW.png",
+ "https://static.zerochan.net/Levi.Ackerman.1024.3191394.webp",
+ "https://es.web.img3.acsta.net/pictures/19/06/24/17/13/1908904.jpg"
+];
+
+
+/* =====================================
+   SEASON AND EPISODE INFORMATION
+===================================== */
 
 const seasons=[
 {
@@ -214,7 +474,8 @@ episodes:[
 ["Erwin Smith: 57th Expedition","The truth begins to emerge."],
 ["Defeated","The battle reaches a turning point."],
 ["Smile","Secrets and sacrifices change everything."],
-["Mercy","The season's conflict reaches its conclusion."]
+["Mercy","The season's conflict reaches its conclusion."],
+["Wall: Assault on Stohess, Part 3","The first season's conflict reaches its final turning point."]
 ]
 },
 {
@@ -258,7 +519,9 @@ episodes:[
 ["Hero","Humanity faces an impossible choice."],
 ["Midnight Sun","A painful decision must be made."],
 ["The Basement","The truth about the world is discovered."],
-["That Day","The history of the Titans is revealed."]
+["That Day","The history of the Titans is revealed."],
+["The Attack Titan","The secrets of the world begin to unfold."],
+["The Other Side of the Wall","Humanity discovers what lies beyond the walls."]
 ]
 },
 {
@@ -299,86 +562,180 @@ episodes:[
 }
 ];
 
+
+/* =====================================
+   DISPLAY SEASONS AND EPISODES
+===================================== */
+
 function renderSeasons(){
-const list=document.getElementById("seasonList");
-list.innerHTML="";
-const search=document.getElementById("searchBox").value.toLowerCase();
-const filter=document.getElementById("seasonFilter").value;
 
-seasons.forEach(s=>{
-if(filter!=="all" && filter!=s.number)return;
+ const list=document.getElementById("seasonList");
+ list.innerHTML="";
 
-const season=document.createElement("div");
-season.className="season";
+ const search=document.getElementById("searchBox")
+ .value.toLowerCase();
 
-const head=document.createElement("button");
-head.className="season-head";
-head.innerHTML=`<span>${s.name} - ${s.episodes.length} Episodes</span><span>＋</span>`;
+ const filter=document.getElementById("seasonFilter").value;
 
-const box=document.createElement("div");
-box.className="episodes";
+ seasons.forEach(s=>{
 
-head.onclick=()=>{
-const open=box.classList.toggle("show");
-head.querySelector("span:last-child").textContent=open?"−":"＋";
-};
+  if(filter!=="all" && filter!=s.number) return;
 
-s.episodes.forEach((ep,i)=>{
-const n=i+1;
-if(!(`Episode ${n} ${ep[0]} ${ep[1]}`).toLowerCase().includes(search))return;
+  const season=document.createElement("div");
+  season.className="season";
 
-const card=document.createElement("div");
-card.className="episode";
+  const head=document.createElement("button");
+  head.className="season-head";
 
-const h=document.createElement("h3");
-h.textContent=`Episode ${n}: ${ep[0]}`;
+  head.innerHTML=
+  `<span>${s.name} - ${s.episodes.length} Episodes</span><span>＋</span>`;
 
-const status=document.createElement("div");
-status.className="status";
-status.textContent="● Episode";
+  const box=document.createElement("div");
+  box.className="episodes";
 
-const p=document.createElement("p");
-p.textContent=ep[1];
+  head.onclick=()=>{
 
-const btn=document.createElement("button");
-btn.className="watch";
-btn.textContent="▶ Watch Now";
-btn.onclick=()=>playEpisode(s.number,n);
+   const open=box.classList.toggle("show");
 
-card.append(h,status,p,btn);
-box.appendChild(card);
-});
+   head.querySelector("span:last-child").textContent=
+   open?"−":"＋";
 
-if(box.children.length===0)return;
-season.append(head,box);
-list.appendChild(season);
-});
+  };
+
+  s.episodes.forEach((ep,i)=>{
+
+   const n=i+1;
+
+   const searchable=
+   `Episode ${n} ${ep[0]} ${ep[1]}`.toLowerCase();
+
+   if(!searchable.includes(search)) return;
+
+   const card=document.createElement("div");
+   card.className="episode";
+
+   const img=document.createElement("img");
+   img.className="episode-img";
+   img.src=episodeImages[(n+s.number-2)%episodeImages.length];
+   img.alt="Attack on Titan artwork";
+   img.loading="lazy";
+
+   img.onerror=function(){
+    this.src="https://cdn.myanimelist.net/images/anime/10/47347.jpg";
+   };
+
+   const info=document.createElement("div");
+   info.className="episode-info";
+
+   const h=document.createElement("h3");
+   h.textContent=`Episode ${n}: ${ep[0]}`;
+
+   const status=document.createElement("div");
+   status.className="status";
+   status.textContent="● Episode";
+
+   const p=document.createElement("p");
+   p.textContent=ep[1];
+
+   const btn=document.createElement("button");
+   btn.className="watch";
+   btn.textContent="▶ Watch Now";
+
+   btn.onclick=()=>playEpisode(s.number,n);
+
+   info.append(h,status,p,btn);
+   card.append(img,info);
+   box.appendChild(card);
+
+  });
+
+  if(box.children.length===0) return;
+
+  season.append(head,box);
+  list.appendChild(season);
+
+ });
+
+ if(!list.children.length){
+  list.innerHTML="<p class='note'>No episodes found.</p>";
+ }
+
 }
+
+
+/* =====================================
+   PLAY EPISODE
+===================================== */
 
 function playEpisode(season,episode){
-const video=document.getElementById("videoPlayer");
-const path=`videos/attack-on-titan/season-${season}/episode-${episode}.mp4`;
 
-document.getElementById("nowPlaying").textContent=
-`ATTACK ON TITAN - Season ${season} Episode ${episode}`;
+ const video=document.getElementById("videoPlayer");
+ const drivePlayer=document.getElementById("drivePlayer");
 
-video.src=path;
-video.load();
+ const path=
+ `videos/attack-on-titan/season-${season}/episode-${episode}.mp4`;
 
-document.getElementById("playerSection").scrollIntoView({
-behavior:"smooth"
-});
+ const linkKey=`season-${season}-${episode}`;
+ const driveLink=driveLinks[linkKey]||"";
 
-video.play().catch(()=>{
-alert("Video file nahi mili!\nCheck karo:\n"+path);
-});
+ const previewUrl=getGoogleDrivePreview(driveLink);
+
+ document.getElementById("nowPlaying").textContent=
+ `ATTACK ON TITAN - Season ${season} Episode ${episode}`;
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ drivePlayer.src="";
+
+ if(previewUrl){
+
+  video.style.display="none";
+  drivePlayer.style.display="block";
+  drivePlayer.src=previewUrl;
+
+  document.getElementById("playerNote").textContent=
+  "Playing Google Drive video. Make sure sharing is Anyone with the link - Viewer.";
+
+ }else{
+
+  drivePlayer.style.display="none";
+  video.style.display="block";
+  video.src=path;
+  video.load();
+
+  document.getElementById("playerNote").textContent=
+  "Google Drive link not added. Trying local MP4: "+path;
+
+  video.play().catch(()=>{
+   document.getElementById("playerNote").textContent=
+   "Video could not play. Add its Google Drive link or check the local MP4 file.";
+  });
+
+ }
+
+ document.getElementById("playerSection").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
 }
 
-document.getElementById("searchBox").addEventListener("input",renderSeasons);
-document.getElementById("seasonFilter").addEventListener("change",renderSeasons);
+
+/* =====================================
+   SEARCH AND FILTER
+===================================== */
+
+document.getElementById("searchBox")
+.addEventListener("input",renderSeasons);
+
+document.getElementById("seasonFilter")
+.addEventListener("change",renderSeasons);
 
 renderSeasons();
 
 </script>
+
 </body>
 </html>

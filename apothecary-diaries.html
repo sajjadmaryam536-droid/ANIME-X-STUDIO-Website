@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
     margin:0;
     background:#090b16;
@@ -25,31 +26,47 @@ header h1{
     color:#e8b45d;
     letter-spacing:2px;
 }
+header p{color:#bbb;margin:8px 0 0}
 .back{
     display:inline-block;
     margin:20px;
     color:#e8b45d;
     text-decoration:none;
 }
+.back:hover{color:#fff}
+
 .hero{
+    position:relative;
     display:flex;
-    gap:25px;
-    padding:25px;
-    max-width:1100px;
-    margin:auto;
+    gap:28px;
+    padding:35px;
+    max-width:1150px;
+    margin:15px auto;
     align-items:center;
     flex-wrap:wrap;
+    overflow:hidden;
+    border:1px solid #51402b;
+    border-radius:16px;
+    background:
+      linear-gradient(90deg,rgba(9,11,22,.96),rgba(9,11,22,.72)),
+      url("https://www.anime-atelier.com/content/images/2025/07/visual_0722.jpg")
+      center/cover;
 }
 .poster{
-    width:220px;
-    height:310px;
+    width:230px;
+    height:325px;
     border-radius:12px;
     object-fit:cover;
-    box-shadow:0 5px 25px #000;
+    box-shadow:0 5px 30px #000;
+    border:2px solid #d69b42;
 }
 .details{flex:1;min-width:250px}
-.details h2{color:#e8b45d;font-size:30px}
-.details p{line-height:1.7;color:#ccc}
+.details h2{
+    color:#e8b45d;
+    font-size:34px;
+    margin:0 0 15px;
+}
+.details p{line-height:1.5;color:#ddd;margin:9px 0}
 .tag{
     display:inline-block;
     background:#292338;
@@ -58,11 +75,12 @@ header h1{
     border-radius:20px;
     margin:4px;
     font-size:13px;
+    border:1px solid #59472f;
 }
 .story,.season-area{
-    max-width:1050px;
-    margin:20px auto;
-    padding:20px;
+    max-width:1100px;
+    margin:25px auto;
+    padding:22px;
 }
 .story{
     background:#151827;
@@ -71,6 +89,33 @@ header h1{
 }
 .story h2,.season-area h2{color:#e8b45d}
 .story p{color:#ccc;line-height:1.8}
+
+.gallery{
+    max-width:1100px;
+    margin:25px auto;
+    padding:20px;
+}
+.gallery h2{color:#e8b45d}
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+.gallery-item{
+    height:230px;
+    overflow:hidden;
+    border-radius:12px;
+    border:1px solid #51402b;
+    background:#151827;
+}
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.35s;
+}
+.gallery-item:hover img{transform:scale(1.07)}
+
 .season{
     background:#151827;
     border:1px solid #343044;
@@ -98,13 +143,26 @@ header h1{
     padding:15px;
 }
 .episodes.show{display:block}
+
 .episode{
+    display:flex;
+    gap:16px;
+    align-items:center;
     background:#202337;
-    padding:15px;
+    padding:13px;
     margin:12px 0;
     border-radius:8px;
     border-left:3px solid #d69b42;
 }
+.episode-thumb{
+    width:125px;
+    height:105px;
+    flex-shrink:0;
+    border-radius:8px;
+    object-fit:cover;
+    background:#111;
+}
+.episode-info{flex:1;min-width:0}
 .episode h3{margin:0 0 8px;color:#fff}
 .episode p{color:#bbb;line-height:1.6;font-size:14px}
 .status{
@@ -128,10 +186,11 @@ header h1{
     cursor:not-allowed;
 }
 .player-box{
-    max-width:1050px;
+    max-width:1100px;
     margin:25px auto;
     padding:20px;
     background:#151827;
+    border:1px solid #343044;
     border-radius:12px;
 }
 .player-box h2{color:#e8b45d}
@@ -141,7 +200,19 @@ video{
     background:#000;
     border-radius:10px;
 }
+#drivePlayer{
+    width:100%;
+    height:550px;
+    border:0;
+    border-radius:10px;
+    background:#000;
+}
 #nowPlaying{color:#ccc}
+.note{
+    color:#aaa;
+    font-size:13px;
+    line-height:1.6;
+}
 footer{
     text-align:center;
     padding:25px;
@@ -149,11 +220,27 @@ footer{
     background:#121421;
     margin-top:30px;
 }
+
+@media(max-width:750px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:600px){
-    .hero{justify-content:center;text-align:center}
-    .details h2{font-size:24px}
+    .hero{justify-content:center;text-align:center;padding:22px}
+    .details h2{font-size:25px}
     .poster{width:190px;height:270px}
-    .story,.season-area,.player-box{margin:15px;padding:15px}
+    .story,.season-area,.player-box,.gallery{
+        margin:15px;
+        padding:15px;
+    }
+    #drivePlayer{height:300px}
+    .episode{align-items:flex-start;gap:10px}
+    .episode-thumb{width:90px;height:100px}
+    .episode-info p{font-size:12px}
+    .watch{padding:9px 12px;font-size:12px}
+}
+@media(max-width:380px){
+    .episode{flex-direction:column}
+    .episode-thumb{width:100%;height:170px}
 }
 </style>
 </head>
@@ -168,28 +255,34 @@ footer{
 <a class="back" href="index.html">← Back to Home</a>
 
 <section class="hero">
+
     <img class="poster"
     src="https://cdn.myanimelist.net/images/anime/1708/138033.jpg"
     alt="The Apothecary Diaries Poster"
-    onerror="this.style.display='none'">
+    onerror="this.src='https://www.anime-atelier.com/content/images/2025/07/visual_0722.jpg'">
 
     <div class="details">
         <h2>The Apothecary Diaries</h2>
+
         <span class="tag">Mystery</span>
         <span class="tag">Drama</span>
         <span class="tag">Historical</span>
         <span class="tag">Medical</span>
+        <span class="tag">Romance</span>
 
         <p><b>Japanese:</b> Kusuriya no Hitorigoto</p>
-        <p><b>Main Character:</b> Maomao</p>
-        <p><b>Seasons:</b> 3 (Season 3 ongoing)</p>
+        <p><b>Main Characters:</b> Maomao, Jinshi</p>
+        <p><b>Seasons:</b> 3</p>
+        <p><b>Total Episodes:</b> 72 planned</p>
         <p><b>Studio:</b> TOHO animation STUDIO / OLM</p>
-        <p><b>Status:</b> Season 3 ongoing</p>
+        <p><b>Status:</b> Season 3 Ongoing</p>
     </div>
+
 </section>
 
 <section class="story">
     <h2>Anime Story</h2>
+
     <p>
         Maomao is a young girl who was raised by an apothecary
         and has deep knowledge of medicines, herbs and poisons.
@@ -197,6 +290,7 @@ footer{
         involved in mysterious incidents surrounding the royal
         family and palace residents.
     </p>
+
     <p>
         Her intelligence and curiosity attract the attention of
         Jinshi, a powerful palace official. Together, they become
@@ -205,22 +299,78 @@ footer{
     </p>
 </section>
 
+<section class="gallery">
+    <h2>Anime Character Gallery</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img
+            src="https://www.dexerto.es/cdn-image/wp-content/uploads/sites/3/2024/07/01/Chapter_1.jpg?format=auto&quality=60&width=1200"
+            alt="Maomao character artwork"
+            loading="lazy">
+        </div>
+
+        <div class="gallery-item">
+            <img
+            src="https://images6.alphacoders.com/140/thumb-1920-1404679.jpg"
+            alt="Maomao and Jinshi"
+            loading="lazy">
+        </div>
+
+        <div class="gallery-item">
+            <img
+            src="https://www.anime-atelier.com/content/images/2025/07/visual_0722.jpg"
+            alt="Maomao and Jinshi seasonal visual"
+            loading="lazy">
+        </div>
+
+        <div class="gallery-item">
+            <img
+            src="https://images3.alphacoders.com/138/1387412.jpg"
+            alt="The Apothecary Diaries artwork"
+            loading="lazy">
+        </div>
+
+    </div>
+</section>
+
 <section class="season-area">
+
     <h2>All Seasons & Episodes</h2>
-    <p style="color:#aaa">
-        Select a season to see its episodes. Add your own MP4 files
-        to the matching video folders to use Watch Now.
+
+    <p style="color:#aaa;line-height:1.6">
+        Select a season to see its episodes. Press Watch Now
+        to play the Google Drive video or local MP4.
     </p>
 
     <div id="seasonList"></div>
+
 </section>
 
 <section class="player-box" id="playerSection">
+
     <h2>Watch Anime</h2>
-    <p id="nowPlaying">Select an episode and press Watch Now.</p>
-    <video id="videoPlayer" controls playsinline>
+
+    <p id="nowPlaying">
+        Select an episode and press Watch Now.
+    </p>
+
+    <video id="videoPlayer" controls playsinline style="display:none">
         Your browser does not support video playback.
     </video>
+
+    <iframe
+        id="drivePlayer"
+        style="display:none"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <p class="note" id="playerNote">
+        Select an episode to start watching.
+    </p>
+
 </section>
 
 <footer>
@@ -228,71 +378,267 @@ footer{
 </footer>
 
 <script>
+
+/* =====================================
+   GOOGLE DRIVE EPISODE LINKS
+===================================== */
+
+/*
+Paste each episode's OWN Google Drive link.
+
+Example:
+
+"season-1-1":
+"https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing",
+
+"season-2-1":
+"https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing",
+
+"season-3-cour-1-1":
+"https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing",
+
+Google Drive sharing:
+Anyone with the link - Viewer
+*/
+
+const driveLinks = {
+
+    // SEASON 1
+    "season-1-1": "",
+    "season-1-2": "",
+    "season-1-3": "",
+    "season-1-4": "",
+    "season-1-5": "",
+    "season-1-6": "",
+    "season-1-7": "",
+    "season-1-8": "",
+    "season-1-9": "",
+    "season-1-10": "",
+    "season-1-11": "",
+    "season-1-12": "",
+    "season-1-13": "",
+    "season-1-14": "",
+    "season-1-15": "",
+    "season-1-16": "",
+    "season-1-17": "",
+    "season-1-18": "",
+    "season-1-19": "",
+    "season-1-20": "",
+    "season-1-21": "",
+    "season-1-22": "",
+    "season-1-23": "",
+    "season-1-24": "",
+
+    // SEASON 2
+    "season-2-1": "",
+    "season-2-2": "",
+    "season-2-3": "",
+    "season-2-4": "",
+    "season-2-5": "",
+    "season-2-6": "",
+    "season-2-7": "",
+    "season-2-8": "",
+    "season-2-9": "",
+    "season-2-10": "",
+    "season-2-11": "",
+    "season-2-12": "",
+    "season-2-13": "",
+    "season-2-14": "",
+    "season-2-15": "",
+    "season-2-16": "",
+    "season-2-17": "",
+    "season-2-18": "",
+    "season-2-19": "",
+    "season-2-20": "",
+    "season-2-21": "",
+    "season-2-22": "",
+    "season-2-23": "",
+    "season-2-24": "",
+
+    // SEASON 3 - COUR 1
+    "season-3-cour-1-1": "",
+    "season-3-cour-1-2": "",
+    "season-3-cour-1-3": "",
+    "season-3-cour-1-4": "",
+    "season-3-cour-1-5": "",
+    "season-3-cour-1-6": "",
+    "season-3-cour-1-7": "",
+    "season-3-cour-1-8": "",
+    "season-3-cour-1-9": "",
+    "season-3-cour-1-10": "",
+    "season-3-cour-1-11": "",
+    "season-3-cour-1-12": "",
+
+    // SEASON 3 - COUR 2
+    "season-3-cour-2-1": "",
+    "season-3-cour-2-2": "",
+    "season-3-cour-2-3": "",
+    "season-3-cour-2-4": "",
+    "season-3-cour-2-5": "",
+    "season-3-cour-2-6": "",
+    "season-3-cour-2-7": "",
+    "season-3-cour-2-8": "",
+    "season-3-cour-2-9": "",
+    "season-3-cour-2-10": "",
+    "season-3-cour-2-11": "",
+    "season-3-cour-2-12": ""
+
+};
+
+
+/* =====================================
+   SEASON INFORMATION
+===================================== */
+
 const seasons = [
+
     {
-        name: "Season 1",
-        folder: "season-1",
-        count: 24,
-        released: 24,
+        name:"Season 1",
+        folder:"season-1",
+        count:24,
+        released:24,
         description:
         "Maomao begins her life in the Imperial Palace, where she uses her medical knowledge to investigate strange illnesses, poisonings and palace mysteries."
     },
+
     {
-        name: "Season 2",
-        folder: "season-2",
-        count: 24,
-        released: 24,
+        name:"Season 2",
+        folder:"season-2",
+        count:24,
+        released:24,
         description:
         "Maomao becomes involved in more complicated palace cases, dangerous secrets and political mysteries while her connection with Jinshi develops."
     },
+
     {
-        name: "Season 3 - Cour 1",
-        folder: "season-3-cour-1",
-        count: 12,
-        released: 8,
+        name:"Season 3 - Cour 1",
+        folder:"season-3-cour-1",
+        count:12,
+        released:9,
         description:
-        "After the Shi Clan rebellion, Maomao returns to her apothecary life. New clues, unusual events and a warning of disaster lead to another mystery."
+        "Maomao returns to her apothecary life. New clues, unusual events and a warning of disaster lead to another mystery."
     },
+
     {
-        name: "Season 3 - Cour 2 (April 2027)",
-        folder: "season-3-cour-2",
-        count: 12,
-        released: 0,
+        name:"Season 3 - Cour 2",
+        folder:"season-3-cour-2",
+        count:12,
+        released:0,
         description:
-        "The second cour of Season 3 is scheduled for April 2027. Episodes will become available after their official release."
+        "The second cour is scheduled for April 2027. Episodes will become available after their official release."
     }
+
 ];
+
+
+/* =====================================
+   EPISODE THUMBNAIL IMAGES
+===================================== */
+
+const episodeImages = [
+
+    "https://www.dexerto.es/cdn-image/wp-content/uploads/sites/3/2024/07/01/Chapter_1.jpg?format=auto&quality=60&width=1200",
+
+    "https://images6.alphacoders.com/140/thumb-1920-1404679.jpg",
+
+    "https://www.anime-atelier.com/content/images/2025/07/visual_0722.jpg",
+
+    "https://images3.alphacoders.com/138/1387412.jpg",
+
+    "https://tc-animate.techorus-cdn.com/resize_image/resize_image.php?age_limit=&height=&image=10181651_652f8e98c08ca.jpg&image_display_restriction=0&sex_characteristic=&warning_restriction=0&width="
+
+];
+
+
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
+
+function getGoogleDrivePreview(link){
+
+    if(!link) return "";
+
+    link = link.trim();
+
+    if(link.includes("/preview")){
+        return link;
+    }
+
+    let match = link.match(/\/file\/d\/([^/]+)/);
+
+    if(match && match[1]){
+        return "https://drive.google.com/file/d/"
+        + match[1] + "/preview";
+    }
+
+    match = link.match(/[?&]id=([^&]+)/);
+
+    if(match && match[1]){
+        return "https://drive.google.com/file/d/"
+        + match[1] + "/preview";
+    }
+
+    return "";
+}
+
+
+/* =====================================
+   DISPLAY SEASONS AND EPISODES
+===================================== */
 
 const seasonList = document.getElementById("seasonList");
 
-seasons.forEach((season, seasonIndex) => {
+seasons.forEach((season) => {
+
     const card = document.createElement("div");
     card.className = "season";
 
     const head = document.createElement("button");
     head.className = "season-head";
+
     head.innerHTML =
-        `<span>${season.name}</span><span>＋</span>`;
+        `<span>${season.name} (${season.count} Episodes)</span>
+         <span>＋</span>`;
 
     const episodes = document.createElement("div");
     episodes.className = "episodes";
 
     head.addEventListener("click", () => {
+
         const isOpen = episodes.classList.toggle("show");
+
         head.querySelector("span:last-child").textContent =
             isOpen ? "−" : "＋";
+
     });
 
-    for (let i = 1; i <= season.count; i++) {
+    for(let i = 1; i <= season.count; i++){
+
         const released = i <= season.released;
+
         const episode = document.createElement("div");
         episode.className = "episode";
+
+        // Episode image
+        const thumbnail = document.createElement("img");
+        thumbnail.className = "episode-thumb";
+        thumbnail.src = episodeImages[(i - 1) % episodeImages.length];
+        thumbnail.alt = `${season.name} Episode ${i}`;
+        thumbnail.loading = "lazy";
+
+        thumbnail.onerror = function(){
+            this.src = "https://cdn.myanimelist.net/images/anime/1708/138033.jpg";
+        };
+
+        const info = document.createElement("div");
+        info.className = "episode-info";
 
         const title = document.createElement("h3");
         title.textContent = `Episode ${i}`;
 
         const status = document.createElement("div");
         status.className = "status";
+
         status.textContent = released
             ? "● Released"
             : "● Upcoming / Not released yet";
@@ -302,54 +648,109 @@ seasons.forEach((season, seasonIndex) => {
 
         const button = document.createElement("button");
         button.className = "watch";
-        button.textContent = released ? "▶ Watch Now" : "Coming Soon";
+
+        button.textContent = released
+            ? "▶ Watch Now"
+            : "Coming Soon";
+
         button.disabled = !released;
 
-        if (released) {
+        if(released){
+
             button.addEventListener("click", () => {
                 playEpisode(season.folder, i, season.name);
             });
+
         }
 
-        episode.appendChild(title);
-        episode.appendChild(status);
-        episode.appendChild(description);
-        episode.appendChild(button);
+        info.appendChild(title);
+        info.appendChild(status);
+        info.appendChild(description);
+        info.appendChild(button);
+
+        episode.appendChild(thumbnail);
+        episode.appendChild(info);
+
         episodes.appendChild(episode);
+
     }
 
     card.appendChild(head);
     card.appendChild(episodes);
+
     seasonList.appendChild(card);
+
 });
 
-function playEpisode(folder, number, seasonName) {
+
+/* =====================================
+   PLAY EPISODE
+===================================== */
+
+function playEpisode(folder, number, seasonName){
+
     const video = document.getElementById("videoPlayer");
+    const drivePlayer = document.getElementById("drivePlayer");
     const playerSection = document.getElementById("playerSection");
     const nowPlaying = document.getElementById("nowPlaying");
+    const note = document.getElementById("playerNote");
 
-    const path =
-        `videos/apothecary/${folder}/episode-${number}.mp4`;
+    const linkKey = `${folder}-${number}`;
+    const driveLink = driveLinks[linkKey] || "";
+
+    const previewUrl = getGoogleDrivePreview(driveLink);
 
     nowPlaying.textContent =
         `${seasonName} - Episode ${number}`;
 
-    video.src = path;
+    // Stop previous playback
+    video.pause();
+    video.removeAttribute("src");
     video.load();
 
+    drivePlayer.src = "";
+
+    if(previewUrl){
+
+        // GOOGLE DRIVE PLAYER
+        video.style.display = "none";
+
+        drivePlayer.style.display = "block";
+        drivePlayer.src = previewUrl;
+
+        note.textContent =
+        "Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link - Viewer.";
+
+    }else{
+
+        // LOCAL MP4 FALLBACK
+        drivePlayer.style.display = "none";
+
+        video.style.display = "block";
+
+        const path =
+        `videos/apothecary/${folder}/episode-${number}.mp4`;
+
+        video.src = path;
+        video.load();
+
+        note.textContent =
+        "Google Drive link not added. Trying local MP4 video: " + path;
+
+        video.play().catch(() => {
+            note.textContent =
+            "Video could not play. Add a Google Drive link or check the local MP4 file.";
+        });
+
+    }
+
     playerSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        behavior:"smooth",
+        block:"start"
     });
 
-    video.play().catch(() => {
-        alert(
-            "Video file nahi mili ya play nahi ho saki.\n\n" +
-            "Check karo ke MP4 file is location par mojood hai:\n" +
-            path
-        );
-    });
 }
+
 </script>
 
 </body>

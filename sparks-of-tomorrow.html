@@ -8,30 +8,39 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#48c8ff;--orange:#ff9b43;--dark:#070b13;--panel:#111a28}
-body{background:var(--dark);color:#fff;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
-header{
- height:75px;padding:0 7%;display:flex;align-items:center;
- justify-content:space-between;background:#070b13f5;
- border-bottom:1px solid #48c8ff44;position:sticky;top:0;z-index:10
+:root{
+ --blue:#48c8ff;
+ --orange:#ff9b43;
+ --dark:#070b13;
+ --panel:#111a28;
+ --panel2:#172438;
 }
-.logo{font-size:24px;font-weight:900;color:var(--blue);letter-spacing:2px}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+header{
+ height:70px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#070b13f5;
+ border-bottom:1px solid #48c8ff44;position:sticky;top:0;z-index:100
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue);letter-spacing:2px}
 .logo span{color:white}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
-nav a:hover{color:var(--blue)}
+nav a{color:#ddd;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--orange)}
+
 .hero{
- min-height:660px;display:flex;align-items:center;padding:70px 8%;
+ min-height:650px;display:flex;align-items:center;padding:75px 8%;
  position:relative;overflow:hidden;
  background:
- linear-gradient(90deg,#070b13f5 5%,#070b13c9 55%,#070b1360),
- linear-gradient(0deg,#070b13,transparent 35%),
- radial-gradient(circle at 75% 40%,#176a9b 0%,#10213b 30%,#070b13 70%);
+ linear-gradient(90deg,#070b13 5%,rgba(7,11,19,.94) 40%,rgba(7,11,19,.35) 100%),
+ radial-gradient(circle at 78% 45%,#176a9b 0%,#10213b 35%,#070b13 75%);
 }
 .hero:before{
  content:"";position:absolute;width:440px;height:440px;
  right:8%;top:100px;border:2px solid #48c8ff66;border-radius:50%;
- box-shadow:0 0 60px #48c8ff22,inset 0 0 60px #48c8ff22;
+ box-shadow:0 0 60px #48c8ff33,inset 0 0 60px #48c8ff22;
  animation:spin 22s linear infinite
 }
 .hero:after{
@@ -40,47 +49,186 @@ nav a:hover{color:var(--blue)}
  animation:spin 14s linear infinite reverse
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-content{max-width:650px;position:relative;z-index:2}
-.tag{color:var(--blue);letter-spacing:5px;font-size:13px;font-weight:bold}
-h1{font-size:clamp(48px,8vw,95px);line-height:1.02;margin:22px 0;text-shadow:0 0 30px #48c8ff55}
+
+.hero-art{
+ position:absolute;right:8%;top:50%;transform:translateY(-50%);
+ width:470px;height:540px;z-index:1;
+ display:flex;align-items:center;justify-content:center;
+}
+.hero-art .orb{
+ position:absolute;width:300px;height:300px;border-radius:50%;
+ background:radial-gradient(circle,#48c8ff66,#176a9b22 55%,transparent 72%);
+ box-shadow:0 0 70px #48c8ff44;
+}
+.hero-art img{
+ position:relative;width:100%;height:100%;
+ object-fit:contain;filter:drop-shadow(0 0 25px #48c8ff66);
+}
+.hero-content{max-width:650px;position:relative;z-index:3}
+.tag{
+ display:inline-block;color:var(--blue);letter-spacing:4px;
+ font-size:12px;font-weight:bold;border:1px solid #48c8ff77;
+ padding:9px 15px;border-radius:30px
+}
+h1{
+ font-size:clamp(45px,8vw,88px);line-height:1.02;
+ margin:22px 0;text-shadow:0 0 30px #48c8ff55
+}
 h1 span{color:var(--blue)}
-.hero p{color:#c5d2df;line-height:1.8;max-width:580px}
+.hero p{color:#c5d2df;line-height:1.8;max-width:580px;font-size:15px}
 .buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:30px}
-.btn{padding:14px 24px;text-decoration:none;border-radius:5px;font-weight:bold;transition:.3s}
-.primary{background:var(--blue);color:#07101a}
-.secondary{border:1px solid var(--blue);color:var(--blue)}
+.btn{padding:14px 24px;border-radius:5px;font-weight:bold;transition:.3s;display:inline-block}
+.primary{background:linear-gradient(90deg,var(--blue),var(--orange));color:#07101a}
+.secondary{border:1px solid var(--blue);color:var(--blue);background:#101a28}
 .btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #48c8ff55}
-.section{padding:75px 8%}
-.section-title{font-size:30px;margin-bottom:30px;border-left:4px solid var(--blue);padding-left:15px}
-.about{background:var(--panel);border:1px solid #ffffff12;padding:30px;border-radius:12px;color:#c4d0df;line-height:1.9}
+
+.section{padding:70px 8%}
+.section-title{font-size:28px;margin-bottom:28px;border-left:4px solid var(--orange);padding-left:15px}
+.section-subtitle{color:#9eb0c3;margin-top:-16px;margin-bottom:25px;font-size:13px;line-height:1.7}
+.about{
+ background:linear-gradient(135deg,#111a28,#0d1725);
+ border:1px solid #ffffff12;padding:30px;border-radius:12px;
+ color:#c4d0df;line-height:1.9
+}
 .about strong{color:var(--blue)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid #ffffff12;padding:25px;border-radius:10px;transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 10px 30px #48c8ff16}
-.symbol{font-size:38px;margin-bottom:15px}
-.card h3{color:var(--blue);margin-bottom:10px}
-.card p{color:#aebdce;font-size:14px;line-height:1.7}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{
+ background:var(--panel);border:1px solid #ffffff12;
+ border-radius:12px;overflow:hidden;transition:.3s
+}
+.card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 10px 30px #48c8ff22}
+
+.character-art{
+ height:300px;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 35%,#245b80,#111a28 72%);
+}
+.character-art img{
+ width:100%;height:100%;object-fit:contain;
+ object-position:center bottom;padding:12px;
+ transition:.4s;
+}
+.card:hover .character-art img{transform:scale(1.06)}
+.card-info{padding:20px}
+.card h3{color:var(--blue);margin-bottom:9px}
+.card p{color:#aebdce;font-size:13px;line-height:1.7}
+.character-label{
+ position:absolute;left:10px;bottom:10px;
+ background:#070b13dc;border:1px solid #48c8ff66;
+ color:var(--blue);padding:7px 10px;border-radius:5px;
+ font-size:10px;font-weight:bold;letter-spacing:1px
+}
+
+.gallery{
+ background:linear-gradient(135deg,#0b1422,#101b2d);
+ border-top:1px solid #48c8ff22;
+ border-bottom:1px solid #48c8ff22
+}
+.gallery-card{
+ background:var(--panel);border:1px solid #ffffff12;
+ border-radius:12px;overflow:hidden;transition:.3s
+}
+.gallery-card:hover{transform:translateY(-5px);border-color:var(--orange)}
+.gallery-card img{
+ display:block;width:100%;height:230px;object-fit:cover;
+ transition:.4s
+}
+.gallery-card:hover img{transform:scale(1.04)}
+.gallery-info{padding:16px}
+.gallery-info h3{color:var(--orange);font-size:15px;margin-bottom:7px}
+.gallery-info p{font-size:12px;color:#aebdce;line-height:1.6}
+
 .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
-input,select{background:#111a28;color:white;border:1px solid #34475c;padding:13px;border-radius:5px;outline:none}
+input,select{
+ background:#111a28;color:white;border:1px solid #34475c;
+ padding:13px;border-radius:5px;outline:none
+}
 input{flex:1;min-width:200px}
 select{min-width:160px}
+
+.season{
+ background:#111a28;border:1px solid #34475c;
+ border-radius:10px;margin:15px 0;overflow:hidden
+}
+.season-head{
+ width:100%;padding:19px 20px;
+ background:linear-gradient(90deg,#173d58,#182437);
+ border:0;color:#aee8ff;font-size:16px;font-weight:bold;
+ cursor:pointer;display:flex;justify-content:space-between;
+ align-items:center;text-align:left
+}
+.season-head:hover{background:linear-gradient(90deg,#205578,#202d40)}
+.season-content{display:none;padding:17px}
+.season-content.show{display:block}
 .episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.episode{background:var(--panel);padding:20px;border:1px solid #ffffff12;border-radius:8px}
-.episode h3{font-size:16px;margin-bottom:9px}
-.episode p{font-size:13px;color:#9eb0c3;margin-bottom:15px}
-.episode button{background:var(--blue);color:#07101a;border:0;border-radius:4px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.episode{
+ background:#172438;border:1px solid #ffffff12;
+ border-radius:8px;overflow:hidden;transition:.3s
+}
+.episode:hover{transform:translateY(-4px);border-color:var(--orange)}
+.ep-art{
+ height:145px;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#176a9b,#101b2d 70%);
+}
+.ep-art img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:.3s}
+.episode:hover .ep-art img{transform:scale(1.06);opacity:1}
+.ep-art:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#07101acc,transparent 65%);
+}
+.ep-art span{
+ position:absolute;z-index:2;right:10px;bottom:9px;
+ font-size:10px;color:#ffbd83;font-weight:bold
+}
+.ep-info{padding:17px}
+.ep-info small{color:var(--blue)}
+.ep-info h3{font-size:15px;margin:8px 0}
+.ep-info p{font-size:12px;color:#9eb0c3;margin-bottom:15px}
+.episode button{
+ background:linear-gradient(90deg,var(--blue),var(--orange));
+ color:#07101a;border:0;border-radius:4px;padding:10px 15px;
+ font-weight:bold;cursor:pointer;width:100%
+}
 .episode button:hover{background:white}
-.player-box{background:var(--panel);border:1px solid #48c8ff55;padding:25px;border-radius:12px}
-video{width:100%;max-height:550px;background:#000;border-radius:8px;margin-top:15px}
-#nowPlaying{color:var(--blue);margin-top:12px}
+.empty{color:#aaa;padding:20px}
 .note{color:#929eae;font-size:13px;line-height:1.7;margin-top:15px}
-footer{text-align:center;padding:30px;background:#05080e;border-top:1px solid #48c8ff44;color:#888;font-size:13px}
-@media(max-width:650px){
- header{padding:0 5%}nav a{margin-left:9px;font-size:12px}
- .hero{padding:65px 6%;min-height:570px}
- .hero:before{right:-230px;opacity:.4}
- .hero:after{right:-150px;opacity:.4}
+
+.player-box{
+ background:var(--panel);border:1px solid #48c8ff55;
+ padding:25px;border-radius:12px
+}
+video,#drivePlayer{
+ width:100%;height:520px;max-height:70vh;
+ background:#000;border-radius:8px;margin-top:15px
+}
+#drivePlayer{display:none;border:0}
+#nowPlaying{color:var(--blue);margin-top:12px;font-weight:bold}
+
+footer{
+ text-align:center;padding:30px;background:#05080e;
+ border-top:1px solid #48c8ff44;color:#888;font-size:13px
+}
+footer span{color:var(--blue)}
+
+@media(max-width:750px){
+ header{padding:0 5%;height:auto;min-height:65px;gap:10px;flex-wrap:wrap}
+ .logo{font-size:18px}
+ nav{padding-bottom:10px;width:100%;display:flex;justify-content:space-between}
+ nav a{margin:0;font-size:11px}
+ .hero{padding:65px 6%;min-height:590px}
+ .hero-art{right:-100px;width:320px;height:430px;opacity:.35}
+ .hero:before{right:-200px;opacity:.4}
+ .hero:after{right:-130px;opacity:.4}
  .section{padding:55px 6%}
+ video,#drivePlayer{height:270px}
+ .character-art{height:250px}
+}
+@media(max-width:420px){
+ .logo{font-size:16px}
+ .hero-art{right:-135px;opacity:.25}
+ .character-art{height:230px}
+ .section-title{font-size:23px}
 }
 </style>
 </head>
@@ -92,18 +240,29 @@ footer{text-align:center;padding:30px;background:#05080e;border-top:1px solid #4
  <nav>
   <a href="index.html">Home</a>
   <a href="#story">Story</a>
+  <a href="#characters">Characters</a>
+  <a href="#gallery">Gallery</a>
   <a href="#episodes">Episodes</a>
  </nav>
 </header>
 
+<!-- HERO WITH ORIGINAL ANIME KEY VISUAL -->
 <section class="hero">
+ <div class="hero-art">
+  <div class="orb"></div>
+  <img
+   src="https://cdn2.tuoitre.vn/zoom/700_700/471584752817336320/2025/12/8/thumb-spark-of-tomorrow-17651667898761057714511-359-0-1364-1920-crop-1765171392928260488179.jpg"
+   alt="Sparks of Tomorrow original anime key visual"
+   onerror="this.style.display='none'">
+ </div>
+
  <div class="hero-content">
-  <div class="tag">A NEW WORLD • A NEW TOMORROW</div>
+  <div class="tag">KYOTO ANIMATION • ORIGINAL ANIME</div>
   <h1>SPARKS OF <span>TOMORROW</span></h1>
   <p>
-   A mysterious future, unexpected discoveries and a journey toward
-   tomorrow. Step into a world where every spark can change destiny
-   and every decision can create a new beginning.
+   In a world covered in smoke, two young dreamers search for a future
+   powered by electricity. Discover the original characters, story
+   and adventures of Sparks of Tomorrow.
   </p>
   <div class="buttons">
    <a href="#episodes" class="btn primary">▶ WATCH EPISODES</a>
@@ -112,161 +271,490 @@ footer{text-align:center;padding:30px;background:#05080e;border-top:1px solid #4
  </div>
 </section>
 
+<!-- STORY -->
 <section class="section" id="story">
  <h2 class="section-title">ANIME STORY</h2>
  <div class="about">
   <p>
-   <strong>Sparks of Tomorrow</strong> is presented here with a futuristic
-   anime-inspired theme. Explore its story, characters and episodes
-   through your Anime X Studio collection.
+   <strong>Sparks of Tomorrow</strong> is a Kyoto Animation series set
+   in an alternate early-20th-century Kyoto where steam power has
+   shaped the world.
   </p>
   <br>
   <p>
-   The official synopsis, character names and episode schedule have not
-   been verified, so this page keeps those details editable instead of
-   inventing official anime information.
+   Kihachi Sakamoto once dreamed of creating an age of electricity
+   together with his older brother Seiroku. After Seiroku disappears
+   during the war, Kihachi gives up on that dream. His life changes
+   when he meets Inako Momokawa and the lost 20th Century Electrical
+   Catalog appears again.
   </p>
   <br>
-  <p><strong>Genre:</strong> To be confirmed</p>
-  <p><strong>World:</strong> Futuristic theme</p>
+  <p><strong>Studio:</strong> Kyoto Animation</p>
+  <p><strong>Genre:</strong> Adventure, Drama, Romance</p>
+  <p><strong>Original Work:</strong> Hiro Yuki</p>
   <p><strong>Series:</strong> Sparks of Tomorrow</p>
+  <p><strong>Episodes:</strong> 13</p>
  </div>
 </section>
 
-<section class="section">
- <h2 class="section-title">CHARACTER COLLECTION</h2>
+<!-- ORIGINAL CHARACTERS -->
+<section class="section" id="characters">
+ <h2 class="section-title">ORIGINAL ANIME CHARACTERS</h2>
+ <p class="section-subtitle">
+  Official character artwork from Sparks of Tomorrow.
+ </p>
+
  <div class="cards">
+
   <div class="card">
-   <div class="symbol">⚡</div>
-   <h3>Main Hero</h3>
-   <p>Add the official protagonist name and character description here.</p>
+   <div class="character-art">
+    <img
+     src="https://denkimokuroku.jp/_assets_official/images/character/chara-kihachi.webp"
+     alt="Kihachi Sakamoto official character artwork"
+     loading="lazy"
+     onerror="this.style.display='none'">
+    <span class="character-label">MAIN HERO</span>
+   </div>
+   <div class="card-info">
+    <h3>Kihachi Sakamoto</h3>
+    <p>A boy who loves machines and inventions. He dreams of creating an age of electricity.</p>
+   </div>
   </div>
+
   <div class="card">
-   <div class="symbol">🌌</div>
-   <h3>Mysterious Ally</h3>
-   <p>Add the official supporting character details here.</p>
+   <div class="character-art">
+    <img
+     src="https://denkimokuroku.jp/_assets_official/images/character/chara-inako.webp"
+     alt="Inako Momokawa official character artwork"
+     loading="lazy"
+     onerror="this.style.display='none'">
+    <span class="character-label">MAIN HEROINE</span>
+   </div>
+   <div class="card-info">
+    <h3>Inako Momokawa</h3>
+    <p>A kind-hearted girl from a sake-brewing family who dreams of following her mother's footsteps.</p>
+   </div>
   </div>
+
   <div class="card">
-   <div class="symbol">🔥</div>
-   <h3>Rival</h3>
-   <p>Add the official rival character information here.</p>
+   <div class="character-art">
+    <img
+     src="https://denkimokuroku.jp/_assets_official/images/character/chara-yosuke.webp"
+     alt="Yosuke Mizoe official character artwork"
+     loading="lazy"
+     onerror="this.style.display='none'">
+    <span class="character-label">RIVAL</span>
+   </div>
+   <div class="card-info">
+    <h3>Yosuke Mizoe</h3>
+    <p>A talented engineer and heir to a powerful steam-engine business.</p>
+   </div>
   </div>
+
   <div class="card">
-   <div class="symbol">✨</div>
-   <h3>Unknown Force</h3>
-   <p>Add the official antagonist or mysterious character details here.</p>
+   <div class="character-art">
+    <img
+     src="https://denkimokuroku.jp/_assets_official/images/character/chara-seiroku.webp"
+     alt="Seiroku Sakamoto official character artwork"
+     loading="lazy"
+     onerror="this.style.display='none'">
+    <span class="character-label">Kihachi's BROTHER</span>
+   </div>
+   <div class="card-info">
+    <h3>Seiroku Sakamoto</h3>
+    <p>Kihachi's older brother, a charismatic inventor passionate about electricity.</p>
+   </div>
   </div>
+
+  <div class="card">
+   <div class="character-art">
+    <img
+     src="https://denkimokuroku.jp/_assets_official/images/character/chara-noriko.webp"
+     alt="Noriko Momokawa official character artwork"
+     loading="lazy"
+     onerror="this.style.display='none'">
+    <span class="character-label">SUPPORTING CHARACTER</span>
+   </div>
+   <div class="card-info">
+    <h3>Noriko Momokawa</h3>
+    <p>Inako's older sister, a dependable woman skilled in martial arts.</p>
+   </div>
+  </div>
+
  </div>
 </section>
 
+<!-- ORIGINAL ANIME GALLERY -->
+<section class="section gallery" id="gallery">
+ <h2 class="section-title">ORIGINAL ANIME GALLERY</h2>
+ <p class="section-subtitle">
+  Artwork and scenes featuring the real Sparks of Tomorrow characters.
+ </p>
+
+ <div class="cards">
+
+  <div class="gallery-card">
+   <img
+    src="https://cdn2.tuoitre.vn/zoom/700_700/471584752817336320/2025/12/8/thumb-spark-of-tomorrow-17651667898761057714511-359-0-1364-1920-crop-1765171392928260488179.jpg"
+    alt="Sparks of Tomorrow key visual"
+    loading="lazy">
+   <div class="gallery-info">
+    <h3>Official Key Visual</h3>
+    <p>Kihachi and Inako in the world of Sparks of Tomorrow.</p>
+   </div>
+  </div>
+
+  <div class="gallery-card">
+   <img
+    src="https://images.everyeye.it/img-notizie/sparks-of-tomorrow-anime-kyoto-animation-promette-emozioni-trailer-v3-868841-1280x720.webp"
+    alt="Kihachi and Inako anime scene"
+    loading="lazy">
+   <div class="gallery-info">
+    <h3>Kihachi & Inako</h3>
+    <p>An original scene featuring the two main characters.</p>
+   </div>
+  </div>
+
+  <div class="gallery-card">
+   <img
+    src="https://denkimokuroku.jp/_assets_official/images/character/chara-seiroku.webp"
+    alt="Seiroku Sakamoto artwork"
+    loading="lazy">
+   <div class="gallery-info">
+    <h3>Seiroku Sakamoto</h3>
+    <p>Official character artwork of Kihachi's older brother.</p>
+   </div>
+  </div>
+
+  <div class="gallery-card">
+   <img
+    src="https://denkimokuroku.jp/_assets_official/images/character/chara-yosuke.webp"
+    alt="Yosuke Mizoe artwork"
+    loading="lazy">
+   <div class="gallery-info">
+    <h3>Yosuke Mizoe</h3>
+    <p>Official character artwork of the talented engineer.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- EPISODES -->
 <section class="section" id="episodes">
- <h2 class="section-title">SEASONS & EPISODES</h2>
+ <h2 class="section-title">SEASON & EPISODES</h2>
 
  <div class="controls">
-  <input id="search" type="text" placeholder="Search episode..." oninput="filterEpisodes()">
-  <select id="season" onchange="filterEpisodes()">
+  <input id="search" type="text" placeholder="Search episode...">
+  <select id="season">
    <option value="all">All Seasons</option>
    <option value="1">Season 1</option>
-   <option value="2">Season 2</option>
   </select>
  </div>
 
- <div class="episode-grid" id="episodeList"></div>
+ <div id="episodeList"></div>
+
  <p class="note">
-  Demo episode entries only. These are not verified official episode listings.
+  Episode cards use original anime artwork as thumbnails.
+  Add your own legally obtained video links to watch episodes.
  </p>
 </section>
 
+<!-- VIDEO PLAYER -->
 <section class="section" id="player">
  <h2 class="section-title">WATCH SPARKS OF TOMORROW</h2>
  <div class="player-box">
   <h3>Now Playing</h3>
   <p id="nowPlaying">Select an episode to start watching.</p>
-  <video id="videoPlayer" controls preload="metadata">
-   <source id="videoSource" src="" type="video/mp4">
+
+  <video id="videoPlayer" controls playsinline preload="metadata">
    Your browser does not support HTML video.
   </video>
-  <p class="note">Add your legally obtained MP4 files to the matching folders.</p>
+
+  <iframe
+   id="drivePlayer"
+   allow="autoplay; fullscreen; picture-in-picture"
+   allowfullscreen
+   title="Google Drive Video Player">
+  </iframe>
+
+  <p class="note">
+   Add your video using Google Drive links or matching local MP4 files.
+  </p>
  </div>
 </section>
 
 <footer>
- ANIME X STUDIO © 2026 | All Rights Reserved
+ <span>ANIME X STUDIO</span> © 2026 | All Rights Reserved
 </footer>
 
 <script>
-const episodes=[];
 
-for(let season=1;season<=2;season++){
- for(let ep=1;ep<=12;ep++){
-  episodes.push({
-   season:season,
-   number:ep,
-   title:"Sparks of Tomorrow - Episode "+ep,
-   description:"Season "+season+" • Episode "+ep
-  });
+/* GOOGLE DRIVE LINKS
+   Format: season-episode
+
+   Example:
+   "1-1":"https://drive.google.com/file/d/FILE_ID/view"
+*/
+
+const driveLinks = {
+ "1-1":"",
+ "1-2":"",
+ "1-3":"",
+ "1-4":"",
+ "1-5":"",
+ "1-6":"",
+ "1-7":"",
+ "1-8":"",
+ "1-9":"",
+ "1-10":"",
+ "1-11":"",
+ "1-12":"",
+ "1-13":""
+};
+
+/* GOOGLE DRIVE LINK CONVERTER */
+
+function getGoogleDrivePreview(link){
+ if(!link)return "";
+
+ const clean=link.trim();
+ let match=clean.match(/\/file\/d\/([^/]+)/);
+
+ if(!match){
+  match=clean.match(/[?&]id=([^&]+)/);
  }
+
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"+match[1]+"/preview";
+ }
+
+ if(clean.includes("drive.google.com") && clean.includes("/preview")){
+  return clean;
+ }
+
+ return "";
 }
 
+/* ORIGINAL ANIME EPISODE IMAGES */
+
+const episodeImages = [
+ "https://cdn2.tuoitre.vn/zoom/700_700/471584752817336320/2025/12/8/thumb-spark-of-tomorrow-17651667898761057714511-359-0-1364-1920-crop-1765171392928260488179.jpg",
+
+ "https://images.everyeye.it/img-notizie/sparks-of-tomorrow-anime-kyoto-animation-promette-emozioni-trailer-v3-868841-1280x720.webp",
+
+ "https://denkimokuroku.jp/_assets_official/images/character/chara-kihachi.webp",
+
+ "https://denkimokuroku.jp/_assets_official/images/character/chara-inako.webp",
+
+ "https://denkimokuroku.jp/_assets_official/images/character/chara-yosuke.webp",
+
+ "https://denkimokuroku.jp/_assets_official/images/character/chara-seiroku.webp",
+
+ "https://denkimokuroku.jp/_assets_official/images/character/chara-noriko.webp"
+];
+
+/* EPISODE DATA */
+
+const episodes=[];
+
+for(let ep=1;ep<=13;ep++){
+ episodes.push({
+  season:1,
+  number:ep,
+  title:"Sparks of Tomorrow - Episode "+ep,
+  description:"Season 1 • Episode "+ep,
+  image:episodeImages[(ep-1)%episodeImages.length]
+ });
+}
+
+/* PLAY EPISODE */
+
+function playEpisode(seasonNumber,episodeNumber,title){
+
+ const video=document.getElementById("videoPlayer");
+ const drivePlayer=document.getElementById("drivePlayer");
+
+ const key=seasonNumber+"-"+episodeNumber;
+ const driveLink=driveLinks[key]||"";
+ const previewUrl=getGoogleDrivePreview(driveLink);
+
+ const localPath=
+ "videos/sparks-of-tomorrow/season-"+seasonNumber+
+ "/episode-"+episodeNumber+".mp4";
+
+ document.getElementById("nowPlaying").textContent=
+ "Now Playing: "+title;
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ drivePlayer.src="about:blank";
+
+ if(previewUrl){
+
+  video.style.display="none";
+  drivePlayer.style.display="block";
+  drivePlayer.src=previewUrl;
+
+ }else{
+
+  drivePlayer.style.display="none";
+  video.style.display="block";
+
+  video.src=localPath;
+  video.load();
+
+  video.play().catch(()=>{
+   document.getElementById("nowPlaying").textContent=
+   title+" — Video not found. Add a Drive link or check the local MP4 file.";
+  });
+
+ }
+
+ document.getElementById("player").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+/* RENDER SEASON ACCORDIONS */
+
 function renderEpisodes(list){
+
  const container=document.getElementById("episodeList");
  container.innerHTML="";
 
  if(!list.length){
-  container.innerHTML="<p>No episodes found.</p>";
+  container.innerHTML='<p class="empty">No episodes found.</p>';
   return;
  }
 
- list.forEach(item=>{
-  const card=document.createElement("div");
-  card.className="episode";
+ const groups={};
 
-  const heading=document.createElement("h3");
-  heading.textContent=item.title;
+ list.forEach(ep=>{
+  if(!groups[ep.season])groups[ep.season]=[];
+  groups[ep.season].push(ep);
+ });
 
-  const desc=document.createElement("p");
-  desc.textContent=item.description;
+ Object.keys(groups).forEach(seasonNumber=>{
 
-  const button=document.createElement("button");
-  button.textContent="▶ Watch Now";
-  button.onclick=()=>playEpisode(item.season,item.number,item.title);
+  const seasonEpisodes=groups[seasonNumber];
 
-  card.append(heading,desc,button);
-  container.appendChild(card);
+  const wrapper=document.createElement("div");
+  wrapper.className="season";
+
+  const head=document.createElement("button");
+  head.className="season-head";
+  head.type="button";
+
+  const label=document.createElement("span");
+  label.textContent="Season "+seasonNumber+" — "+seasonEpisodes.length+" Episodes";
+
+  const icon=document.createElement("span");
+  icon.textContent="＋";
+
+  head.append(label,icon);
+
+  const content=document.createElement("div");
+  content.className="season-content";
+
+  head.addEventListener("click",()=>{
+   const opened=content.classList.toggle("show");
+   icon.textContent=opened?"−":"＋";
+  });
+
+  const grid=document.createElement("div");
+  grid.className="episode-grid";
+
+  seasonEpisodes.forEach(ep=>{
+
+   const card=document.createElement("div");
+   card.className="episode";
+
+   const art=document.createElement("div");
+   art.className="ep-art";
+
+   const image=document.createElement("img");
+   image.src=ep.image;
+   image.alt="Sparks of Tomorrow episode artwork";
+   image.loading="lazy";
+   image.onerror=function(){
+    this.style.display="none";
+   };
+
+   const seasonTag=document.createElement("span");
+   seasonTag.textContent="SEASON "+ep.season;
+
+   art.append(image,seasonTag);
+
+   const info=document.createElement("div");
+   info.className="ep-info";
+
+   const small=document.createElement("small");
+   small.textContent="EPISODE "+ep.number;
+
+   const title=document.createElement("h3");
+   title.textContent=ep.title;
+
+   const desc=document.createElement("p");
+   desc.textContent=ep.description;
+
+   const button=document.createElement("button");
+   button.type="button";
+   button.textContent="▶ WATCH NOW";
+   button.addEventListener("click",()=>{
+    playEpisode(ep.season,ep.number,ep.title);
+   });
+
+   info.append(small,title,desc,button);
+   card.append(art,info);
+   grid.appendChild(card);
+
+  });
+
+  content.appendChild(grid);
+  wrapper.append(head,content);
+  container.appendChild(wrapper);
+
+  const selectedSeason=document.getElementById("season").value;
+  const search=document.getElementById("search").value.trim();
+
+  if(search || selectedSeason!=="all"){
+   content.classList.add("show");
+   icon.textContent="−";
+  }
+
  });
 }
 
+/* SEARCH AND FILTER */
+
 function filterEpisodes(){
- const query=document.getElementById("search").value.toLowerCase();
- const season=document.getElementById("season").value;
+
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const selectedSeason=document.getElementById("season").value;
 
  const filtered=episodes.filter(ep=>
-  ep.title.toLowerCase().includes(query)&&
-  (season==="all"||String(ep.season)===season)
+  (
+   ep.title.toLowerCase().includes(query) ||
+   ep.description.toLowerCase().includes(query) ||
+   String(ep.number).includes(query)
+  ) &&
+  (selectedSeason==="all" || String(ep.season)===selectedSeason)
  );
 
  renderEpisodes(filtered);
 }
 
-function playEpisode(season,episode,title){
- const video=document.getElementById("videoPlayer");
- const source=document.getElementById("videoSource");
+document.getElementById("search").addEventListener("input",filterEpisodes);
+document.getElementById("season").addEventListener("change",filterEpisodes);
 
- source.src="videos/sparks-of-tomorrow/season-"+season+
- "/episode-"+episode+".mp4";
-
- document.getElementById("nowPlaying").textContent=title;
- video.load();
- video.play().catch(()=>{
-  document.getElementById("nowPlaying").textContent=
-  title+" — Video file not found. Check your MP4 folder.";
- });
-
- document.getElementById("player").scrollIntoView({behavior:"smooth"});
-}
+/* INITIAL LOAD */
 
 renderEpisodes(episodes);
-</script>
 
+</script>
 </body>
 </html>

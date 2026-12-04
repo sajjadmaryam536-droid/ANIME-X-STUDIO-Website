@@ -8,329 +8,281 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-    --bg:#070b12;
-    --panel:#0d1522;
-    --blue:#38bdf8;
-    --purple:#8b5cf6;
-    --text:#fff;
-    --muted:#9aabc0;
-    --border:#23364d;
-}
-
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-}
-
+html{scroll-behavior:smooth}
+body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 
 header{
-    padding:18px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:#080e18;
-    border-bottom:1px solid var(--border);
-    position:sticky;
-    top:0;
-    z-index:20;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#0b111c;
+border-bottom:1px solid #318bff55
 }
 
 .logo{
-    font-size:22px;
-    font-weight:900;
-    color:var(--blue);
-    letter-spacing:2px;
+font-size:22px;
+font-weight:900;
+letter-spacing:2px;
+color:#56aaff
 }
 
 .home{
-    border:1px solid var(--blue);
-    padding:10px 18px;
-    border-radius:25px;
-    color:var(--blue);
+border:1px solid #56aaff;
+padding:10px 17px;
+border-radius:25px
 }
 
 .hero{
-    min-height:570px;
-    padding:90px 8%;
-    display:flex;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-    background:
-    radial-gradient(circle at 80% 45%,#8b5cf655,transparent 35%),
-    radial-gradient(circle at 65% 70%,#0ea5e944,transparent 40%),
-    linear-gradient(110deg,#070b12,#101b2d);
-}
-
-.hero:after{
-    content:"✿";
-    position:absolute;
-    right:10%;
-    font-size:350px;
-    color:#38bdf811;
+min-height:570px;
+padding:90px 8%;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(90deg,rgba(7,11,18,.96),rgba(7,11,18,.45)),
+url("https://hotaru-anime.com/assets/img/top/visual/visual2.jpg")
+center/cover no-repeat
 }
 
 .content{
-    position:relative;
-    z-index:2;
-    max-width:700px;
+position:relative;
+z-index:2;
+max-width:650px
 }
 
 .tag{
-    display:inline-block;
-    color:var(--blue);
-    letter-spacing:3px;
-    font-size:12px;
-    border:1px solid #38bdf855;
-    padding:10px 15px;
-    border-radius:30px;
+color:#83c6ff;
+border:1px solid #56aaff;
+padding:9px 15px;
+border-radius:25px;
+font-size:12px;
+letter-spacing:3px
 }
 
 h1{
-    font-size:clamp(55px,9vw,100px);
-    line-height:.92;
-    margin:28px 0;
+font-size:clamp(60px,10vw,110px);
+line-height:.9;
+margin:27px 0;
+text-shadow:0 0 30px #168fff66
 }
 
-h1 span,h2 span{
-    color:var(--blue);
-}
+h1 span{color:#56aaff}
 
 .hero p,.sub{
-    color:var(--muted);
-    line-height:1.8;
-    margin:20px 0;
-    max-width:650px;
+color:#b4c6dc;
+line-height:1.8;
+margin:20px 0
 }
 
 .btn{
-    display:inline-block;
-    background:linear-gradient(120deg,#38bdf8,#6366f1);
-    color:#06101a;
-    padding:14px 23px;
-    border-radius:6px;
-    font-weight:bold;
-    margin:8px 8px 0 0;
+display:inline-block;
+padding:14px 22px;
+background:#1685e9;
+color:white;
+border-radius:5px;
+font-weight:bold;
+margin:8px 8px 0 0
 }
 
 .outline{
-    background:transparent;
-    border:1px solid var(--blue);
-    color:var(--blue);
+background:transparent;
+border:1px solid #56aaff
 }
 
-section{
-    padding:65px 8%;
-}
+section{padding:60px 8%}
 
 h2{
-    font-size:30px;
-    margin-bottom:12px;
+font-size:30px;
+margin-bottom:12px
 }
 
+h2 span{color:#56aaff}
+
 .story,.card,.episode,.player{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:10px;
+background:#101a29;
+border:1px solid #234c77;
+border-radius:10px;
+padding:23px
 }
 
 .story{
-    padding:23px;
-    color:#c0cede;
-    line-height:1.9;
+color:#c0d0e2;
+line-height:1.9
 }
 
 .info,.characters,.episodes{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
-    margin-top:22px;
-}
-
-.card{
-    padding:23px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:22px
 }
 
 .card small{
-    display:block;
-    color:var(--muted);
-    margin-bottom:10px;
+display:block;
+color:#92a8c2;
+margin-bottom:9px
 }
 
-.card strong{
-    color:var(--blue);
+.card strong{color:#81c3ff}
+
+.characters .card{
+padding:14px;
+overflow:hidden
+}
+
+.character-image{
+width:100%;
+height:280px;
+object-fit:contain;
+object-position:center bottom;
+background:#0b1421;
+border-radius:8px
+}
+
+.characters .card h3{
+color:#81c3ff;
+margin-top:14px
 }
 
 .characters .card p{
-    font-size:13px;
-    color:#aebdd0;
-    line-height:1.7;
-    margin-top:10px;
+font-size:13px;
+color:#b4c6dc;
+line-height:1.6;
+margin-top:9px
 }
 
-.dark{
-    background:#090f1a;
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:22px
 }
+
+.gallery img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:10px;
+border:1px solid #234c77;
+background:#101a29
+}
+
+.dark{background:#0b111c}
 
 .controls{
-    display:flex;
-    gap:12px;
-    margin:22px 0;
-    flex-wrap:wrap;
+display:flex;
+gap:12px;
+margin:22px 0;
+flex-wrap:wrap
 }
 
 input,select{
-    padding:14px;
-    background:#111e30;
-    border:1px solid #30465f;
-    color:white;
-    border-radius:6px;
-    outline:none;
+padding:13px;
+background:#111e30;
+border:1px solid #32649b;
+color:white;
+border-radius:5px
 }
 
-input{
-    flex:1;
-    min-width:190px;
-}
-
-select{
-    min-width:180px;
-}
+input{flex:1;min-width:190px}
 
 .episode{
-    overflow:hidden;
-    transition:.3s;
+padding:15px;
+display:flex;
+gap:14px;
+align-items:center
 }
 
-.episode:hover{
-    border-color:var(--blue);
-    transform:translateY(-4px);
-    box-shadow:0 8px 25px #38bdf811;
+.episode-thumb{
+width:115px;
+height:120px;
+object-fit:cover;
+border-radius:7px;
+background:#0b1421;
+flex-shrink:0
 }
 
-.episode img{
-    width:100%;
-    height:155px;
-    object-fit:cover;
-    background:#111e30;
-}
+.episode-info{flex:1;min-width:0}
 
-.episode-body{
-    padding:18px;
-}
+.episode small{color:#69b7ff}
 
-.episode small{
-    color:var(--blue);
-    font-size:11px;
-    letter-spacing:1px;
-}
-
-.episode h3{
-    margin:12px 0;
-    font-size:17px;
-}
+.episode h3{margin:12px 0}
 
 .episode p{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.6;
+color:#b4c6dc;
+font-size:13px;
+line-height:1.6
 }
 
 button{
-    margin-top:15px;
-    padding:12px;
-    width:100%;
-    border:0;
-    border-radius:5px;
-    background:linear-gradient(120deg,#38bdf8,#6366f1);
-    color:#06101a;
-    font-weight:bold;
-    cursor:pointer;
+margin-top:15px;
+padding:12px;
+width:100%;
+border:0;
+border-radius:5px;
+background:#1685e9;
+color:white;
+font-weight:bold;
+cursor:pointer
 }
 
-button:hover{
-    opacity:.85;
-}
-
-button:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-.player{
-    padding:23px;
-}
+button:hover{background:#55b1ff}
 
 .player h3{
-    color:var(--blue);
-    margin-bottom:15px;
+color:#69b7ff;
+margin-bottom:15px
 }
 
-.video-frame{
-    width:100%;
-    aspect-ratio:16/9;
-    background:#000;
-    border-radius:8px;
-    overflow:hidden;
-    border:1px solid #30465f;
+video{
+width:100%;
+background:#000;
+border-radius:6px
 }
 
-.video-frame iframe{
-    width:100%;
-    height:100%;
-    border:0;
+iframe{
+width:100%;
+height:500px;
+border:0;
+border-radius:6px;
+background:#000
 }
 
 .note{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.7;
-    margin-top:12px;
-}
-
-.message{
-    padding:20px;
-    color:var(--muted);
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:8px;
-    margin-top:20px;
-    line-height:1.7;
+color:#92a8c2;
+font-size:13px;
+line-height:1.6;
+margin-top:12px
 }
 
 footer{
-    text-align:center;
-    background:#05080e;
-    padding:28px;
-    color:#8293a8;
-    font-size:13px;
+text-align:center;
+background:#04070c;
+padding:27px;
+color:#8396aa;
+font-size:13px
 }
 
-footer strong{
-    color:var(--blue);
-}
+footer strong{color:#56aaff}
 
 @media(max-width:700px){
-    section{padding:45px 6%}
-    .hero{padding:70px 6%;min-height:500px}
-    .hero:after{right:-60px}
-    .info,.characters,.episodes{
-        grid-template-columns:1fr 1fr;
-    }
+section{padding:45px 6%}
+.hero{padding:70px 6%;background-position:60% center}
+.info,.characters,.episodes,.gallery{
+grid-template-columns:1fr 1fr
+}
+iframe{height:300px}
+.character-image{height:230px}
 }
 
 @media(max-width:450px){
-    header{padding:16px 5%}
-    .logo{font-size:17px}
-    .home{padding:9px 12px;font-size:13px}
-    .info,.characters,.episodes{
-        grid-template-columns:1fr;
-    }
-    .episode img{height:190px}
+.info,.characters,.episodes,.gallery{
+grid-template-columns:1fr
+}
+.episode{align-items:flex-start}
+.episode-thumb{width:95px;height:110px}
 }
 </style>
 </head>
@@ -338,605 +290,575 @@ footer strong{
 <body>
 
 <header>
-    <a class="logo" href="index.html">ANIME X STUDIO</a>
-    <a class="home" href="index.html">⌂ Home</a>
+<a class="logo" href="index.html">ANIME X STUDIO</a>
+<a class="home" href="index.html">⌂ Home</a>
 </header>
 
 <div class="hero">
-    <div class="content">
+<div class="content">
 
-        <div class="tag">
-            ROMANCE • HISTORICAL • DRAMA
-        </div>
+<div class="tag">ROMANCE • HISTORICAL • DARK DRAMA</div>
 
-        <h1>FIREFLY<br><span>WEDDING</span></h1>
+<h1>FIREFLY<br><span>WEDDING</span></h1>
 
-        <p>
-            A mysterious romance set in the Meiji era.
-            A young woman facing a difficult fate makes
-            an unexpected proposal to a dangerous assassin.
-            Love, danger and secrets collide.
-        </p>
+<p>
+A mysterious romance set in the Meiji era. A young woman
+facing a difficult fate makes an unexpected proposal to
+a dangerous assassin. Love, danger and secrets collide.
+</p>
 
-        <a class="btn" href="#episodes">▶ Explore Episodes</a>
-        <a class="btn outline" href="#details">View Details</a>
+<a class="btn" href="#episodes">▶ Explore Episodes</a>
+<a class="btn outline" href="#details">View Details</a>
 
-    </div>
+</div>
 </div>
 
 <section id="details">
 
-    <h2>About <span>Firefly Wedding</span></h2>
+<h2>About <span>Firefly Wedding</span></h2>
 
-    <p class="sub">
-        A dramatic story of love, danger and survival.
-    </p>
+<p class="sub">
+A dramatic story of love, danger and survival.
+</p>
 
-    <div class="story">
-        Satoko Kirigaya is a young woman from a wealthy family
-        whose life takes an unexpected turn when she encounters
-        Shinpei Goto, a mysterious assassin. In a desperate
-        situation, she makes him an unusual marriage proposal.
-        Their relationship unfolds through danger, tension
-        and unexpected emotions.
-    </div>
+<div class="story">
+Satoko Kirigaya is a young woman from a wealthy family
+whose life takes an unexpected turn when she encounters
+Shinpei Goto, a mysterious assassin. In a desperate
+situation, she makes him an unusual marriage proposal.
+Their relationship unfolds through danger, tension
+and unexpected emotions.
+</div>
 
-    <div class="info">
+<div class="info">
 
-        <div class="card">
-            <small>GENRE</small>
-            <strong>Romance / Drama</strong>
-        </div>
+<div class="card">
+<small>GENRE</small>
+<strong>Romance / Historical / Drama</strong>
+</div>
 
-        <div class="card">
-            <small>SETTING</small>
-            <strong>Meiji Era Japan</strong>
-        </div>
+<div class="card">
+<small>SETTING</small>
+<strong>Meiji Era Japan</strong>
+</div>
 
-        <div class="card">
-            <small>MAIN CHARACTERS</small>
-            <strong>Satoko & Shinpei</strong>
-        </div>
+<div class="card">
+<small>ANIMATION STUDIO</small>
+<strong>david production</strong>
+</div>
 
-    </div>
+<div class="card">
+<small>ORIGINAL CREATOR</small>
+<strong>Oreco Tachibana</strong>
+</div>
+
+<div class="card">
+<small>MAIN CHARACTERS</small>
+<strong>Satoko & Shinpei</strong>
+</div>
+
+<div class="card">
+<small>ANIME EPISODES</small>
+<strong>12 Episodes</strong>
+</div>
+
+</div>
+
 </section>
 
 <section class="dark">
 
-    <h2>Main <span>Characters</span></h2>
+<h2>Main <span>Characters</span></h2>
 
-    <p class="sub">
-        The central characters of this dramatic story.
-    </p>
+<p class="sub">
+Discover the central characters of Firefly Wedding.
+</p>
 
-    <div class="characters">
+<div class="characters">
 
-        <div class="card">
-            <h3>✿ Satoko Kirigaya</h3>
-            <p>
-                A young woman from a wealthy family
-                facing a difficult future.
-            </p>
-        </div>
+<div class="card">
+<img
+class="character-image"
+src="https://hotaru-anime.com/assets/img/character/main/chara1-1.png"
+alt="Satoko Kirigaya"
+loading="lazy"
+onerror="this.src='https://hotaru-anime.com/assets/img/character/face/chara1-1_face.png'">
 
-        <div class="card">
-            <h3>🗡 Shinpei Goto</h3>
-            <p>
-                A mysterious assassin whose life
-                becomes connected to Satoko.
-            </p>
-        </div>
+<h3>Satoko Kirigaya</h3>
 
-        <div class="card">
-            <h3>🌸 Their Story</h3>
-            <p>
-                A complicated bond shaped by danger,
-                trust and unexpected feelings.
-            </p>
-        </div>
+<p>
+A noble young woman with fragile health.
+She dreams of protecting her family and
+finding a suitable marriage.
+</p>
+</div>
 
-    </div>
+<div class="card">
+<img
+class="character-image"
+src="https://hotaru-anime.com/assets/img/character/main/chara2-1.png"
+alt="Shinpei Goto"
+loading="lazy"
+onerror="this.src='https://hotaru-anime.com/assets/img/character/face/chara2-1_face.png'">
+
+<h3>Shinpei Goto</h3>
+
+<p>
+A mysterious assassin whose life becomes
+connected to Satoko after her unexpected proposal.
+</p>
+</div>
+
+<div class="card">
+<img
+class="character-image"
+src="https://hotaru-anime.com/assets/img/character/main/chara3-1.png"
+alt="Kotaro Ogawa"
+loading="lazy"
+onerror="this.src='https://hotaru-anime.com/assets/img/character/face/chara3-1_face.png'">
+
+<h3>Kotaro Ogawa</h3>
+
+<p>
+Satoko's childhood friend and bodyguard.
+He supports her and wants to protect her.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Official <span>Anime Gallery</span></h2>
+
+<p class="sub">
+Firefly Wedding promotional artwork and character visuals.
+</p>
+
+<div class="gallery">
+
+<img
+src="https://hotaru-anime.com/assets/img/top/visual/visual.jpg"
+alt="Firefly Wedding official teaser visual"
+loading="lazy">
+
+<img
+src="https://hotaru-anime.com/assets/img/top/visual/visual2.jpg"
+alt="Firefly Wedding official key visual"
+loading="lazy">
+
+<img
+src="https://hotaru-anime.com/assets/img/character/face/chara1-1_face.png"
+alt="Satoko Kirigaya official character art"
+loading="lazy">
+
+<img
+src="https://hotaru-anime.com/assets/img/character/face/chara1-2_face.png"
+alt="Satoko Kirigaya character artwork"
+loading="lazy">
+
+<img
+src="https://hotaru-anime.com/assets/img/character/face/chara2-1_face.png"
+alt="Shinpei Goto official character art"
+loading="lazy">
+
+<img
+src="https://hotaru-anime.com/assets/img/character/face/chara2-2_face.png"
+alt="Shinpei Goto character artwork"
+loading="lazy">
+
+</div>
+
 </section>
 
 <section id="episodes">
 
-    <h2>Episode <span>Library</span></h2>
+<h2>Episode <span>Library</span></h2>
 
-    <p class="sub">
-        Select any episode from the library.
-        Available Google Drive videos will play below.
-    </p>
+<p class="sub">
+Select an episode to watch.
+</p>
 
-    <div class="controls">
+<div class="controls">
 
-        <input
-            id="search"
-            type="search"
-            placeholder="Search episode..."
-        >
+<input
+id="search"
+placeholder="Search episode..."
+>
 
-        <select id="season">
-            <option value="all">All Seasons</option>
-        </select>
+<select id="season">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+</select>
 
-    </div>
+</div>
 
-    <div class="episodes" id="grid"></div>
-
-    <div class="message" id="episodeMessage">
-        Loading episodes...
-    </div>
+<div class="episodes" id="grid"></div>
 
 </section>
 
 <section id="watch" class="dark">
 
-    <h2>Watch <span>Now</span></h2>
+<h2>Watch <span>Now</span></h2>
 
-    <p class="sub">
-        Your selected episode will play here.
-    </p>
+<p class="sub">
+Your selected episode will play here.
+</p>
 
-    <div class="player">
+<div class="player">
 
-        <h3 id="playerTitle">
-            FIREFLY WEDDING — Select an Episode
-        </h3>
+<h3 id="playerTitle">
+FIREFLY WEDDING — Select an Episode
+</h3>
 
-        <div class="video-frame" id="videoFrame">
+<video
+id="video"
+controls
+playsinline
+style="display:none">
+</video>
 
-            <div style="
-                width:100%;
-                height:100%;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                color:#8194aa;
-                text-align:center;
-                padding:20px;
-            ">
-                <div>
-                    <div style="font-size:45px">▶</div>
-                    <p style="margin-top:12px">
-                        Select an episode to watch.
-                    </p>
-                </div>
-            </div>
+<iframe
+id="drivePlayer"
+style="display:none"
+allow="autoplay; fullscreen"
+allowfullscreen>
+</iframe>
 
-        </div>
+<p class="note" id="playerNote">
+Select an episode to start watching.
+</p>
 
-        <p class="note">
-            Episodes play using Google Drive links saved
-            in the Anime X Studio Admin Panel.
-        </p>
-
-    </div>
-
+</div>
 </section>
 
 <footer>
-    <strong>ANIME X STUDIO</strong>
-    © 2026 | All Rights Reserved
+<strong>ANIME X STUDIO</strong>
+© 2026 | All Rights Reserved
 </footer>
-
-<script src="config.js"></script>
 
 <script>
 
-/* ===================================
-   FIRE FLY WEDDING EPISODE SYSTEM
-=================================== */
+/* ==================================
+   FIREFLY WEDDING EPISODE VIDEO LINKS
+================================== */
 
-const ANIME_SLUG = "firefly-wedding";
-const TOTAL_EPISODES = 12;
+/*
+Your first two Google Drive links are kept.
 
-const grid = document.getElementById("grid");
-const searchInput = document.getElementById("search");
-const seasonSelect = document.getElementById("season");
-const message = document.getElementById("episodeMessage");
+For the other episodes, add your own
+Google Drive share links.
 
-let animeData = null;
-let seasonsData = [];
-let episodesData = [];
+Sharing:
+Anyone with the link - Viewer
+*/
 
+const episodes = [
 
-/* GOOGLE DRIVE LINK CONVERTER */
+{
+number:1,
+title:"Episode 1",
+season:1,
+driveLink:"https://drive.google.com/file/d/1lduvDR4ExcMeTxlpCky26GuVyK9Ui3ru/view?usp=drive_link"
+},
 
-function convertDriveLink(link){
+{
+number:2,
+title:"Episode 2",
+season:1,
+driveLink:"https://drive.google.com/file/d/1dTMs4_BuGE8AEgWfbebWP-4Bf-MO2FeK/view?usp=drive_link"
+},
 
-    if(!link) return "";
+{
+number:3,
+title:"Episode 3",
+season:1,
+driveLink:""
+},
 
-    link = link.trim();
+{
+number:4,
+title:"Episode 4",
+season:1,
+driveLink:""
+},
 
-    if(link.includes("drive.google.com") && link.includes("/preview")){
-        return link;
-    }
+{
+number:5,
+title:"Episode 5",
+season:1,
+driveLink:""
+},
 
-    const match =
-        link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
-        link.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+{
+number:6,
+title:"Episode 6",
+season:1,
+driveLink:""
+},
 
-    if(!match) return "";
+{
+number:7,
+title:"Episode 7",
+season:1,
+driveLink:""
+},
 
-    return "https://drive.google.com/file/d/" +
-        match[1] + "/preview";
-}
+{
+number:8,
+title:"Episode 8",
+season:1,
+driveLink:""
+},
 
+{
+number:9,
+title:"Episode 9",
+season:1,
+driveLink:""
+},
 
-/* LOAD ANIME */
+{
+number:10,
+title:"Episode 10",
+season:1,
+driveLink:""
+},
 
-async function loadAnime(){
+{
+number:11,
+title:"Episode 11",
+season:1,
+driveLink:""
+},
 
-    try{
-
-        if(typeof db === "undefined"){
-            throw new Error("Supabase client not found. Check config.js.");
-        }
-
-        message.textContent = "Loading Firefly Wedding...";
-
-        const {data:anime,error:animeError} = await db
-            .from("anime")
-            .select("*")
-            .eq("slug",ANIME_SLUG)
-            .maybeSingle();
-
-        if(animeError) throw animeError;
-
-        if(!anime){
-            message.textContent =
-                "Firefly Wedding not found. Add it in Admin Panel with slug firefly-wedding.";
-            return;
-        }
-
-        animeData = anime;
-
-        await loadSeasons();
-
-    }catch(error){
-
-        console.error(error);
-
-        message.textContent =
-            "Loading error: " + error.message;
-
-    }
-
-}
-
-
-/* LOAD SEASONS AND EPISODES */
-
-async function loadSeasons(){
-
-    const {data:seasons,error} = await db
-        .from("seasons")
-        .select("*")
-        .eq("anime_id",animeData.id)
-        .order("season_number",{ascending:true});
-
-    if(error) throw error;
-
-    seasonsData = seasons || [];
-
-    seasonSelect.innerHTML =
-        '<option value="all">All Seasons</option>';
-
-    episodesData = [];
-
-    for(const season of seasonsData){
-
-        const option = document.createElement("option");
-
-        option.value = season.id;
-
-        option.textContent =
-            season.title || ("Season " + season.season_number);
-
-        seasonSelect.appendChild(option);
-
-        const {data:episodes,error:episodeError} = await db
-            .from("episodes")
-            .select("*")
-            .eq("season_id",season.id)
-            .order("episode_number",{ascending:true});
-
-        if(episodeError) throw episodeError;
-
-        (episodes || []).forEach(ep=>{
-
-            episodesData.push({
-                ...ep,
-                season_id:season.id,
-                season_number:season.season_number,
-                season_title:season.title ||
-                    ("Season " + season.season_number)
-            });
-
-        });
-
-    }
-
-    renderEpisodes();
+{
+number:12,
+title:"Episode 12",
+season:1,
+driveLink:""
 
 }
 
+];
 
-/* FIND EXISTING EPISODE */
 
-function findEpisode(season,number){
+/* ==================================
+   OFFICIAL EPISODE THUMBNAILS
+================================== */
 
-    return episodesData.find(ep=>
-        String(ep.season_id) === String(season.id) &&
-        Number(ep.episode_number) === number
-    );
+const episodeImages = [
 
+"https://hotaru-anime.com/assets/img/top/visual/visual.jpg",
+
+"https://hotaru-anime.com/assets/img/top/visual/visual2.jpg",
+
+"https://hotaru-anime.com/assets/img/character/face/chara1-1_face.png",
+
+"https://hotaru-anime.com/assets/img/character/face/chara2-1_face.png",
+
+"https://hotaru-anime.com/assets/img/character/face/chara3-1_face.png",
+
+"https://hotaru-anime.com/assets/img/character/face/chara1-2_face.png"
+
+];
+
+
+/* ==================================
+   GOOGLE DRIVE LINK CONVERTER
+================================== */
+
+function getGoogleDrivePreview(link){
+
+if(!link) return "";
+
+link=link.trim();
+
+if(link.includes("drive.google.com") && link.includes("/preview")){
+return link;
 }
 
+const match =
+link.match(/\/file\/d\/([^/?]+)/) ||
+link.match(/[?&]id=([^&]+)/);
 
-/* CREATE 12 EPISODE CARDS FOR EACH SEASON */
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
+}
 
-function renderEpisodes(){
-
-    grid.innerHTML = "";
-
-    const q = searchInput.value.toLowerCase().trim();
-
-    const selectedSeason = seasonSelect.value;
-
-    let selectedSeasons = seasonsData.filter(season=>
-        selectedSeason === "all" ||
-        String(season.id) === selectedSeason
-    );
-
-    let cards = [];
-
-    selectedSeasons.forEach(season=>{
-
-        // Always create the first 12 episode slots
-        for(let number=1;number<=TOTAL_EPISODES;number++){
-
-            const savedEpisode = findEpisode(season,number);
-
-            cards.push({
-                season,
-                number,
-                episode:savedEpisode || null
-            });
-
-        }
-
-        // Also show saved episodes above episode 12
-        episodesData
-            .filter(ep=>
-                String(ep.season_id) === String(season.id) &&
-                Number(ep.episode_number) > TOTAL_EPISODES
-            )
-            .forEach(ep=>{
-
-                cards.push({
-                    season,
-                    number:Number(ep.episode_number),
-                    episode:ep
-                });
-
-            });
-
-    });
-
-    cards = cards.filter(item=>{
-
-        const title = item.episode?.title ||
-            ("Episode " + item.number);
-
-        return (
-            title.toLowerCase().includes(q) ||
-            String(item.number).includes(q)
-        );
-
-    });
-
-    if(cards.length === 0){
-
-        grid.innerHTML =
-            '<div class="message">No episodes found.</div>';
-
-        message.textContent =
-            "No season is available. Add Season 1 from Admin Panel.";
-
-        return;
-
-    }
-
-    cards.forEach(item=>{
-
-        const ep = item.episode;
-
-        const title = ep?.title ||
-            ("Episode " + item.number);
-
-        const card = document.createElement("div");
-
-        card.className = "episode";
-
-        const img = document.createElement("img");
-
-        img.src = ep?.thumbnail_url ||
-            "https://placehold.co/600x340/0d1522/38bdf8?text=Episode+" +
-            item.number;
-
-        img.alt = title;
-
-        img.onerror = function(){
-            this.src =
-                "https://placehold.co/600x340/0d1522/38bdf8?text=Episode+" +
-                item.number;
-        };
-
-        const body = document.createElement("div");
-
-        body.className = "episode-body";
-
-        const small = document.createElement("small");
-
-        small.textContent =
-            item.season.title ||
-            ("Season " + item.season.season_number) +
-            " • EPISODE " + item.number;
-
-        const heading = document.createElement("h3");
-
-        heading.textContent = title;
-
-        const description = document.createElement("p");
-
-        description.textContent = ep?.description ||
-            "Firefly Wedding — " + title;
-
-        const btn = document.createElement("button");
-
-        btn.textContent = ep?.video_url
-            ? "▶ WATCH NOW"
-            : "ADD VIDEO LINK";
-
-        btn.onclick = ()=>{
-
-            if(ep){
-                playEpisode(ep,item.number);
-            }else{
-                showMissingLink(item.number,item.season);
-            }
-
-        };
-
-        body.appendChild(small);
-        body.appendChild(heading);
-        body.appendChild(description);
-        body.appendChild(btn);
-
-        card.appendChild(img);
-        card.appendChild(body);
-
-        grid.appendChild(card);
-
-    });
-
-    message.textContent =
-        cards.length + " episode cards displayed.";
+return "";
 
 }
 
 
-/* SHOW MISSING LINK MESSAGE */
+/* ==================================
+   EPISODE DISPLAY
+================================== */
 
-function showMissingLink(number,season){
+const grid=document.getElementById("grid");
 
-    document.getElementById("playerTitle").textContent =
-        "FIREFLY WEDDING — Episode " + number;
+function render(){
 
-    document.getElementById("videoFrame").innerHTML = `
-        <div style="
-            width:100%;
-            height:100%;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            text-align:center;
-            color:#fca5a5;
-            padding:20px;
-        ">
-            <div>
-                <div style="font-size:42px">⚠</div>
-                <h3 style="margin:12px 0">Video Link Not Added</h3>
-                <p>
-                    Please add Episode ${number} in Admin Panel
-                    under ${season.title || "Season " + season.season_number}
-                    and paste its Google Drive share link.
-                </p>
-            </div>
-        </div>
-    `;
+const q=document.getElementById("search")
+.value.toLowerCase().trim();
 
-    document.getElementById("watch").scrollIntoView({
-        behavior:"smooth"
-    });
+const selectedSeason=document.getElementById("season").value;
+
+grid.innerHTML="";
+
+const found=episodes.filter(e=>{
+
+const matchesSearch =
+e.title.toLowerCase().includes(q) ||
+String(e.number).includes(q);
+
+const matchesSeason =
+selectedSeason==="all" ||
+String(e.season)===selectedSeason;
+
+return matchesSearch && matchesSeason;
+
+});
+
+if(!found.length){
+
+grid.innerHTML="<p>No episodes found.</p>";
+return;
+
+}
+
+found.forEach(e=>{
+
+const d=document.createElement("div");
+
+d.className="episode";
+
+const img=document.createElement("img");
+
+img.className="episode-thumb";
+
+img.src=episodeImages[(e.number-1)%episodeImages.length];
+
+img.alt="Firefly Wedding "+e.title;
+
+img.loading="lazy";
+
+img.onerror=function(){
+this.src="https://hotaru-anime.com/assets/img/top/visual/visual.jpg";
+};
+
+const info=document.createElement("div");
+
+info.className="episode-info";
+
+info.innerHTML=`
+<small>SEASON ${e.season} • EPISODE ${e.number}</small>
+<h3>${e.title}</h3>
+<p>Firefly Wedding anime episode.</p>
+<button type="button">▶ WATCH NOW</button>
+`;
+
+info.querySelector("button").onclick=()=>play(e);
+
+d.appendChild(img);
+d.appendChild(info);
+
+grid.appendChild(d);
+
+});
 
 }
 
 
-/* PLAY GOOGLE DRIVE VIDEO */
+/* ==================================
+   PLAY EPISODE
+================================== */
 
-function playEpisode(ep,number){
+function play(e){
 
-    const previewLink = convertDriveLink(ep.video_url);
+const video=document.getElementById("video");
 
-    const videoFrame = document.getElementById("videoFrame");
+const drivePlayer=document.getElementById("drivePlayer");
 
-    document.getElementById("playerTitle").textContent =
-        "FIREFLY WEDDING — " +
-        (ep.title || ("Episode " + number));
+const title=document.getElementById("playerTitle");
 
-    if(!previewLink){
+const note=document.getElementById("playerNote");
 
-        videoFrame.innerHTML = `
-            <div style="
-                width:100%;
-                height:100%;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                text-align:center;
-                color:#fca5a5;
-                padding:20px;
-            ">
-                <div>
-                    <h3>Invalid Google Drive Link</h3>
-                    <p style="margin-top:12px">
-                        Please check this episode's Google Drive link
-                        in Admin Panel.
-                    </p>
-                </div>
-            </div>
-        `;
+title.textContent="FIREFLY WEDDING — "+e.title;
 
-    }else{
+const previewUrl=getGoogleDrivePreview(e.driveLink);
 
-        videoFrame.innerHTML = "";
+/* Stop previous video */
 
-        const iframe = document.createElement("iframe");
+video.pause();
+video.removeAttribute("src");
+video.load();
 
-        iframe.src = previewLink;
+drivePlayer.src="";
 
-        iframe.title = "Firefly Wedding Episode " + number;
+/* GOOGLE DRIVE VIDEO */
 
-        iframe.allow =
-            "autoplay; encrypted-media; picture-in-picture; fullscreen";
+if(previewUrl){
 
-        iframe.allowFullscreen = true;
+video.style.display="none";
 
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+drivePlayer.style.display="block";
 
-        videoFrame.appendChild(iframe);
+drivePlayer.src=previewUrl;
 
-    }
+note.textContent=
+"Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link – Viewer.";
 
-    document.getElementById("watch").scrollIntoView({
-        behavior:"smooth"
-    });
+}else{
+
+/* LOCAL MP4 FALLBACK */
+
+drivePlayer.style.display="none";
+
+video.style.display="block";
+
+video.src=
+`videos/firefly-wedding/season-${e.season}/episode-${e.number}.mp4`;
+
+video.load();
+
+note.textContent=
+"Google Drive link not added. Trying the local MP4 video.";
+
+video.play().catch(()=>{
+
+note.textContent=
+"Video could not play. Check the local MP4 file or add a Google Drive link.";
+
+});
+
+}
+
+document.getElementById("watch").scrollIntoView({
+behavior:"smooth"
+});
 
 }
 
 
-/* SEARCH AND FILTER */
+/* ==================================
+   SEARCH AND SEASON FILTER
+================================== */
 
-searchInput.addEventListener("input",renderEpisodes);
+document.getElementById("search")
+.addEventListener("input",render);
 
-seasonSelect.addEventListener("change",renderEpisodes);
+document.getElementById("season")
+.addEventListener("change",render);
 
 
-/* START WEBSITE */
+/* ==================================
+   START
+================================== */
 
-loadAnime();
+render();
 
 </script>
 

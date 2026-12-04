@@ -14,24 +14,26 @@
  --dark:#08090e;
  --panel:#14151d;
 }
-body{background:var(--dark);color:#fff;font-family:Arial,sans-serif}
 html{scroll-behavior:smooth}
+body{background:var(--dark);color:#fff;font-family:Arial,sans-serif}
 
 header{
- height:75px;padding:0 7%;display:flex;align-items:center;
- justify-content:space-between;background:#08090ef5;
- border-bottom:1px solid #ff6a2155;position:sticky;top:0;z-index:10
+ min-height:75px;padding:12px 7%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+ background:#08090ef5;border-bottom:1px solid #ff6a2155;
+ position:sticky;top:0;z-index:10
 }
 .logo{font-size:24px;font-weight:900;color:var(--orange);letter-spacing:2px}
 .logo span{color:white}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--orange)}
 
 .hero{
  min-height:680px;display:flex;align-items:center;padding:70px 8%;
  position:relative;overflow:hidden;
  background:
- linear-gradient(90deg,#08090ef5 5%,#08090ecb 48%,#08090e30),
+ linear-gradient(90deg,#08090ef5 5%,#08090edb 48%,#08090e45),
  linear-gradient(0deg,#08090e,transparent 35%),
  url("https://cdn.myanimelist.net/images/anime/3/40451.jpg") center/cover;
 }
@@ -47,13 +49,11 @@ nav a:hover{color:var(--orange)}
  border-radius:50%;animation:spin 13s linear infinite reverse;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-
 .hero-content{max-width:680px;position:relative;z-index:2}
 .tag{color:var(--orange);letter-spacing:5px;font-size:13px;font-weight:bold}
 h1{
  font-size:clamp(65px,11vw,125px);line-height:.95;
- margin:25px 0;color:#fff;
- text-shadow:0 0 35px #ff6a2166;
+ margin:25px 0;color:#fff;text-shadow:0 0 35px #ff6a2166
 }
 h1 span{color:var(--orange)}
 .hero p{color:#d0d0d0;line-height:1.9;max-width:590px;font-size:16px}
@@ -77,23 +77,25 @@ h1 span{color:var(--orange)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
 .card{
  background:var(--panel);border:1px solid #ffffff12;
- padding:25px;border-radius:10px;transition:.3s
+ padding:15px;border-radius:10px;transition:.3s;overflow:hidden
 }
 .card:hover{
  transform:translateY(-7px);border-color:var(--orange);
  box-shadow:0 10px 30px #ff6a211a
 }
-.symbol{font-size:40px;margin-bottom:15px}
+.character-img{
+ width:100%;height:230px;object-fit:cover;object-position:top;
+ border-radius:7px;margin-bottom:15px;background:#090a10
+}
 .card h3{color:var(--orange);margin-bottom:10px}
 .card p{color:#aaa;font-size:14px;line-height:1.7}
 
-.arc-box{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px
-}
+.arc-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .arc{
  padding:22px;background:linear-gradient(135deg,#191b24,#101116);
- border:1px solid #ff6a2144;border-radius:9px
+ border:1px solid #ff6a2144;border-radius:9px;transition:.3s
 }
+.arc:hover{border-color:var(--blue);transform:translateY(-4px)}
 .arc h3{color:var(--orange);margin-bottom:8px}
 .arc p{color:#aaa;font-size:13px;line-height:1.6}
 
@@ -104,10 +106,18 @@ input,select{
 }
 input{flex:1;min-width:200px}
 select{min-width:160px}
+
 .episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .episode{
- background:var(--panel);padding:20px;border:1px solid #ffffff12;border-radius:8px
+ background:var(--panel);border:1px solid #ffffff12;
+ border-radius:8px;overflow:hidden;transition:.3s
 }
+.episode:hover{border-color:var(--orange);transform:translateY(-4px)}
+.episode-img{
+ width:100%;height:145px;object-fit:cover;object-position:top;
+ background:#08090e;display:block
+}
+.episode-info{padding:16px}
 .episode h3{font-size:16px;margin-bottom:9px}
 .episode p{font-size:13px;color:#999;margin-bottom:15px}
 .episode button{
@@ -120,6 +130,10 @@ select{min-width:160px}
  background:var(--panel);border:1px solid #ff6a2155;padding:25px;border-radius:12px
 }
 video{width:100%;max-height:550px;background:#000;border-radius:8px;margin-top:15px}
+#drivePlayer{
+ width:100%;height:550px;border:0;border-radius:8px;
+ background:#000;margin-top:15px
+}
 #nowPlaying{color:var(--orange);margin-top:12px}
 .note{color:#999;font-size:13px;line-height:1.7;margin-top:15px}
 footer{
@@ -128,12 +142,15 @@ footer{
 }
 
 @media(max-width:650px){
- header{padding:0 5%}
- nav a{margin-left:9px;font-size:12px}
+ header{padding:14px 5%;justify-content:center}
+ nav{justify-content:center;gap:13px}
+ nav a{font-size:12px}
  .hero{padding:65px 6%;min-height:580px}
  .hero:before{right:-220px;opacity:.4}
  .hero:after{right:-150px;opacity:.4}
  .section{padding:55px 6%}
+ #drivePlayer{height:300px}
+ .character-img{height:190px}
 }
 </style>
 </head>
@@ -145,6 +162,7 @@ footer{
  <nav>
   <a href="index.html">Home</a>
   <a href="#story">Story</a>
+  <a href="#characters">Characters</a>
   <a href="#arcs">Arcs</a>
   <a href="#episodes">Episodes</a>
  </nav>
@@ -162,7 +180,7 @@ footer{
   <div class="buttons">
    <a href="#episodes" class="btn primary">▶ WATCH EPISODES</a>
    <a href="#story" class="btn secondary">VIEW DETAILS</a>
- </div>
+  </div>
  </div>
 </section>
 
@@ -186,42 +204,56 @@ footer{
   <p><strong>Main Character:</strong> Ichigo Kurosaki</p>
   <p><strong>Studio:</strong> Pierrot</p>
   <p><strong>Original Series:</strong> 2004</p>
+  <p><strong>Original Anime Episodes:</strong> 366</p>
  </div>
 </section>
 
-<section class="section">
+<section class="section" id="characters">
  <h2 class="section-title">MAIN CHARACTERS</h2>
  <div class="cards">
+
   <div class="card">
-   <img src="ichigo.jpg" class="character-img" alt="Ichigo">
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_01.jpg"
+   class="character-img" alt="Ichigo Kurosaki" loading="lazy">
    <h3>Ichigo Kurosaki</h3>
    <p>A determined teenager who becomes a powerful Soul Reaper.</p>
   </div>
+
   <div class="card">
-   <div class="symbol">🌸</div>
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_20.jpg"
+   class="character-img" alt="Rukia Kuchiki" loading="lazy">
    <h3>Rukia Kuchiki</h3>
    <p>The Soul Reaper who introduces Ichigo to the supernatural world.</p>
   </div>
+
   <div class="card">
-   <div class="symbol">🔥</div>
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_12.jpg"
+   class="character-img" alt="Renji Abarai" loading="lazy">
    <h3>Renji Abarai</h3>
    <p>A powerful Soul Reaper with a fierce fighting spirit.</p>
   </div>
+
   <div class="card">
-   <div class="symbol">❄️</div>
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_16.jpg"
+   class="character-img" alt="Toshiro Hitsugaya" loading="lazy">
    <h3>Toshiro Hitsugaya</h3>
    <p>A young captain known for his incredible ice abilities.</p>
   </div>
+
   <div class="card">
-   <div class="symbol">🦋</div>
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_50.jpg"
+   class="character-img" alt="Sosuke Aizen" loading="lazy">
    <h3>Sosuke Aizen</h3>
    <p>A mysterious and highly intelligent former Soul Reaper captain.</p>
   </div>
+
   <div class="card">
-   <div class="symbol">🏹</div>
+   <img src="https://bleach-anime.com/en/assets/img/character/thumb_02.jpg"
+   class="character-img" alt="Uryu Ishida" loading="lazy">
    <h3>Uryu Ishida</h3>
    <p>A Quincy fighter who uses spiritual energy to battle Hollows.</p>
   </div>
+
  </div>
 </section>
 
@@ -259,8 +291,8 @@ footer{
  <h2 class="section-title">SEASONS & EPISODES</h2>
 
  <div class="controls">
-  <input id="search" type="text" placeholder="Search episode..." oninput="filterEpisodes()">
-  <select id="season" onchange="filterEpisodes()">
+  <input id="search" type="text" placeholder="Search episode...">
+  <select id="season">
    <option value="all">All Seasons</option>
    <option value="1">Season 1</option>
    <option value="2">Season 2</option>
@@ -271,23 +303,32 @@ footer{
  </div>
 
  <div class="episode-grid" id="episodeList"></div>
+
  <p class="note">
-  Season groups are a website organization for the original Bleach series.
-  Episode titles are demo labels, not official episode titles.
-  Thousand-Year Blood War can be added as a separate collection.
+  These five season groups are website collections. The original BLEACH
+  television anime has 366 episodes. Add your own episode titles and links below.
  </p>
 </section>
 
 <section class="section" id="player">
  <h2 class="section-title">WATCH BLEACH</h2>
+
  <div class="player-box">
   <h3>Now Playing</h3>
   <p id="nowPlaying">Select an episode to start watching.</p>
-  <video id="videoPlayer" controls preload="metadata">
-   <source id="videoSource" src="" type="video/mp4">
-   Your browser does not support HTML video.
-  </video>
-  <p class="note">Add your legally obtained MP4 files to the matching folders.</p>
+
+  <video id="videoPlayer" controls playsinline
+  preload="metadata" style="display:none"></video>
+
+  <iframe id="drivePlayer"
+  style="display:none"
+  allow="autoplay; fullscreen"
+  allowfullscreen>
+  </iframe>
+
+  <p class="note" id="playerNote">
+   Select an episode to start watching.
+  </p>
  </div>
 </section>
 
@@ -296,6 +337,167 @@ footer{
 </footer>
 
 <script>
+
+/* =====================================
+   GOOGLE DRIVE EPISODE LINKS
+===================================== */
+
+const driveLinks = {
+
+ // SEASON 1
+ "season-1-1":"",
+ "season-1-2":"",
+ "season-1-3":"",
+ "season-1-4":"",
+ "season-1-5":"",
+ "season-1-6":"",
+ "season-1-7":"",
+ "season-1-8":"",
+ "season-1-9":"",
+ "season-1-10":"",
+ "season-1-11":"",
+ "season-1-12":"",
+ "season-1-13":"",
+ "season-1-14":"",
+ "season-1-15":"",
+ "season-1-16":"",
+ "season-1-17":"",
+ "season-1-18":"",
+ "season-1-19":"",
+ "season-1-20":"",
+
+ // SEASON 2
+ "season-2-1":"",
+ "season-2-2":"",
+ "season-2-3":"",
+ "season-2-4":"",
+ "season-2-5":"",
+ "season-2-6":"",
+ "season-2-7":"",
+ "season-2-8":"",
+ "season-2-9":"",
+ "season-2-10":"",
+ "season-2-11":"",
+ "season-2-12":"",
+ "season-2-13":"",
+ "season-2-14":"",
+ "season-2-15":"",
+ "season-2-16":"",
+ "season-2-17":"",
+ "season-2-18":"",
+ "season-2-19":"",
+ "season-2-20":"",
+ "season-2-21":"",
+
+ // SEASON 3
+ "season-3-1":"",
+ "season-3-2":"",
+ "season-3-3":"",
+ "season-3-4":"",
+ "season-3-5":"",
+ "season-3-6":"",
+ "season-3-7":"",
+ "season-3-8":"",
+ "season-3-9":"",
+ "season-3-10":"",
+ "season-3-11":"",
+ "season-3-12":"",
+ "season-3-13":"",
+ "season-3-14":"",
+ "season-3-15":"",
+ "season-3-16":"",
+ "season-3-17":"",
+ "season-3-18":"",
+ "season-3-19":"",
+ "season-3-20":"",
+ "season-3-21":"",
+ "season-3-22":"",
+
+ // SEASON 4
+ "season-4-1":"",
+ "season-4-2":"",
+ "season-4-3":"",
+ "season-4-4":"",
+ "season-4-5":"",
+ "season-4-6":"",
+ "season-4-7":"",
+ "season-4-8":"",
+ "season-4-9":"",
+ "season-4-10":"",
+ "season-4-11":"",
+ "season-4-12":"",
+ "season-4-13":"",
+ "season-4-14":"",
+ "season-4-15":"",
+ "season-4-16":"",
+ "season-4-17":"",
+ "season-4-18":"",
+ "season-4-19":"",
+ "season-4-20":"",
+ "season-4-21":"",
+ "season-4-22":"",
+
+ // SEASON 5
+ "season-5-1":"",
+ "season-5-2":"",
+ "season-5-3":"",
+ "season-5-4":"",
+ "season-5-5":"",
+ "season-5-6":"",
+ "season-5-7":"",
+ "season-5-8":"",
+ "season-5-9":"",
+ "season-5-10":"",
+ "season-5-11":"",
+ "season-5-12":"",
+ "season-5-13":"",
+ "season-5-14":"",
+ "season-5-15":"",
+ "season-5-16":"",
+ "season-5-17":"",
+ "season-5-18":"",
+ "season-5-19":"",
+ "season-5-20":"",
+ "season-5-21":"",
+ "season-5-22":""
+
+};
+
+
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
+
+function getGoogleDrivePreview(link){
+
+ if(!link) return "";
+
+ link=link.trim();
+
+ if(link.includes("/preview")){
+  return link;
+ }
+
+ let match=link.match(/\/file\/d\/([^/]+)/);
+
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"+match[1]+"/preview";
+ }
+
+ match=link.match(/[?&]id=([^&]+)/);
+
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"+match[1]+"/preview";
+ }
+
+ return "";
+}
+
+
+/* =====================================
+   EPISODE DATA
+===================================== */
+
 const seasonCounts={
  1:20,
  2:21,
@@ -304,20 +506,40 @@ const seasonCounts={
  5:22
 };
 
+const episodeImages=[
+ "https://bleach-anime.com/en/assets/img/character/thumb_01.jpg",
+ "https://bleach-anime.com/en/assets/img/character/thumb_20.jpg",
+ "https://bleach-anime.com/en/assets/img/character/thumb_12.jpg",
+ "https://bleach-anime.com/en/assets/img/character/thumb_16.jpg",
+ "https://bleach-anime.com/en/assets/img/character/thumb_50.jpg",
+ "https://bleach-anime.com/en/assets/img/character/thumb_02.jpg"
+];
+
 const episodes=[];
 
 for(let season=1;season<=5;season++){
+
  for(let ep=1;ep<=seasonCounts[season];ep++){
+
   episodes.push({
    season:season,
    number:ep,
    title:"BLEACH - Episode "+ep,
-   description:"Season "+season+" • Episode "+ep
+   description:"Season "+season+" • Episode "+ep,
+   image:episodeImages[(ep+season-2)%episodeImages.length]
   });
+
  }
+
 }
 
+
+/* =====================================
+   DISPLAY EPISODES
+===================================== */
+
 function renderEpisodes(list){
+
  const container=document.getElementById("episodeList");
  container.innerHTML="";
 
@@ -327,8 +549,21 @@ function renderEpisodes(list){
  }
 
  list.forEach(item=>{
+
   const card=document.createElement("div");
   card.className="episode";
+
+  const img=document.createElement("img");
+  img.className="episode-img";
+  img.src=item.image;
+  img.alt="BLEACH anime artwork";
+  img.loading="lazy";
+  img.onerror=function(){
+   this.src="https://cdn.myanimelist.net/images/anime/3/40451.jpg";
+  };
+
+  const info=document.createElement("div");
+  info.className="episode-info";
 
   const heading=document.createElement("h3");
   heading.textContent=item.title;
@@ -338,14 +573,26 @@ function renderEpisodes(list){
 
   const button=document.createElement("button");
   button.textContent="▶ Watch Now";
-  button.onclick=()=>playEpisode(item.season,item.number,item.title);
 
-  card.append(heading,desc,button);
+  button.onclick=()=>{
+   playEpisode(item.season,item.number,item.title);
+  };
+
+  info.append(heading,desc,button);
+  card.append(img,info);
   container.appendChild(card);
+
  });
+
 }
 
+
+/* =====================================
+   SEARCH AND SEASON FILTER
+===================================== */
+
 function filterEpisodes(){
+
  const query=document.getElementById("search").value.toLowerCase();
  const season=document.getElementById("season").value;
 
@@ -355,27 +602,77 @@ function filterEpisodes(){
  );
 
  renderEpisodes(filtered);
+
 }
+
+
+/* =====================================
+   PLAY EPISODE
+===================================== */
 
 function playEpisode(season,episode,title){
- const video=document.getElementById("videoPlayer");
- const source=document.getElementById("videoSource");
 
- source.src="videos/bleach/season-"+season+
- "/episode-"+episode+".mp4";
+ const video=document.getElementById("videoPlayer");
+ const drivePlayer=document.getElementById("drivePlayer");
+
+ const linkKey=`season-${season}-${episode}`;
+ const driveLink=driveLinks[linkKey]||"";
+ const previewUrl=getGoogleDrivePreview(driveLink);
+
+ const path=`videos/bleach/season-${season}/episode-${episode}.mp4`;
 
  document.getElementById("nowPlaying").textContent=title;
- video.load();
 
- video.play().catch(()=>{
-  document.getElementById("nowPlaying").textContent=
-  title+" — Video file not found. Check your MP4 folder.";
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ drivePlayer.src="";
+
+ if(previewUrl){
+
+  video.style.display="none";
+  drivePlayer.style.display="block";
+  drivePlayer.src=previewUrl;
+
+  document.getElementById("playerNote").textContent=
+  "Playing Google Drive video. Sharing must be Anyone with the link - Viewer.";
+
+ }else{
+
+  drivePlayer.style.display="none";
+  video.style.display="block";
+  video.src=path;
+  video.load();
+
+  document.getElementById("playerNote").textContent=
+  "Google Drive link not added. Trying local MP4: "+path;
+
+  video.play().catch(()=>{
+   document.getElementById("playerNote").textContent=
+   "Video could not play. Add a Google Drive link or check the local MP4 file.";
+  });
+
+ }
+
+ document.getElementById("player").scrollIntoView({
+  behavior:"smooth"
  });
 
- document.getElementById("player").scrollIntoView({behavior:"smooth"});
 }
 
+
+/* =====================================
+   EVENT LISTENERS
+===================================== */
+
+document.getElementById("search")
+.addEventListener("input",filterEpisodes);
+
+document.getElementById("season")
+.addEventListener("change",filterEpisodes);
+
 renderEpisodes(episodes);
+
 </script>
 
 </body>

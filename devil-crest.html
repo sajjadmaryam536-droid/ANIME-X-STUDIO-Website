@@ -4,191 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVIL CREST - ANIME X STUDIO</title>
+<title>DEVILS' CREST | ANIME X STUDIO</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#08060c;
- color:white;
- font-family:Arial,sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#08060c;
+ --panel:#17111b;
+ --pink:#ff416b;
+ --muted:#bbb;
+ --border:#782546;
 }
+body{background:var(--bg);color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
 header{
- text-align:center;
- padding:22px;
- background:#160b16;
- border-bottom:2px solid #b52248;
+ text-align:center;padding:18px;
+ background:#160b16;border-bottom:2px solid #b52248;
  box-shadow:0 0 25px #9c164b55;
+ position:sticky;top:0;z-index:10
 }
-header h1{
- color:#ff416b;
- letter-spacing:4px;
- text-shadow:0 0 18px #ff174f;
-}
+header h1{color:#ff416b;letter-spacing:4px;text-shadow:0 0 18px #ff174f}
+header p{font-size:12px;color:#c9a3b4;margin-top:5px}
+
 .back{
- display:inline-block;
- margin:20px;
- color:#ff6a8a;
- text-decoration:none;
- font-weight:bold;
+ display:inline-block;margin:18px 7%;
+ color:#ff6a8a;font-weight:bold
 }
+
 .hero{
- min-height:480px;
- display:flex;
- align-items:center;
- gap:30px;
- flex-wrap:wrap;
- padding:45px 7%;
- background:linear-gradient(90deg,#08060c,#260b20,#08060c);
+ min-height:540px;display:flex;align-items:center;gap:35px;
+ flex-wrap:wrap;padding:45px 7%;
+ background:
+ linear-gradient(90deg,#08060c 5%,#180b18dd 48%,#08060c66),
+ url("https://storage.googleapis.com/assets.anime.foundation/featured/demons-crest-anime-reki-kawahara-2026/demons-crest-anime-reki-kawahara-2026-seo.webp")
+ center/cover no-repeat
 }
 .poster{
- width:260px;
- height:370px;
- border-radius:13px;
- background:linear-gradient(145deg,#080609,#381024,#9b1644);
- border:2px solid #d32c60;
- box-shadow:0 0 25px #e51b5a;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- animation:devilGlow 3s infinite alternate;
+ width:270px;height:370px;border-radius:13px;
+ overflow:hidden;border:2px solid #d32c60;
+ box-shadow:0 0 30px #e51b5a;
+ flex-shrink:0;background:#160b16
 }
-.poster h2{
- color:#ff547d;
- font-size:38px;
- text-shadow:0 0 20px #ff174f;
-}
-@keyframes devilGlow{
- from{box-shadow:0 0 15px #a31849}
- to{box-shadow:0 0 45px #ff174f,0 0 75px #7c1aff}
-}
+.poster img{width:100%;height:100%;object-fit:cover}
 .details{flex:1;min-width:260px}
-.details h2{
- font-size:42px;
- color:#ff527b;
- text-shadow:0 0 15px #ff174f;
-}
-.details p{color:#ccc;line-height:1.7}
+.details h2{font-size:clamp(34px,6vw,55px);color:#ff527b;text-shadow:0 0 15px #ff174f}
+.details p{color:#ddd;line-height:1.7;margin:9px 0}
 .tag{
- display:inline-block;
- padding:8px 13px;
- margin:4px;
- background:#2c1020;
- border:1px solid #ad2853;
- color:#ff9bb3;
- border-radius:20px;
- font-size:13px;
+ display:inline-block;padding:8px 13px;margin:4px;
+ background:#2c1020;border:1px solid #ad2853;
+ color:#ff9bb3;border-radius:20px;font-size:13px
 }
-.story,.season-area,.player-box,.character{
- max-width:1100px;
- margin:25px auto;
- padding:23px;
+.btn{
+ display:inline-block;margin:14px 8px 0 0;padding:12px 19px;
+ border-radius:7px;background:linear-gradient(90deg,#d51e54,#7715a5);
+ color:white;font-weight:bold
 }
-.story,.player-box{
- background:#17111b;
- border-left:4px solid #e52c60;
- border-radius:12px;
+.btn.outline{background:transparent;border:1px solid #ff6389}
+
+section{max-width:1150px;margin:0 auto;padding:45px 25px}
+.section-title{color:#ff6389;text-shadow:0 0 12px #b71b56;margin-bottom:13px}
+.subtitle{color:#aaa;line-height:1.7;margin-bottom:22px}
+
+.story{
+ background:#17111b;border-left:4px solid #e52c60;
+ border-radius:12px;padding:25px;color:#ccc;line-height:1.9
 }
-.section-title{
- color:#ff6389;
- text-shadow:0 0 12px #b71b56;
-}
-.story p{color:#ccc;line-height:1.8}
-.character-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:12px;
+.info-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin-top:18px
 }
 .stat{
- background:#1c1420;
- border:1px solid #782546;
- border-radius:10px;
- padding:17px;
- text-align:center;
+ background:#1c1420;border:1px solid #782546;
+ border-radius:10px;padding:18px;text-align:center
 }
-.stat h3{color:#ff6389}
-.stat p{color:#ccc}
-.toolbar{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin:20px 0;
+.stat small{color:#aaa;display:block;margin-bottom:8px}
+.stat h3{color:#ff6389;font-size:16px}
+.stat p{color:#ccc;font-size:13px}
+
+.character-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px
 }
+.character{
+ background:#17111b;border:1px solid #782546;
+ border-radius:11px;overflow:hidden;transition:.3s
+}
+.character:hover{transform:translateY(-5px);border-color:#ff416b}
+.character img{
+ width:100%;height:230px;object-fit:cover;
+ display:block;background:#241724
+}
+.character-info{padding:16px}
+.character h3{color:#ff9bb3;margin-bottom:7px}
+.character p{font-size:13px;color:#bbb;line-height:1.6}
+
+.season-area{background:#100b13;max-width:none;padding-left:max(25px,calc((100% - 1100px)/2));padding-right:max(25px,calc((100% - 1100px)/2))}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
 .toolbar input,.toolbar select{
- flex:1;
- min-width:180px;
- padding:13px;
- background:#17111b;
- color:white;
- border:1px solid #a72b55;
- border-radius:8px;
+ flex:1;min-width:180px;padding:13px;
+ background:#17111b;color:white;border:1px solid #a72b55;border-radius:8px
 }
 .season{
- background:#17111b;
- border:1px solid #70213e;
- border-radius:10px;
- margin:15px 0;
- overflow:hidden;
+ background:#17111b;border:1px solid #70213e;
+ border-radius:10px;margin:15px 0;overflow:hidden
 }
 .season-head{
- width:100%;
- padding:18px;
- background:linear-gradient(90deg,#381025,#17111b);
- color:#ff9bb3;
- border:0;
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
- display:flex;
- justify-content:space-between;
+ width:100%;padding:18px;background:linear-gradient(90deg,#381025,#17111b);
+ color:#ff9bb3;border:0;font-size:17px;font-weight:bold;
+ cursor:pointer;display:flex;justify-content:space-between;text-align:left
 }
 .episodes{display:none;padding:15px}
 .episodes.show{display:block}
 .episode{
- background:#241724;
- border-left:3px solid #e52c60;
- border-radius:9px;
- padding:16px;
- margin:12px 0;
+ display:grid;grid-template-columns:170px 1fr;gap:16px;
+ background:#241724;border-left:3px solid #e52c60;
+ border-radius:9px;padding:14px;margin:12px 0;align-items:center
 }
-.episode h3{color:#ff9bb3}
-.episode p{color:#bbb;line-height:1.6}
-.status{color:#ff6389;font-size:12px;margin:8px 0}
+.episode img{width:100%;height:105px;object-fit:cover;border-radius:7px;background:#100b13}
+.episode h3{color:#ff9bb3;margin:8px 0}
+.episode p{color:#bbb;line-height:1.6;font-size:13px}
+.status{color:#ff6389;font-size:12px;margin:7px 0}
 .watch{
+ margin-top:12px;padding:11px 18px;
  background:linear-gradient(90deg,#d51e54,#7715a5);
- color:white;
- padding:11px 18px;
- border:0;
- border-radius:7px;
- font-weight:bold;
- cursor:pointer;
+ color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer
 }
-.watch:hover{
- box-shadow:0 0 22px #ed2365;
- transform:scale(1.04);
+.watch:hover{box-shadow:0 0 22px #ed2365;transform:scale(1.03)}
+
+.player-box{
+ background:#17111b;border:1px solid #782546;
+ border-left:4px solid #e52c60;border-radius:12px;padding:22px
 }
-video{
- width:100%;
- max-height:550px;
- background:black;
- border-radius:10px;
-}
-footer{
- text-align:center;
- background:#120b15;
- color:#777;
- padding:25px;
- margin-top:35px;
+.player-box h3{color:#ff9bb3;margin-bottom:15px}
+video{width:100%;max-height:550px;background:black;border-radius:10px}
+#drivePlayer{width:100%;height:550px;border:0;border-radius:10px;background:#000}
+.player-note{color:#aaa;font-size:13px;line-height:1.6;margin-top:12px}
+footer{text-align:center;background:#120b15;color:#777;padding:25px;margin-top:30px}
+footer strong{color:#ff6389}
+
+@media(max-width:800px){
+ .info-grid{grid-template-columns:repeat(2,1fr)}
+ .character-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
- .hero{justify-content:center;text-align:center}
- .poster{width:210px;height:290px}
- .details h2{font-size:32px}
- .story,.season-area,.player-box,.character{
- margin:15px;padding:15px
-}
+ header h1{font-size:20px}
+ .hero{justify-content:center;text-align:center;padding:35px 6%}
+ .poster{width:220px;height:300px}
+ .details h2{font-size:34px}
+ section{padding:35px 16px}
+ .character-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .character img{height:170px}
+ .character-info{padding:11px}
+ .character h3{font-size:14px}
+ .character p{font-size:12px}
+ .info-grid{grid-template-columns:repeat(2,1fr)}
+ .stat{padding:13px}
+ .episode{grid-template-columns:1fr}
+ .episode img{height:180px}
+ #drivePlayer{height:300px}
+ .season-area{padding:35px 16px}
 }
 </style>
 </head>
@@ -202,240 +176,457 @@ footer{
 
 <a href="index.html" class="back">← Back to Home</a>
 
+<!-- HERO -->
 <section class="hero">
 
 <div class="poster">
-<h2>DEVIL<br>CREST</h2>
+<img
+ src="https://img2.animatetimes.com/2026/10/e6abb4b6aba1248d32f23eaba1f0f6b96ac0d42f24b976_37061386_4c2c30cfd8b23a346d9a9370e2d0b9a5b87e626f.jpg"
+ alt="Devils Crest official anime key visual"
+ onerror="this.src='https://storage.googleapis.com/assets.anime.foundation/featured/demons-crest-anime-reki-kawahara-2026/demons-crest-anime-reki-kawahara-2026-seo.webp'">
 </div>
 
 <div class="details">
-<h2>DEVIL CREST</h2>
+<h2>DEVILS' CREST</h2>
 
 <span class="tag">Action</span>
-<span class="tag">Dark Fantasy</span>
-<span class="tag">Supernatural</span>
-<span class="tag">Adventure</span>
+<span class="tag">Sci-Fi</span>
+<span class="tag">Fantasy</span>
+<span class="tag">Survival</span>
 
-<p><b>Title:</b> Devil Crest</p>
-<p><b>Genre:</b> Dark Fantasy</p>
-<p><b>Main Character:</b> Unknown</p>
-<p><b>Studio:</b> To Be Confirmed</p>
-<p><b>Seasons:</b> To Be Confirmed</p>
-<p><b>Status:</b> To Be Confirmed</p>
+<p><b>Title:</b> Devils' Crest</p>
+<p><b>Original Title:</b> Demons' Crest</p>
+<p><b>Creator:</b> Reki Kawahara</p>
+<p><b>Studio:</b> Production I.G</p>
+<p><b>Release:</b> 2026</p>
+<p><b>Season:</b> Season 1</p>
+
+<a href="#episodes" class="btn">▶ Explore Episodes</a>
+<a href="#story" class="btn outline">View Story</a>
 </div>
 
 </section>
 
-<section class="story">
+<!-- STORY -->
+<section id="story">
 <h2 class="section-title">ANIME STORY</h2>
+<p class="subtitle">When a virtual game becomes reality, survival becomes the real challenge.</p>
 
-<p>
-Welcome to the mysterious world of Devil Crest, where darkness,
-supernatural forces and powerful enemies create an intense
-fantasy adventure.
-</p>
+<div class="story">
+Yuuma Ashihara and his twin sister Sawa are invited to play
+Actual Magic, a new full-dive VRMMORPG. But after playing,
+the virtual game begins merging with the real world.
 
-<p>
-Explore the mysterious world, discover powerful abilities
-and follow the journey of its characters through every episode.
-</p>
+The students discover that the world around them has changed.
+Monsters appear, magic becomes real, and their ordinary lives
+turn into a dangerous fight for survival.
 
-<p>
-Note: Official story and character details need confirmation
-before adding them to this page.
-</p>
+Based on the light novel series by Reki Kawahara.
+</div>
+
+<div class="info-grid">
+<div class="stat">
+<small>GENRE</small>
+<h3>Action / Sci-Fi</h3>
+</div>
+<div class="stat">
+<small>MAIN HERO</small>
+<h3>Yuuma Ashihara</h3>
+</div>
+<div class="stat">
+<small>STUDIO</small>
+<h3>Production I.G</h3>
+</div>
+<div class="stat">
+<small>RELEASE</small>
+<h3>2026</h3>
+</div>
+</div>
 </section>
 
-<section class="character">
-<h2 class="section-title">CHARACTER INFORMATION</h2>
+<!-- CHARACTERS -->
+<section>
+<h2 class="section-title">MAIN CHARACTERS</h2>
+<p class="subtitle">Meet the characters of Devils' Crest.</p>
 
 <div class="character-grid">
-<div class="stat">
-<h3>MAIN HERO</h3>
-<p>To Be Confirmed</p>
+
+<div class="character">
+<img
+ src="https://animemojo.com/images/articles/banners/devils-crest-anime-announces-it-will-be-arriving-in-2026-with-first-teaser-trailer-ab19828.jpg"
+ alt="Yuuma Ashihara promotional artwork"
+ loading="lazy">
+<div class="character-info">
+<h3>Yuuma Ashihara</h3>
+<p>The main protagonist who becomes trapped in the changing world of Actual Magic.</p>
 </div>
-<div class="stat">
-<h3>POWER</h3>
-<p>To Be Confirmed</p>
 </div>
-<div class="stat">
-<h3>ENEMY</h3>
-<p>To Be Confirmed</p>
+
+<div class="character">
+<img
+ src="https://media.online-station.net/images/2025/12/f33e48b34e784c46cc8224d4b569a257.jpg"
+ alt="Sawa and Yuuma promotional artwork"
+ loading="lazy">
+<div class="character-info">
+<h3>Sawa Ashihara</h3>
+<p>Yuuma's twin sister, who is caught up in the dangerous events.</p>
 </div>
-<div class="stat">
-<h3>WORLD</h3>
-<p>Dark Fantasy</p>
 </div>
+
+<div class="character">
+<img
+ src="https://img2.animatetimes.com/2026/10/ca7bf5d6b8edcecaa964e335ca0b50406ac0d4166aff86_40692208_3ed9f080b993f165e4c172c82eab34b767d1c0d1.jpg"
+ alt="Kenji Kondo and cast promotional artwork"
+ loading="lazy">
+<div class="character-info">
+<h3>Kenji Kondo</h3>
+<p>One of Yuuma's classmates and part of the group facing the crisis.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+ src="https://img2.animatetimes.com/2026/10/e6abb4b6aba1248d32f23eaba1f0f6b96ac0d42f24b976_37061386_4c2c30cfd8b23a346d9a9370e2d0b9a5b87e626f.jpg"
+ alt="Minagi Sano and cast promotional artwork"
+ loading="lazy">
+<div class="character-info">
+<h3>Minagi Sano</h3>
+<p>A classmate who becomes involved in the events surrounding Actual Magic.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+ src="https://storage.googleapis.com/assets.anime.foundation/featured/demons-crest-anime-reki-kawahara-2026/demons-crest-anime-reki-kawahara-2026-seo.webp"
+ alt="Devils Crest anime characters"
+ loading="lazy">
+<div class="character-info">
+<h3>Sumika Watamaki</h3>
+<p>A classmate whose fate becomes connected to the terrifying changes.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+ src="https://mito-obj01.vhostingcloud.com/gonagaiworld/2026/03/demonscrest-kv2.jpg"
+ alt="Devils Crest anime visual"
+ loading="lazy">
+<div class="character-info">
+<h3>Aria Misono</h3>
+<p>One of the characters in the Devils' Crest story.</p>
+</div>
+</div>
+
 </div>
 </section>
 
-<section class="season-area">
-
+<!-- EPISODES -->
+<section class="season-area" id="episodes">
 <h2 class="section-title">ALL SEASONS & EPISODES</h2>
+<p class="subtitle">
+Season 1 episode list. Episodes 7 and 8 are marked upcoming.
+</p>
 
 <div class="toolbar">
-<input id="searchBox" type="search"
-placeholder="Search episode...">
+<input id="searchBox" type="search" placeholder="Search episode...">
 
 <select id="seasonFilter">
 <option value="all">All Seasons</option>
 <option value="1">Season 1</option>
-<option value="2">Season 2</option>
 </select>
 </div>
 
 <div id="seasonList"></div>
-
 </section>
 
-<section class="player-box" id="playerSection">
+<!-- PLAYER -->
+<section id="playerSection">
+<h2 class="section-title">▶ WATCH DEVILS' CREST</h2>
+<p class="subtitle">Select an episode and press Watch Now.</p>
 
-<h2 class="section-title">▶ WATCH DEVIL CREST</h2>
+<div class="player-box">
+<h3 id="nowPlaying">DEVILS' CREST — Select an Episode</h3>
 
-<p id="nowPlaying">Select an episode and press Watch Now.</p>
+<iframe
+ id="drivePlayer"
+ style="display:none"
+ allow="autoplay; fullscreen"
+ allowfullscreen>
+</iframe>
 
-<video id="videoPlayer" controls playsinline>
+<video id="videoPlayer" controls playsinline preload="metadata"
+ style="display:none">
 Your browser does not support video playback.
 </video>
 
+<p class="player-note">
+Google Drive videos need sharing permission:
+Anyone with the link — Viewer.
+If no Drive link is added, the player will try the local MP4 file.
+</p>
+</div>
 </section>
 
 <footer>
-ANIME X STUDIO © 2026 | ALL RIGHTS RESERVED
+<strong>ANIME X STUDIO</strong> © 2026 | ALL RIGHTS RESERVED
 </footer>
 
 <script>
 
+/* =====================================
+   GOOGLE DRIVE LINKS
+===================================== */
+
+const driveLinks = {
+ "1-1":"",
+ "1-2":"",
+ "1-3":"",
+ "1-4":"",
+ "1-5":"",
+ "1-6":"",
+ "1-7":"",
+ "1-8":""
+};
+
+
+/* =====================================
+   SEASON DATA
+   Episode titles only added when confirmed.
+===================================== */
+
 const seasons=[
 {
-number:1,
-name:"Season 1",
-episodes:[
-["Episode 1","The beginning of a mysterious journey."],
-["Episode 2","A new power begins to awaken."],
-["Episode 3","The hero encounters a dangerous enemy."],
-["Episode 4","A mysterious secret is revealed."],
-["Episode 5","The battle against darkness begins."],
-["Episode 6","New challenges test the hero."],
-["Episode 7","A powerful enemy enters the story."],
-["Episode 8","The mystery becomes deeper."],
-["Episode 9","The hero discovers an unexpected truth."],
-["Episode 10","A dangerous confrontation begins."],
-["Episode 11","The battle reaches its climax."],
-["Episode 12","The season reaches its conclusion."]
-]
-},
-{
-number:2,
-name:"Season 2",
-episodes:[
-["Episode 1","A new chapter begins."],
-["Episode 2","The world faces a new threat."],
-["Episode 3","The hero discovers another power."],
-["Episode 4","A dangerous mystery unfolds."],
-["Episode 5","New enemies challenge the hero."],
-["Episode 6","An unexpected alliance forms."],
-["Episode 7","The battle becomes more intense."],
-["Episode 8","The truth begins to emerge."],
-["Episode 9","A major confrontation takes place."],
-["Episode 10","The final challenge approaches."],
-["Episode 11","The characters face their destiny."],
-["Episode 12","The story continues."]
-]
+ number:1,
+ name:"Season 1",
+ episodes:[
+  {number:1,title:"Encroachment",status:"Released"},
+  {number:2,title:"Episode 2",status:"Released"},
+  {number:3,title:"Episode 3",status:"Released"},
+  {number:4,title:"Episode 4",status:"Released"},
+  {number:5,title:"Episode 5",status:"Released"},
+  {number:6,title:"Episode 6",status:"Released"},
+  {number:7,title:"Episode 7",status:"Upcoming"},
+  {number:8,title:"Episode 8",status:"Upcoming"}
+ ]
 }
 ];
 
-function renderSeasons(){
+
+/* =====================================
+   OFFICIAL ANIME VISUALS
+===================================== */
+
+const episodeImages=[
+ "https://img2.animatetimes.com/2026/10/e6abb4b6aba1248d32f23eaba1f0f6b96ac0d42f24b976_37061386_4c2c30cfd8b23a346d9a9370e2d0b9a5b87e626f.jpg",
+ "https://storage.googleapis.com/assets.anime.foundation/featured/demons-crest-anime-reki-kawahara-2026/demons-crest-anime-reki-kawahara-2026-seo.webp",
+ "https://mito-obj01.vhostingcloud.com/gonagaiworld/2026/03/demonscrest-kv2.jpg",
+ "https://animemojo.com/images/articles/banners/devils-crest-anime-announces-it-will-be-arriving-in-2026-with-first-teaser-trailer-ab19828.jpg",
+ "https://img2.animatetimes.com/2026/10/ca7bf5d6b8edcecaa964e335ca0b50406ac0d4166aff86_40692208_3ed9f080b993f165e4c17282eab34b767d1c0d1.jpg"
+];
+
+
+/* =====================================
+   RENDER SEASONS & EPISODES
+===================================== */
 
 const list=document.getElementById("seasonList");
-list.innerHTML="";
+const searchBox=document.getElementById("searchBox");
+const seasonFilter=document.getElementById("seasonFilter");
 
-const search=document.getElementById("searchBox").value.toLowerCase();
-const filter=document.getElementById("seasonFilter").value;
+function renderSeasons(){
 
-seasons.forEach(s=>{
+ list.innerHTML="";
 
-if(filter!=="all" && filter!=s.number)return;
+ const search=searchBox.value.toLowerCase().trim();
+ const filter=seasonFilter.value;
 
-const season=document.createElement("div");
-season.className="season";
+ seasons.forEach(s=>{
 
-const head=document.createElement("button");
-head.className="season-head";
-head.innerHTML=`<span>${s.name} - ${s.episodes.length} Episodes</span><span>＋</span>`;
+  if(filter!=="all" && filter!==String(s.number))return;
 
-const box=document.createElement("div");
-box.className="episodes";
+  const results=s.episodes.filter(ep=>{
+   return (
+    ep.title.toLowerCase().includes(search) ||
+    String(ep.number).includes(search) ||
+    ("episode "+ep.number).includes(search)
+   );
+  });
 
-head.onclick=()=>{
-const open=box.classList.toggle("show");
-head.querySelector("span:last-child").textContent=open?"−":"＋";
-};
+  if(!results.length)return;
 
-s.episodes.forEach((ep,i)=>{
+  const season=document.createElement("div");
+  season.className="season";
 
-const number=i+1;
-const title=`Episode ${number}: ${ep[0]}`;
+  const head=document.createElement("button");
+  head.className="season-head";
+  head.innerHTML=`
+   <span>${s.name} — ${results.length} Episodes</span>
+   <span>＋</span>
+  `;
 
-if(!(title+" "+ep[1]).toLowerCase().includes(search))return;
+  const box=document.createElement("div");
+  box.className="episodes";
 
-const card=document.createElement("div");
-card.className="episode";
+  head.onclick=()=>{
+   const open=box.classList.toggle("show");
+   head.querySelector("span:last-child").textContent=open?"−":"＋";
+  };
 
-const h=document.createElement("h3");
-h.textContent=title;
+  results.forEach((ep,i)=>{
 
-const status=document.createElement("div");
-status.className="status";
-status.textContent="● Episode";
+   const card=document.createElement("div");
+   card.className="episode";
 
-const p=document.createElement("p");
-p.textContent=ep[1];
+   const img=document.createElement("img");
+   img.src=episodeImages[(ep.number-1)%episodeImages.length];
+   img.alt="Devils Crest episode artwork";
+   img.loading="lazy";
+   img.onerror=function(){
+    this.style.display="none";
+   };
 
-const btn=document.createElement("button");
-btn.className="watch";
-btn.textContent="▶ Watch Now";
-btn.onclick=()=>playEpisode(s.number,number);
+   const content=document.createElement("div");
 
-card.append(h,status,p,btn);
-box.appendChild(card);
+   const h=document.createElement("h3");
+   h.textContent=`Episode ${ep.number}: ${ep.title}`;
 
-});
+   const status=document.createElement("div");
+   status.className="status";
+   status.textContent=ep.status==="Released"
+    ?"● Released"
+    :"● Upcoming";
 
-if(box.children.length===0)return;
+   const p=document.createElement("p");
+   p.textContent="Devils' Crest — Season 1";
 
-season.append(head,box);
-list.appendChild(season);
+   const btn=document.createElement("button");
+   btn.className="watch";
+   btn.textContent=ep.status==="Released"
+    ?"▶ WATCH NOW"
+    :"COMING SOON";
+   btn.disabled=ep.status!=="Released";
 
-});
+   if(btn.disabled){
+    btn.style.opacity=".55";
+    btn.style.cursor="not-allowed";
+   }else{
+    btn.onclick=()=>playEpisode(s.number,ep.number,ep.title);
+   }
+
+   content.append(h,status,p,btn);
+   card.append(img,content);
+   box.appendChild(card);
+
+  });
+
+  if(search){
+   box.classList.add("show");
+   head.querySelector("span:last-child").textContent="−";
+  }
+
+  season.append(head,box);
+  list.appendChild(season);
+
+ });
+
+ if(!list.children.length){
+  list.innerHTML="<p style='color:#aaa;padding:15px'>No episodes found.</p>";
+ }
 
 }
 
-function playEpisode(season,episode){
 
-const video=document.getElementById("videoPlayer");
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
 
-const path=
-`videos/devil-crest/season-${season}/episode-${episode}.mp4`;
+function getGoogleDrivePreview(link){
 
-document.getElementById("nowPlaying").textContent=
-`DEVIL CREST - Season ${season} Episode ${episode}`;
+ if(!link)return "";
 
-video.src=path;
-video.load();
+ const fileIdMatch=link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+ const queryIdMatch=link.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 
-document.getElementById("playerSection").scrollIntoView({
-behavior:"smooth"
-});
+ const fileId=fileIdMatch
+  ?fileIdMatch[1]
+  :queryIdMatch
+  ?queryIdMatch[1]
+  :"";
 
-video.play().catch(()=>{
-alert("Video file nahi mili!\nCheck karo:\n"+path);
-});
+ if(fileId){
+  return `https://drive.google.com/file/d/${fileId}/preview`;
+ }
+
+ if(link.includes("drive.google.com")){
+  return link;
+ }
+
+ return "";
+}
+
+
+/* =====================================
+   PLAY EPISODE
+===================================== */
+
+function playEpisode(season,episode,title){
+
+ const video=document.getElementById("videoPlayer");
+ const drive=document.getElementById("drivePlayer");
+
+ const path=
+ `videos/devils-crest/season-${season}/episode-${episode}.mp4`;
+
+ const driveLink=driveLinks[`${season}-${episode}`] || "";
+
+ document.getElementById("nowPlaying").textContent=
+ `DEVILS' CREST - Season ${season} Episode ${episode}: ${title}`;
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ drive.src="";
+
+ const previewUrl=getGoogleDrivePreview(driveLink);
+
+ if(previewUrl){
+
+  video.style.display="none";
+  drive.style.display="block";
+  drive.src=previewUrl;
+
+ }else{
+
+  drive.style.display="none";
+  video.style.display="block";
+
+  video.src=path;
+  video.load();
+
+  video.play().catch(()=>{
+   alert(
+    "Video file nahi mili!\n\n"+
+    "Google Drive link add karo ya local MP4 file check karo:\n\n"+
+    path
+   );
+  });
+
+ }
+
+ document.getElementById("playerSection").scrollIntoView({
+  behavior:"smooth"
+ });
 
 }
 
-document.getElementById("searchBox").addEventListener("input",renderSeasons);
-document.getElementById("seasonFilter").addEventListener("change",renderSeasons);
+
+/* =====================================
+   SEARCH & FILTER
+===================================== */
+
+searchBox.addEventListener("input",renderSeasons);
+seasonFilter.addEventListener("change",renderSeasons);
 
 renderSeasons();
 

@@ -5,138 +5,829 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PSYREN | Anime X Studio</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090817;color:#fff;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#48c8ff;
+--orange:#ff9b43;
+--dark:#070b13;
+--panel:#111a28;
+}
+html{scroll-behavior:smooth}
+body{
+background:var(--dark);
+color:#fff;
+font-family:Arial,sans-serif;
+overflow-x:hidden
+}
 a{text-decoration:none;color:inherit}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100e24;border-bottom:1px solid #925cff66}
-.logo{font-size:22px;font-weight:900;letter-spacing:3px;color:#b18aff}
-.home{border:1px solid #a77aff;padding:10px 17px;border-radius:25px}
-.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 45%,#6337bb66,transparent 36%),linear-gradient(110deg,#090817,#21103c)}
-.hero:before{content:"";position:absolute;width:430px;height:430px;border:2px solid #a47aff55;border-radius:50%;right:10%;box-shadow:0 0 80px #864aff33,inset 0 0 80px #864aff33;animation:pulse 4s infinite alternate}
-.hero:after{content:"PSY";position:absolute;right:12%;font-size:170px;font-weight:900;color:#b18aff16;letter-spacing:10px}
-@keyframes pulse{to{transform:scale(1.1);box-shadow:0 0 100px #864aff66,inset 0 0 100px #864aff55}}
-.content{position:relative;z-index:2;max-width:650px}
-.tag{color:#c9aaff;border:1px solid #a77aff;padding:9px 15px;border-radius:25px;font-size:12px;letter-spacing:3px}
-h1{font-size:clamp(65px,11vw,120px);line-height:.9;margin:28px 0;letter-spacing:5px;text-shadow:0 0 35px #a77aff77}
-h1 span{color:#a77aff}
-.hero p,.sub{color:#c4b8d8;line-height:1.8;margin:20px 0}
-.btn{display:inline-block;background:#8651db;color:white;padding:14px 22px;border-radius:5px;font-weight:bold;margin:8px 8px 0 0}
-.outline{background:transparent;border:1px solid #a77aff}
-section{padding:60px 8%}
-h2{font-size:30px;margin-bottom:12px}
-h2 span{color:#b18aff}
-.story,.card,.episode,.player{background:#17142a;border:1px solid #49366f;border-radius:10px;padding:23px}
-.story{color:#d0c5e3;line-height:1.9}
-.info,.characters,.episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
-.card small{display:block;color:#a89bbd;margin-bottom:9px}
-.card strong{color:#c3a5ff}
-.characters .card p{font-size:13px;color:#c4b8d8;line-height:1.6;margin-top:9px}
-.dark{background:#100e20}
-.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
-input,select{padding:13px;background:#201b36;border:1px solid #7657a9;color:white;border-radius:5px}
-input{flex:1;min-width:190px}
-.episode{padding:18px}
-.episode small{color:#c19aff}
-.episode h3{margin:12px 0}
-.episode p{color:#b8abc9;font-size:13px;line-height:1.6}
-button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;background:#8651db;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#ae86ff}
-.player h3{color:#c19aff;margin-bottom:15px}
-video{width:100%;background:#000;border-radius:6px}
-.note{color:#a89bbd;font-size:13px;line-height:1.6;margin-top:12px}
-footer{text-align:center;background:#05040b;padding:27px;color:#9689aa;font-size:13px}
-footer strong{color:#b18aff}
-@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%}.hero:after{right:-50px}.info,.characters,.episodes{grid-template-columns:1fr 1fr}}
-@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}}
+button{font-family:inherit}
+
+header{
+height:75px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#070b13f5;
+border-bottom:1px solid #48c8ff44;
+position:sticky;
+top:0;
+z-index:100
+}
+.logo{
+font-size:23px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--blue)
+}
+.logo span{color:white}
+nav a{
+color:#ddd;
+margin-left:22px;
+font-size:14px;
+transition:.3s
+}
+nav a:hover{color:var(--blue)}
+
+.hero{
+min-height:620px;
+padding:65px 8%;
+display:flex;
+align-items:center;
+gap:45px;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(90deg,#070b13f5 5%,#070b13d9 48%,#070b1360 100%),
+url("https://www.inside-games.jp/imgs/zoom/1666519.jpg")
+center/cover no-repeat
+}
+.hero:before{
+content:"";
+position:absolute;
+width:440px;
+height:440px;
+right:7%;
+top:90px;
+border:2px solid #48c8ff66;
+border-radius:50%;
+box-shadow:0 0 60px #48c8ff33,inset 0 0 60px #48c8ff22;
+animation:spin 22s linear infinite
+}
+.hero:after{
+content:"";
+position:absolute;
+width:260px;
+height:260px;
+right:13%;
+top:180px;
+border:2px dashed #ff9b4388;
+border-radius:50%;
+animation:spin 14s linear infinite reverse
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-content{
+max-width:650px;
+position:relative;
+z-index:2
+}
+.tag{
+display:inline-block;
+color:var(--blue);
+border:1px solid var(--blue);
+padding:9px 15px;
+border-radius:25px;
+font-size:12px;
+letter-spacing:3px;
+margin-bottom:20px
+}
+.hero h1{
+font-size:clamp(55px,9vw,105px);
+line-height:1;
+margin:10px 0 20px;
+letter-spacing:4px;
+text-shadow:0 0 30px #48c8ff55
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+color:#c5d2df;
+line-height:1.9;
+max-width:590px;
+font-size:15px
+}
+.buttons{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-top:28px
+}
+.btn{
+display:inline-block;
+padding:14px 23px;
+border-radius:5px;
+font-weight:bold;
+transition:.3s
+}
+.primary{
+background:var(--blue);
+color:#07101a
+}
+.secondary{
+border:1px solid var(--orange);
+color:var(--orange);
+background:#101725
+}
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px #48c8ff55
+}
+
+.poster{
+width:245px;
+height:350px;
+flex-shrink:0;
+position:relative;
+z-index:2;
+border-radius:12px;
+overflow:hidden;
+border:2px solid var(--blue);
+box-shadow:0 0 35px #48c8ff55
+}
+.poster img{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.section{padding:70px 8%}
+.section-title{
+font-size:29px;
+margin-bottom:25px;
+border-left:4px solid var(--blue);
+padding-left:15px
+}
+.section-title span{color:var(--blue)}
+
+.about{
+background:var(--panel);
+border:1px solid #ffffff15;
+padding:28px;
+border-radius:12px;
+color:#c5d2df;
+line-height:1.9
+}
+.about strong{color:var(--blue)}
+.details-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+margin-top:20px
+}
+.detail{
+background:var(--panel);
+border:1px solid #ffffff16;
+padding:20px;
+border-radius:9px
+}
+.detail small{
+display:block;
+color:#93a7ba;
+margin-bottom:9px
+}
+.detail strong{color:var(--orange)}
+
+.dark-section{
+background:#0a111d;
+border-top:1px solid #48c8ff18;
+border-bottom:1px solid #48c8ff18
+}
+.character-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:20px
+}
+.character{
+background:var(--panel);
+border:1px solid #ffffff18;
+border-radius:10px;
+overflow:hidden;
+transition:.3s
+}
+.character:hover{
+transform:translateY(-7px);
+border-color:var(--blue);
+box-shadow:0 10px 30px #48c8ff18
+}
+.character img{
+width:100%;
+height:230px;
+object-fit:cover;
+object-position:top;
+background:#17283b
+}
+.character-info{padding:18px}
+.character h3{
+color:var(--blue);
+margin-bottom:8px
+}
+.character p{
+color:#aebdce;
+font-size:13px;
+line-height:1.7
+}
+
+.controls{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin:22px 0
+}
+.controls input,.controls select{
+background:#111a28;
+color:white;
+border:1px solid #34475c;
+padding:13px 15px;
+border-radius:5px;
+outline:none
+}
+.controls input{flex:1;min-width:200px}
+.controls select{min-width:160px}
+
+/* SEASON ACCORDION */
+.season{
+background:var(--panel);
+border:1px solid #34475c;
+border-radius:10px;
+margin:15px 0;
+overflow:hidden
+}
+.season-head{
+width:100%;
+padding:19px;
+background:linear-gradient(90deg,#12344b,#111a28);
+border:0;
+color:var(--blue);
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+text-align:left
+}
+.season-head:hover{
+background:linear-gradient(90deg,#174b69,#172438)
+}
+.season-content{display:none;padding:17px}
+.season-content.show{display:block}
+
+.episode-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px
+}
+.episode{
+background:#0c1420;
+border:1px solid #26384b;
+border-radius:9px;
+overflow:hidden;
+transition:.3s
+}
+.episode:hover{
+transform:translateY(-5px);
+border-color:var(--orange);
+box-shadow:0 0 20px #ff9b4320
+}
+.ep-art{
+height:125px;
+display:grid;
+place-items:center;
+position:relative;
+background:
+linear-gradient(135deg,#123e5a,#111a28 65%,#57351d);
+color:var(--blue);
+font-size:35px;
+font-weight:900
+}
+.ep-art span{
+position:absolute;
+right:12px;
+bottom:10px;
+font-size:11px;
+color:var(--orange)
+}
+.ep-info{padding:17px}
+.ep-info small{color:var(--orange)}
+.ep-info h3{
+font-size:16px;
+margin:9px 0
+}
+.ep-info p{
+font-size:12px;
+color:#aebdce;
+line-height:1.6;
+min-height:38px
+}
+.watch-btn{
+width:100%;
+padding:11px;
+margin-top:14px;
+background:var(--blue);
+color:#07101a;
+border:0;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer
+}
+.watch-btn:hover{background:var(--orange)}
+.empty{color:#aaa;padding:20px}
+
+.player-section{background:#080e17}
+.player-box{
+background:var(--panel);
+border:1px solid #48c8ff55;
+padding:22px;
+border-radius:12px
+}
+#video,#drivePlayer{
+width:100%;
+height:520px;
+max-height:70vh;
+background:#000;
+border-radius:8px;
+border:0;
+margin-top:15px
+}
+#drivePlayer{display:none}
+#playerTitle{
+color:var(--blue);
+margin-top:10px;
+font-weight:bold
+}
+.note{
+color:#929eae;
+font-size:13px;
+line-height:1.7;
+margin-top:15px
+}
+footer{
+text-align:center;
+padding:28px 15px;
+background:#05080e;
+border-top:1px solid #48c8ff33;
+color:#888;
+font-size:13px
+}
+footer span{color:var(--blue)}
+
+@media(max-width:750px){
+header{padding:0 5%}
+nav a{margin-left:10px;font-size:12px}
+.hero{
+padding:55px 6%;
+min-height:600px;
+flex-direction:column;
+align-items:flex-start;
+gap:25px
+}
+.poster{
+width:190px;
+height:260px
+}
+.hero:before{right:-180px;opacity:.4}
+.hero:after{right:-100px;opacity:.4}
+.section{padding:50px 6%}
+#video,#drivePlayer{height:300px}
+}
+@media(max-width:450px){
+.logo{font-size:17px}
+nav a{margin-left:7px;font-size:11px}
+.hero h1{font-size:52px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<a class="logo" href="index.html">ANIME X STUDIO</a>
-<a class="home" href="index.html">⌂ Home</a>
+<a href="index.html" class="logo">ANIME <span>X STUDIO</span></a>
+<nav>
+<a href="index.html">Home</a>
+<a href="#details">Details</a>
+<a href="#characters">Characters</a>
+<a href="#episodes">Episodes</a>
+</nav>
 </header>
 
-<div class="hero">
-<div class="content">
+<!-- HERO -->
+<section class="hero">
+
+<div class="poster">
+<img
+src="https://www.inside-games.jp/imgs/zoom/1666519.jpg"
+alt="PSYREN official anime teaser artwork"
+onerror="this.src='https://www.kazzanga.com/image/cache/catalog/MNOP%20Manga/Psyren%20Manga%20Volume%2001-500x500.jpg'">
+</div>
+
+<div class="hero-content">
 <div class="tag">PSYCHIC POWER • ACTION • SCI-FI</div>
+
 <h1>PSY<span>REN</span></h1>
-<p>A mysterious phone card opens the door to a dangerous unknown world. Enter a strange dimension filled with psychic abilities, terrifying creatures and a fight for survival.</p>
-<a class="btn" href="#episodes">▶ Explore Episodes</a>
-<a class="btn outline" href="#details">View Details</a>
-</div>
-</div>
 
-<section id="details">
-<h2>About <span>Psyren</span></h2>
-<p class="sub">A mysterious world where psychic powers decide survival.</p>
-<div class="story">Ageha Yoshina becomes involved in a mysterious game after discovering a strange phone card connected to Psyren. He and other participants are drawn into a dangerous world where they must develop extraordinary psychic abilities to survive and uncover the truth behind the mysterious dimension.</div>
-<div class="info">
-<div class="card"><small>GENRE</small><strong>Action / Sci-Fi</strong></div>
-<div class="card"><small>MAIN CHARACTER</small><strong>Ageha Yoshina</strong></div>
-<div class="card"><small>WORLD</small><strong>Psyren</strong></div>
+<p>
+A mysterious red phone card opens the door to a dangerous
+unknown world. Ageha Yoshina enters the deadly Psyren game
+to search for his missing childhood friend, Sakurako Amamiya.
+Discover psychic powers, strange creatures and a battle
+for survival.
+</p>
+
+<div class="buttons">
+<a href="#episodes" class="btn primary">▶ EXPLORE EPISODES</a>
+<a href="#details" class="btn secondary">VIEW DETAILS</a>
+</div>
 </div>
 </section>
 
-<section class="dark">
-<h2>Main <span>Characters</span></h2>
-<p class="sub">Discover the people connected to the mysterious Psyren world.</p>
-<div class="characters">
-<div class="card"><h3>⚡ Ageha Yoshina</h3><p>A young man pulled into the dangerous Psyren game.</p></div>
-<div class="card"><h3>✦ Sakurako Amamiya</h3><p>A mysterious girl connected to the secrets of Psyren.</p></div>
-<div class="card"><h3>◈ Psychic Fighters</h3><p>People who develop powerful abilities to survive the strange world.</p></div>
+<!-- DETAILS -->
+<section class="section" id="details">
+<h2 class="section-title">ABOUT <span>PSYREN</span></h2>
+
+<div class="about">
+<p>
+<strong>PSYREN</strong> is a psychic action and science-fiction
+story created by Toshiaki Iwashiro. Ageha Yoshina finds a
+mysterious red phone card and becomes involved in a dangerous
+game connected to disappearances around the world.
+</p>
+<br>
+<p>
+When his childhood friend Sakurako Amamiya disappears,
+Ageha searches for answers and is drawn into the strange
+world of Psyren, where survival depends on courage and
+extraordinary psychic abilities.
+</p>
+</div>
+
+<div class="details-grid">
+<div class="detail"><small>JAPANESE TITLE</small><strong>PSYЯEN -サイレン-</strong></div>
+<div class="detail"><small>CREATOR</small><strong>Toshiaki Iwashiro</strong></div>
+<div class="detail"><small>GENRE</small><strong>Action / Sci-Fi</strong></div>
+<div class="detail"><small>MAIN CHARACTER</small><strong>Ageha Yoshina</strong></div>
+<div class="detail"><small>WORLD</small><strong>Psyren</strong></div>
+<div class="detail"><small>ORIGINAL FORMAT</small><strong>Manga</strong></div>
 </div>
 </section>
 
-<section id="episodes">
-<h2>Episode <span>Library</span></h2>
-<p class="sub">Demo episode entries. Replace with official adaptation episodes if available.</p>
+<!-- CHARACTERS -->
+<section class="section dark-section" id="characters">
+<h2 class="section-title">MAIN <span>CHARACTERS</span></h2>
+
+<div class="character-grid">
+
+<div class="character">
+<img
+src="https://www.inside-games.jp/imgs/zoom/1666519.jpg"
+alt="Ageha Yoshina"
+onerror="this.src='https://3.bp.blogspot.com/-9xoCt1sH8j4/VqoeBd1EZZI/AAAAAAAAADk/B_aGgZ0r40U/s1600/psionist-crew-splsh-img.jpg'">
+<div class="character-info">
+<h3>Ageha Yoshina</h3>
+<p>A determined young man who enters the Psyren game after discovering a mysterious red phone card.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+src="https://www.kazzanga.com/image/cache/catalog/MNOP%20Manga/Psyren%20Manga%20Volume%2001-500x500.jpg"
+alt="Sakurako Amamiya">
+<div class="character-info">
+<h3>Sakurako Amamiya</h3>
+<p>Ageha's childhood friend. Her mysterious disappearance leads Ageha toward the secrets of Psyren.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+src="https://cdn.dc5.ro/img-prod/454961-0.jpg"
+alt="Hiryu Asaga and other Psyren characters">
+<div class="character-info">
+<h3>Hiryu Asaga</h3>
+<p>A childhood friend of Ageha who becomes involved in the dangerous Psyren world.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+src="https://3.bp.blogspot.com/-9xoCt1sH8j4/VqoeBd1EZZI/AAAAAAAAADk/B_aGgZ0r40U/s1600/psionist-crew-splsh-img.jpg"
+alt="Oboro Mochizuki">
+<div class="character-info">
+<h3>Oboro Mochizuki</h3>
+<p>An actor who becomes one of the people connected to the Psyren game.</p>
+</div>
+</div>
+
+<div class="character">
+<img
+src="https://www.shumishop.com.au/cdn/shop/products/psyren-vol-6-9781421536811_hr_600x600_crop_center.jpg?v=1618928993"
+alt="Kabuto Kirisaki and Psyren characters">
+<div class="character-info">
+<h3>Kabuto Kirisaki</h3>
+<p>A participant in the Psyren world who becomes part of the growing group of psychic fighters.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- EPISODES -->
+<section class="section" id="episodes">
+<h2 class="section-title">EPISODE <span>LIBRARY</span></h2>
+
+<p class="note">
+The 12 entries below are demo placeholders. Replace them
+with verified episode information when your episode list is ready.
+</p>
+
 <div class="controls">
-<input id="search" placeholder="Search episode...">
-<select id="season"><option value="all">All Seasons</option><option value="1">Season 1</option></select>
+<input id="search" type="search" placeholder="Search episode...">
+
+<select id="season">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+</select>
 </div>
-<div class="episodes" id="grid"></div>
+
+<div id="grid"></div>
 </section>
 
-<section id="watch">
-<h2>Watch <span>Now</span></h2>
-<p class="sub">Choose an episode to load your video.</p>
-<div class="player">
+<!-- PLAYER -->
+<section class="section player-section" id="watch">
+<h2 class="section-title">WATCH <span>PSYREN</span></h2>
+
+<div class="player-box">
 <h3 id="playerTitle">PSYREN — Select an Episode</h3>
-<video id="video" controls playsinline></video>
-<p class="note">Add your legally obtained MP4 videos to the matching folders.</p>
+
+<video id="video" controls playsinline preload="metadata">
+Your browser does not support HTML video.
+</video>
+
+<iframe
+id="drivePlayer"
+allow="autoplay; fullscreen; picture-in-picture"
+allowfullscreen
+title="PSYREN Google Drive Video Player">
+</iframe>
+
+<p class="note">
+Google Drive videos must be shared as Anyone with the link — Viewer.
+If no Drive link is added, the player will try the local MP4 file.
+</p>
 </div>
 </section>
 
-<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+<footer>
+<span>ANIME X STUDIO</span> © 2026 | All Rights Reserved
+</footer>
 
 <script>
-const episodes=Array.from({length:12},(_,i)=>({number:i+1,title:"Demo Episode "+(i+1)}));
-const grid=document.getElementById("grid");
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-grid.innerHTML="";
-const found=episodes.filter(e=>e.title.toLowerCase().includes(q)||String(e.number).includes(q));
-if(!found.length){grid.innerHTML="<p>No episodes found.</p>";return}
-found.forEach(e=>{
-const d=document.createElement("div");
-d.className="episode";
-d.innerHTML=`<small>SEASON 1 • EPISODE ${e.number}</small><h3>${e.title}</h3><p>Psyren demo episode entry.</p><button>▶ WATCH NOW</button>`;
-d.querySelector("button").onclick=()=>play(e);
-grid.appendChild(d);
+
+/* ===================================
+   GOOGLE DRIVE LINKS
+
+   Apne har episode ka alag link yahan lagayen.
+
+   Example:
+   "1-1":"https://drive.google.com/file/d/FILE_ID/view"
+=================================== */
+
+const driveLinks={
+"1-1":"",
+"1-2":"",
+"1-3":"",
+"1-4":"",
+"1-5":"",
+"1-6":"",
+"1-7":"",
+"1-8":"",
+"1-9":"",
+"1-10":"",
+"1-11":"",
+"1-12":""
+};
+
+/* DEMO EPISODE DATA */
+
+const episodes=Array.from({length:12},(_,i)=>({
+season:1,
+number:i+1,
+title:"Demo Episode "+(i+1),
+description:"PSYREN — Season 1 • Episode "+(i+1)
+}));
+
+/* GOOGLE DRIVE PREVIEW CONVERTER */
+
+function getGoogleDrivePreview(link){
+
+if(!link)return "";
+
+const clean=link.trim();
+
+let match=clean.match(/\/file\/d\/([^/]+)/);
+
+if(!match){
+match=clean.match(/[?&]id=([^&]+)/);
+}
+
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
+}
+
+if(clean.includes("drive.google.com") && clean.includes("/preview")){
+return clean;
+}
+
+return "";
+}
+
+/* SHARED PLAYER */
+
+function loadPlayer(title,driveLink,localPath){
+
+const video=document.getElementById("video");
+const iframe=document.getElementById("drivePlayer");
+
+document.getElementById("playerTitle").textContent=title;
+
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+iframe.src="about:blank";
+
+const preview=getGoogleDrivePreview(driveLink);
+
+if(preview){
+
+video.style.display="none";
+iframe.style.display="block";
+iframe.src=preview;
+
+}else{
+
+iframe.style.display="none";
+video.style.display="block";
+
+video.src=localPath;
+video.load();
+
+video.play().catch(()=>{
+document.getElementById("playerTitle").textContent=
+title+" — Video not found. Add a Google Drive link or check your MP4 file.";
 });
+
 }
+
+document.getElementById("watch").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+/* EPISODE RENDERING */
+
+function render(){
+
+const grid=document.getElementById("grid");
+const query=document.getElementById("search").value.toLowerCase().trim();
+const selected=document.getElementById("season").value;
+
+grid.innerHTML="";
+
+const found=episodes.filter(e=>
+(selected==="all" || String(e.season)===selected) &&
+(e.title+" "+e.number+" "+e.season+" "+e.description)
+.toLowerCase().includes(query)
+);
+
+if(!found.length){
+grid.innerHTML='<p class="empty">No episodes found.</p>';
+return;
+}
+
+const groups={};
+
+found.forEach(e=>{
+if(!groups[e.season])groups[e.season]=[];
+groups[e.season].push(e);
+});
+
+Object.keys(groups).forEach(seasonNumber=>{
+
+const wrapper=document.createElement("div");
+wrapper.className="season";
+
+const head=document.createElement("button");
+head.className="season-head";
+head.type="button";
+
+const label=document.createElement("span");
+label.textContent="Season "+seasonNumber+" — "+groups[seasonNumber].length+" Episodes";
+
+const icon=document.createElement("span");
+icon.textContent="＋";
+
+head.append(label,icon);
+
+const content=document.createElement("div");
+content.className="season-content";
+
+head.addEventListener("click",()=>{
+const opened=content.classList.toggle("show");
+icon.textContent=opened?"−":"＋";
+});
+
+const episodeGrid=document.createElement("div");
+episodeGrid.className="episode-grid";
+
+groups[seasonNumber].forEach(e=>{
+
+const card=document.createElement("div");
+card.className="episode";
+
+const art=document.createElement("div");
+art.className="ep-art";
+art.textContent="PSY";
+
+const artLabel=document.createElement("span");
+artLabel.textContent="SEASON "+e.season;
+art.appendChild(artLabel);
+
+const info=document.createElement("div");
+info.className="ep-info";
+
+const small=document.createElement("small");
+small.textContent="EPISODE "+e.number;
+
+const title=document.createElement("h3");
+title.textContent=e.title;
+
+const desc=document.createElement("p");
+desc.textContent=e.description;
+
+const button=document.createElement("button");
+button.className="watch-btn";
+button.type="button";
+button.textContent="▶ WATCH NOW";
+
+button.addEventListener("click",()=>play(e));
+
+info.append(small,title,desc,button);
+card.append(art,info);
+episodeGrid.appendChild(card);
+
+});
+
+content.appendChild(episodeGrid);
+wrapper.append(head,content);
+grid.appendChild(wrapper);
+
+if(query || selected!=="all"){
+content.classList.add("show");
+icon.textContent="−";
+}
+
+});
+
+}
+
+/* PLAY EPISODE */
+
 function play(e){
-const v=document.getElementById("video");
-document.getElementById("playerTitle").textContent="PSYREN — Episode "+e.number;
-v.src=`videos/psyren/season-1/episode-${e.number}.mp4`;
-v.load();
-document.getElementById("watch").scrollIntoView({behavior:"smooth"});
-v.play().catch(()=>{});
+
+const driveLink=driveLinks[`${e.season}-${e.number}`]||"";
+
+const localPath=
+`videos/psyren/season-${e.season}/episode-${e.number}.mp4`;
+
+loadPlayer(
+`PSYREN — SEASON ${e.season} EPISODE ${e.number}`,
+driveLink,
+localPath
+);
+
 }
+
+/* EVENTS */
+
 document.getElementById("search").addEventListener("input",render);
+document.getElementById("season").addEventListener("change",render);
+
 render();
+
 </script>
 </body>
 </html>

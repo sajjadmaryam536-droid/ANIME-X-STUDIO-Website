@@ -5,57 +5,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demon Slayer | Anime X Studio</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#111;border-bottom:1px solid #a51d25}
+a{text-decoration:none;color:inherit}
+
+header{
+ height:72px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#111;
+ border-bottom:1px solid #a51d25;position:sticky;top:0;z-index:10
+}
 .logo{font-size:23px;font-weight:900;color:#f04444;letter-spacing:2px}
 .logo span{color:white}
-.home{color:#fff;border:1px solid #e33b42;padding:10px 18px;border-radius:25px;text-decoration:none}
-.hero{min-height:570px;padding:85px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(100deg,#080808 30%,#370d10 100%)}
-.hero:after{content:"鬼";position:absolute;right:10%;font-size:360px;color:#ff32331c;font-weight:900}
-.hero-content{max-width:650px;position:relative;z-index:2}
-.tag{color:#ff5555;border:1px solid #ff5555;padding:8px 15px;border-radius:20px;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(55px,9vw,100px);line-height:.95;margin:25px 0;color:#fff;text-shadow:0 0 25px #ff252555}
+.home{color:#fff;border:1px solid #e33b42;padding:10px 18px;border-radius:25px}
+
+.hero{
+ min-height:570px;padding:70px 8%;display:flex;align-items:center;
+ gap:40px;position:relative;overflow:hidden;
+ background:linear-gradient(100deg,#080808 30%,#370d10 100%)
+}
+.hero-content{max-width:600px;position:relative;z-index:2}
+.tag{
+ display:inline-block;color:#ff5555;border:1px solid #ff5555;
+ padding:8px 15px;border-radius:20px;font-size:12px;letter-spacing:2px
+}
+h1{
+ font-size:clamp(55px,9vw,100px);line-height:.95;margin:25px 0;
+ color:#fff;text-shadow:0 0 25px #ff252555
+}
 h1 span{color:#ef393f}
 .hero p{color:#ccc;line-height:1.8;max-width:570px;margin-bottom:25px}
-.btn{display:inline-block;background:#e52f39;color:white;padding:14px 23px;border-radius:5px;text-decoration:none;font-weight:bold;margin-right:10px}
+.btn{
+ display:inline-block;background:#e52f39;color:white;padding:14px 23px;
+ border-radius:5px;font-weight:bold;margin:5px 10px 5px 0
+}
 .btn.alt{background:transparent;border:1px solid #e52f39}
+.hero-poster{
+ width:300px;height:420px;object-fit:cover;object-position:center;
+ border:2px solid #e52f39;border-radius:12px;
+ box-shadow:0 0 35px #e52f3977;position:relative;z-index:2
+}
+
 section{padding:60px 8%}
 .title{font-size:30px;margin-bottom:12px}
 .title span{color:#f04444}
 .sub{color:#aaa;line-height:1.7;margin-bottom:25px}
-.story{padding:28px;background:#171313;border:1px solid #542326;border-radius:10px;color:#ccc;line-height:1.9}
+.story{
+ padding:28px;background:#171313;border:1px solid #542326;
+ border-radius:10px;color:#ccc;line-height:1.9
+}
 .info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
 .info div{padding:20px;background:#171313;border:1px solid #542326;border-radius:8px}
 .info small{display:block;color:#999;margin-bottom:9px}
 .info strong{color:#ff6464}
-.characters{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.character{padding:22px;background:#171313;border:1px solid #542326;border-radius:9px}
-.character .symbol{font-size:32px;color:#ff4848;margin-bottom:12px}
-.character p{font-size:13px;color:#aaa;line-height:1.6;margin-top:8px}
+
+.characters{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+}
+.character{
+ background:#171313;border:1px solid #542326;border-radius:10px;
+ overflow:hidden;transition:.3s
+}
+.character:hover{transform:translateY(-5px);border-color:#ff5555}
+.character img{
+ width:100%;height:220px;object-fit:cover;object-position:top;
+ display:block;background:#211414
+}
+.character-info{padding:17px}
+.character h3{color:#ff7777;margin-bottom:8px}
+.character p{font-size:13px;color:#aaa;line-height:1.6}
+
 .episodes-section{background:#100d0d}
 .controls{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
-.controls input,.controls select{background:#211818;border:1px solid #753034;color:white;padding:13px;border-radius:5px;outline:none}
+.controls input,.controls select{
+ background:#211818;border:1px solid #753034;color:white;
+ padding:13px;border-radius:5px;outline:none
+}
 .controls input{flex:1;min-width:190px}
-.episode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.episode{padding:20px;background:#1b1515;border:1px solid #482426;border-radius:9px;transition:.3s}
-.episode:hover{border-color:#f04444;transform:translateY(-4px)}
+.controls select{min-width:180px}
+
+.season{
+ background:#171313;border:1px solid #542326;
+ border-radius:10px;margin:15px 0;overflow:hidden
+}
+.season-head{
+ width:100%;padding:18px;background:#281719;color:#ff9999;
+ border:0;text-align:left;font-size:17px;font-weight:bold;
+ cursor:pointer;display:flex;justify-content:space-between;gap:10px
+}
+.season-head:hover{background:#3a1d20}
+.episodes{display:none;padding:15px}
+.episodes.show{display:block}
+
+.episode{
+ display:grid;grid-template-columns:180px 1fr;gap:18px;
+ padding:15px;background:#1b1515;border:1px solid #482426;
+ border-radius:9px;margin:12px 0;align-items:center
+}
+.episode img{
+ width:100%;height:125px;object-fit:cover;border-radius:7px;
+ background:#080808
+}
+.ep-content h3{margin:9px 0;color:#ff9999}
 .ep-no{font-size:12px;color:#ff6666;letter-spacing:1px}
-.episode h3{margin:12px 0}
 .episode p{font-size:13px;color:#aaa;line-height:1.6}
-.episode button{width:100%;padding:12px;margin-top:16px;background:#df303b;border:0;border-radius:5px;color:white;font-weight:bold;cursor:pointer}
+.episode button{
+ width:100%;padding:12px;margin-top:12px;background:#df303b;
+ border:0;border-radius:5px;color:white;font-weight:bold;cursor:pointer
+}
 .episode button:hover{background:#ff555d}
+
 .player{background:#171313;border:1px solid #633034;border-radius:10px;padding:20px}
 .player h3{color:#ff6464;margin-bottom:15px}
-video{width:100%;max-height:520px;background:black;border-radius:6px}
+video,iframe{
+ width:100%;height:520px;background:black;border:0;border-radius:6px
+}
 .note{font-size:13px;color:#999;margin-top:12px;line-height:1.6}
-footer{text-align:center;background:#050505;padding:27px;color:#999;font-size:13px;border-top:1px solid #542326}
+footer{
+ text-align:center;background:#050505;padding:27px;color:#999;
+ font-size:13px;border-top:1px solid #542326
+}
 footer strong{color:#ff5555}
-@media(max-width:850px){.info{grid-template-columns:repeat(2,1fr)}.characters{grid-template-columns:repeat(2,1fr)}.episode-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:550px){header{padding:0 5%}.logo{font-size:18px}.hero{padding:70px 6%}.hero:after{right:-30px;opacity:.5}section{padding:45px 6%}.episode-grid,.characters{grid-template-columns:1fr}.info{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:850px){
+ .info{grid-template-columns:repeat(2,1fr)}
+ .characters{grid-template-columns:repeat(2,1fr)}
+ .hero-poster{width:230px;height:330px}
+}
+@media(max-width:600px){
+ header{padding:0 5%}
+ .logo{font-size:18px}
+ .hero{padding:55px 6%;flex-direction:column;align-items:flex-start}
+ .hero-poster{width:100%;height:330px;object-position:center}
+ section{padding:45px 6%}
+ .characters{grid-template-columns:1fr 1fr}
+ .character img{height:170px}
+ .info{grid-template-columns:repeat(2,1fr)}
+ .episode{grid-template-columns:1fr}
+ .episode img{height:190px}
+ video,iframe{height:300px}
+}
+@media(max-width:380px){
+ .characters{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,22 +160,36 @@ footer strong{color:#ff5555}
 <a class="home" href="index.html">⌂ Home</a>
 </header>
 
+<!-- HERO -->
 <div class="hero">
 <div class="hero-content">
 <div class="tag">ACTION • DARK FANTASY • DEMONS</div>
 <h1>DEMON<br><span>SLAYER</span></h1>
-<p>Enter a world of demons, powerful swordsmen and breathtaking battles. Follow Tanjiro Kamado on his journey to protect humanity and save his sister.</p>
+<p>
+Enter a world of demons, powerful swordsmen and breathtaking battles.
+Follow Tanjiro Kamado on his journey to protect humanity and save his sister.
+</p>
 <a class="btn" href="#episodes">▶ Explore Episodes</a>
 <a class="btn alt" href="#details">View Details</a>
 </div>
+
+<img class="hero-poster"
+src="https://www.shonenjump.com/j/img/_news/190107kimetsu_1.jpg"
+alt="Demon Slayer original anime artwork"
+onerror="this.src='https://kimetsu.com/anime/mugenresshahen_tv/news/SYS/CONTENTS/cf93bd71-5b50-4652-9f80-422c69f411c3/w600'">
 </div>
 
+<!-- ABOUT -->
 <section id="details">
 <h2 class="title">About <span>Demon Slayer</span></h2>
 <p class="sub">A journey of courage, family and the fight against darkness.</p>
+
 <div class="story">
-After a demon attack destroys his family, Tanjiro Kamado begins a dangerous journey to become a Demon Slayer. His mission is to protect others and find a way to turn his sister Nezuko back into a human.
+After a demon attack destroys his family, Tanjiro Kamado begins a
+dangerous journey to become a Demon Slayer. His mission is to protect
+others and find a way to turn his sister Nezuko back into a human.
 </div>
+
 <div class="info">
 <div><small>GENRE</small><strong>Action / Fantasy</strong></div>
 <div><small>MAIN HERO</small><strong>Tanjiro Kamado</strong></div>
@@ -87,23 +198,96 @@ After a demon attack destroys his family, Tanjiro Kamado begins a dangerous jour
 </div>
 </section>
 
+<!-- CHARACTERS -->
 <section>
 <h2 class="title">Main <span>Characters</span></h2>
-<p class="sub">Meet the warriors of the Demon Slayer world.</p>
+<p class="sub">Original character artwork from the official anime website.</p>
+
 <div class="characters">
-<div class="character"><div class="symbol">⚔</div><h3>Tanjiro Kamado</h3><p>A kind-hearted swordsman determined to save his sister.</p></div>
-<div class="character"><div class="symbol">✿</div><h3>Nezuko Kamado</h3><p>Tanjiro's sister, transformed into a demon.</p></div>
-<div class="character"><div class="symbol">⚡</div><h3>Zenitsu Agatsuma</h3><p>A swordsman with extraordinary lightning techniques.</p></div>
-<div class="character"><div class="symbol">🐗</div><h3>Inosuke Hashibira</h3><p>A fierce fighter known for his wild personality.</p></div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_tanjiro.jpg"
+alt="Tanjiro Kamado" loading="lazy">
+<div class="character-info">
+<h3>Tanjiro Kamado</h3>
+<p>A kind-hearted swordsman who uses Water Breathing and Hinokami Kagura.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_nezuko.jpg"
+alt="Nezuko Kamado" loading="lazy">
+<div class="character-info">
+<h3>Nezuko Kamado</h3>
+<p>Tanjiro's younger sister who has been transformed into a demon.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_zennitsu.jpg"
+alt="Zenitsu Agatsuma" loading="lazy">
+<div class="character-info">
+<h3>Zenitsu Agatsuma</h3>
+<p>A swordsman who uses the powerful Thunder Breathing technique.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_inosuke.jpg"
+alt="Inosuke Hashibira" loading="lazy">
+<div class="character-info">
+<h3>Inosuke Hashibira</h3>
+<p>A fierce fighter who uses Beast Breathing and wears a boar mask.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_giyu.jpg"
+alt="Giyu Tomioka" loading="lazy">
+<div class="character-info">
+<h3>Giyu Tomioka</h3>
+<p>The Water Hashira and one of the strongest Demon Slayer swordsmen.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_shinobu.jpg"
+alt="Shinobu Kocho" loading="lazy">
+<div class="character-info">
+<h3>Shinobu Kocho</h3>
+<p>The Insect Hashira, known for her medical knowledge and poison techniques.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_mitsuri.jpg"
+alt="Mitsuri Kanroji" loading="lazy">
+<div class="character-info">
+<h3>Mitsuri Kanroji</h3>
+<p>The Love Hashira, known for her extraordinary strength.</p>
+</div>
+</div>
+
+<div class="character">
+<img src="https://demonslayer-anime.com/hta/assets/img/chara/img_chara_muichiro.jpg"
+alt="Muichiro Tokito" loading="lazy">
+<div class="character-info">
+<h3>Muichiro Tokito</h3>
+<p>The Mist Hashira, a gifted swordsman with exceptional talent.</p>
+</div>
+</div>
+
 </div>
 </section>
 
+<!-- EPISODES -->
 <section class="episodes-section" id="episodes">
-<h2 class="title">Season & <span>Episodes</span></h2>
-<p class="sub">Choose a season and select an episode to watch.</p>
+<h2 class="title">Seasons & <span>Episodes</span></h2>
+<p class="sub">Search episodes, select an arc and press Watch Now.</p>
+
 <div class="controls">
-<input id="search" placeholder="Search episode number or title...">
-<select id="season">
+<input id="search" type="search" placeholder="Search episode number or title...">
+<select id="seasonFilter">
 <option value="all">All Seasons</option>
 <option value="1">Season 1 - Unwavering Resolve</option>
 <option value="2">Season 2 - Mugen Train</option>
@@ -112,24 +296,54 @@ After a demon attack destroys his family, Tanjiro Kamado begins a dangerous jour
 <option value="5">Season 5 - Hashira Training</option>
 </select>
 </div>
-<div class="episode-grid" id="episodeGrid"></div>
+
+<div id="seasonList"></div>
 </section>
 
+<!-- VIDEO PLAYER -->
 <section id="watch">
 <h2 class="title">Watch <span>Now</span></h2>
 <p class="sub">Your selected Demon Slayer episode will play here.</p>
+
 <div class="player">
 <h3 id="playerTitle">DEMON SLAYER — Select an Episode</h3>
-<video id="videoPlayer" controls playsinline>
-Your browser does not support video.
-</video>
-<p class="note">Add your legally obtained MP4 videos to the matching folders shown below.</p>
+
+<video id="videoPlayer" controls playsinline
+preload="metadata" style="display:none"></video>
+
+<iframe id="drivePlayer" style="display:none"
+allow="autoplay; fullscreen" allowfullscreen></iframe>
+
+<p class="note" id="playerNote">
+Select an episode to start watching. Add your own Google Drive link
+or upload the MP4 file to the matching folder.
+</p>
 </div>
 </section>
 
-<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+<footer>
+<strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved
+</footer>
 
 <script>
+
+/* =====================================
+   GOOGLE DRIVE LINKS
+   Har episode ka apna alag link lagao.
+===================================== */
+
+const driveLinks = {};
+
+/*
+Example:
+driveLinks["1-1"] = "https://drive.google.com/file/d/FILE_ID/view";
+driveLinks["1-2"] = "https://drive.google.com/file/d/FILE_ID/view";
+*/
+
+/* =====================================
+   SEASON INFORMATION
+===================================== */
+
 const seasons = [
 {name:"Unwavering Resolve",count:26},
 {name:"Mugen Train",count:7},
@@ -138,64 +352,228 @@ const seasons = [
 {name:"Hashira Training",count:8}
 ];
 
-const episodes=[];
-seasons.forEach((s,index)=>{
-for(let i=1;i<=s.count;i++){
-episodes.push({
-season:index+1,
-number:i,
-title:"Episode "+i,
-arc:s.name,
-description:"Demon Slayer - "+s.name+" Arc, Episode "+i
-});
+/* Real anime artwork used for episode thumbnails */
+const episodeImages = [
+"https://www.shonenjump.com/j/img/_news/190107kimetsu_1.jpg",
+"https://kimetsu.com/anime/mugenresshahen_tv/news/SYS/CONTENTS/cf93bd71-5b50-4652-9f80-422c69f411c3/w600",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_tanjiro.jpg",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_nezuko.jpg",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_zennitsu.jpg",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_inosuke.jpg",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_giyu.jpg",
+"https://demonslayer-anime.com/hta/assets/img/chara/img_chara_shinobu.jpg"
+];
+
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
+
+function getGoogleDrivePreview(link){
+
+if(!link)return "";
+
+link=link.trim();
+
+if(link.includes("/preview"))return link;
+
+let match=link.match(/\/file\/d\/([^/]+)/);
+
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
 }
-});
 
-const grid=document.getElementById("episodeGrid");
+match=link.match(/[?&]id=([^&]+)/);
+
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
+}
+
+return "";
+}
+
+/* =====================================
+   CREATE SEASONS AND EPISODES
+===================================== */
+
+const seasonList=document.getElementById("seasonList");
 const search=document.getElementById("search");
-const seasonSelect=document.getElementById("season");
+const seasonFilter=document.getElementById("seasonFilter");
 
-function render(){
-const term=search.value.toLowerCase();
-const selected=seasonSelect.value;
-const results=episodes.filter(ep=>{
-const matchSeason=selected==="all"||String(ep.season)===selected;
-const matchText=(ep.title+" "+ep.arc+" "+ep.description+" "+ep.number).toLowerCase().includes(term);
-return matchSeason&&matchText;
-});
+function renderSeasons(){
 
-grid.innerHTML="";
-if(!results.length){
-grid.innerHTML="<p>No episodes found.</p>";
+seasonList.innerHTML="";
+
+const term=search.value.toLowerCase().trim();
+const selected=seasonFilter.value;
+
+seasons.forEach((season,index)=>{
+
+const seasonNumber=index+1;
+
+if(selected!=="all" && selected!==String(seasonNumber)){
 return;
 }
 
-results.forEach(ep=>{
-const card=document.createElement("div");
-card.className="episode";
-card.innerHTML=`
-<div class="ep-no">SEASON ${ep.season} • EPISODE ${ep.number}</div>
-<h3>${ep.title}</h3>
-<p>${ep.arc} Arc</p>
-<button type="button">▶ WATCH NOW</button>`;
-card.querySelector("button").addEventListener("click",()=>play(ep));
-grid.appendChild(card);
+const seasonCard=document.createElement("div");
+seasonCard.className="season";
+
+const head=document.createElement("button");
+head.className="season-head";
+
+head.innerHTML=`
+<span>Season ${seasonNumber} - ${season.name} (${season.count} Episodes)</span>
+<span>＋</span>
+`;
+
+const episodeBox=document.createElement("div");
+episodeBox.className="episodes";
+
+head.addEventListener("click",()=>{
+
+const isOpen=episodeBox.classList.toggle("show");
+
+head.querySelector("span:last-child").textContent=
+isOpen ? "−" : "＋";
+
 });
+
+for(let i=1;i<=season.count;i++){
+
+const episodeTitle="Episode "+i;
+
+const matches=
+(episodeTitle+" "+season.name+" season "+seasonNumber)
+.toLowerCase().includes(term);
+
+if(!matches)continue;
+
+const episode=document.createElement("div");
+episode.className="episode";
+
+const image=document.createElement("img");
+image.src=episodeImages[(i+seasonNumber-2)%episodeImages.length];
+image.alt="Demon Slayer Season "+seasonNumber+" Episode "+i;
+image.loading="lazy";
+image.onerror=function(){
+this.src="https://www.shonenjump.com/j/img/_news/190107kimetsu_1.jpg";
+};
+
+const content=document.createElement("div");
+content.className="ep-content";
+
+const number=document.createElement("div");
+number.className="ep-no";
+number.textContent="SEASON "+seasonNumber+" • EPISODE "+i;
+
+const title=document.createElement("h3");
+title.textContent=episodeTitle;
+
+const description=document.createElement("p");
+description.textContent=
+"Demon Slayer - "+season.name+" Arc, Episode "+i;
+
+const button=document.createElement("button");
+button.type="button";
+button.textContent="▶ WATCH NOW";
+
+button.addEventListener("click",()=>{
+playEpisode(seasonNumber,i,season.name);
+});
+
+content.append(number,title,description,button);
+episode.append(image,content);
+episodeBox.appendChild(episode);
+
 }
 
-function play(ep){
-const player=document.getElementById("videoPlayer");
-document.getElementById("playerTitle").textContent=
-`DEMON SLAYER — Season ${ep.season} Episode ${ep.number}`;
-player.src=`videos/demon-slayer/season-${ep.season}/episode-${ep.number}.mp4`;
-player.load();
-document.getElementById("watch").scrollIntoView({behavior:"smooth"});
-player.play().catch(()=>{});
+if(episodeBox.children.length===0)return;
+
+if(term || selected!=="all"){
+episodeBox.classList.add("show");
+head.querySelector("span:last-child").textContent="−";
 }
 
-search.addEventListener("input",render);
-seasonSelect.addEventListener("change",render);
-render();
+seasonCard.append(head,episodeBox);
+seasonList.appendChild(seasonCard);
+
+});
+
+if(!seasonList.children.length){
+seasonList.innerHTML="<p style='color:#aaa'>No episodes found.</p>";
+}
+
+}
+
+/* =====================================
+   PLAY SELECTED EPISODE
+===================================== */
+
+function playEpisode(season,episode,arcName){
+
+const video=document.getElementById("videoPlayer");
+const drivePlayer=document.getElementById("drivePlayer");
+const title=document.getElementById("playerTitle");
+const note=document.getElementById("playerNote");
+
+title.textContent=
+"DEMON SLAYER — Season "+season+" Episode "+episode;
+
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+drivePlayer.src="";
+
+const link=driveLinks[season+"-"+episode] || "";
+const previewUrl=getGoogleDrivePreview(link);
+
+if(previewUrl){
+
+video.style.display="none";
+drivePlayer.style.display="block";
+drivePlayer.src=previewUrl;
+
+note.textContent=
+"Playing Google Drive video. Check sharing permission: Anyone with the link - Viewer.";
+
+}else{
+
+drivePlayer.style.display="none";
+video.style.display="block";
+
+const path=
+"videos/demon-slayer/season-"+season+
+"/episode-"+episode+".mp4";
+
+video.src=path;
+video.load();
+
+note.textContent=
+"Trying local MP4: "+path;
+
+video.play().catch(()=>{
+note.textContent=
+"Video not found. Add the Google Drive link in driveLinks or upload the MP4 file to: "+path;
+});
+
+}
+
+document.getElementById("watch").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+/* =====================================
+   SEARCH AND SEASON FILTER
+===================================== */
+
+search.addEventListener("input",renderSeasons);
+seasonFilter.addEventListener("change",renderSeasons);
+
+renderSeasons();
+
 </script>
 </body>
 </html>

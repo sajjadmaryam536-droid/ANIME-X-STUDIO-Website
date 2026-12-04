@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,54 +8,211 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#0b111c;border-bottom:1px solid #318bff55}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#56aaff}
-.home{border:1px solid #56aaff;padding:10px 17px;border-radius:25px}
-.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 45%,#1261a655,transparent 36%),linear-gradient(110deg,#070b12,#0b1b32)}
-.hero:after{content:"影";position:absolute;right:12%;font-size:370px;color:#58aaff18}
+
+:root{
+ --blue:#56aaff;
+ --panel:#101a29;
+ --border:#234c77;
+}
+
+header{
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#0b111c;
+ border-bottom:1px solid #318bff55;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--blue)}
+.home{border:1px solid var(--blue);padding:10px 17px;border-radius:25px}
+
+.hero{
+ min-height:590px;
+ padding:80px 8%;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,#050912 5%,#07101ee8 48%,#07101e55),
+ url("https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg") center/cover no-repeat;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#070b12,transparent 35%);
+ pointer-events:none;
+}
 .content{position:relative;z-index:2;max-width:650px}
-.tag{color:#83c6ff;border:1px solid #56aaff;padding:9px 15px;border-radius:25px;font-size:12px;letter-spacing:3px}
-h1{font-size:clamp(60px,10vw,110px);line-height:.9;margin:27px 0;text-shadow:0 0 30px #168fff66}
-h1 span{color:#56aaff}
+.tag{
+ color:#83c6ff;
+ border:1px solid var(--blue);
+ padding:9px 15px;
+ border-radius:25px;
+ font-size:12px;
+ letter-spacing:3px;
+ display:inline-block;
+}
+h1{
+ font-size:clamp(60px,10vw,110px);
+ line-height:.9;
+ margin:27px 0;
+ text-shadow:0 0 30px #168fff66;
+}
+h1 span{color:var(--blue)}
 .hero p,.sub{color:#b4c6dc;line-height:1.8;margin:20px 0}
-.btn{display:inline-block;padding:14px 22px;background:#1685e9;color:white;border-radius:5px;font-weight:bold;margin:8px 8px 0 0}
-.outline{background:transparent;border:1px solid #56aaff}
+.btn{
+ display:inline-block;
+ padding:14px 22px;
+ background:#1685e9;
+ color:white;
+ border-radius:5px;
+ font-weight:bold;
+ margin:8px 8px 0 0;
+}
+.outline{background:transparent;border:1px solid var(--blue)}
+
 section{padding:60px 8%}
 h2{font-size:30px;margin-bottom:12px}
-h2 span{color:#56aaff}
-.story,.card,.episode,.player{background:#101a29;border:1px solid #234c77;border-radius:10px;padding:23px}
+h2 span{color:var(--blue)}
+
+.story,.card,.episode,.player{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:23px;
+}
 .story{color:#c0d0e2;line-height:1.9}
-.info,.characters,.episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+
+.info,.characters,.episodes{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin-top:22px;
+}
 .card small{display:block;color:#92a8c2;margin-bottom:9px}
 .card strong{color:#81c3ff}
-.characters .card p{font-size:13px;color:#b4c6dc;line-height:1.6;margin-top:9px}
+
+.characters .card{padding:0;overflow:hidden}
+.character-img{
+ width:100%;
+ height:270px;
+ object-fit:contain;
+ object-position:center bottom;
+ background:linear-gradient(145deg,#142b48,#080e18);
+ display:block;
+}
+.character-info{padding:20px}
+.character-info h3{color:#8bcaff}
+.character-info p{
+ font-size:13px;
+ color:#b4c6dc;
+ line-height:1.7;
+ margin-top:9px;
+}
+
 .dark{background:#0b111c}
-.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
-input,select{padding:13px;background:#111e30;border:1px solid #32649b;color:white;border-radius:5px}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:17px;
+ margin-top:22px;
+}
+.gallery img{
+ width:100%;
+ height:280px;
+ object-fit:cover;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:#101a29;
+}
+
+.controls{
+ display:flex;
+ gap:12px;
+ margin:22px 0;
+ flex-wrap:wrap;
+}
+input,select{
+ padding:13px;
+ background:#111e30;
+ border:1px solid #32649b;
+ color:white;
+ border-radius:5px;
+}
 input{flex:1;min-width:190px}
-.episode{padding:18px}
+
+.episode{padding:0;overflow:hidden}
+.episode img{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ display:block;
+ background:#09111e;
+}
+.episode-info{padding:18px}
 .episode small{color:#69b7ff}
 .episode h3{margin:12px 0}
 .episode p{color:#b4c6dc;font-size:13px;line-height:1.6}
-button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;background:#1685e9;color:white;font-weight:bold;cursor:pointer}
+
+button{
+ margin-top:15px;
+ padding:12px;
+ width:100%;
+ border:0;
+ border-radius:5px;
+ background:#1685e9;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
 button:hover{background:#55b1ff}
+
 .player h3{color:#69b7ff;margin-bottom:15px}
-video{width:100%;background:#000;border-radius:6px}
-iframe{width:100%;height:500px;border:0;border-radius:6px;background:#000}
+video{
+ width:100%;
+ background:#000;
+ border-radius:6px;
+}
+iframe{
+ width:100%;
+ height:500px;
+ border:0;
+ border-radius:6px;
+ background:#000;
+}
 .note{color:#92a8c2;font-size:13px;line-height:1.6;margin-top:12px}
-footer{text-align:center;background:#04070c;padding:27px;color:#8396aa;font-size:13px}
-footer strong{color:#56aaff}
+
+footer{
+ text-align:center;
+ background:#04070c;
+ padding:27px;
+ color:#8396aa;
+ font-size:13px;
+}
+footer strong{color:var(--blue)}
+
 @media(max-width:700px){
-section{padding:45px 6%}
-.hero{padding:70px 6%}
-.hero:after{right:-50px}
-.info,.characters,.episodes{grid-template-columns:1fr 1fr}
-iframe{height:300px}
+ section{padding:45px 6%}
+ .hero{padding:70px 6%;background-position:60% center}
+ .info,.characters,.episodes{grid-template-columns:1fr 1fr}
+ iframe{height:300px}
+ .gallery img{height:190px}
+ .character-img{height:230px}
 }
 @media(max-width:450px){
-.info,.characters,.episodes{grid-template-columns:1fr}
+ .info,.characters,.episodes{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr}
+ .gallery img{height:230px}
+ .logo{font-size:17px}
 }
 </style>
 </head>
@@ -67,48 +224,170 @@ iframe{height:300px}
 <a class="home" href="index.html">⌂ Home</a>
 </header>
 
+<!-- HERO -->
+
 <div class="hero">
 <div class="content">
 <div class="tag">ACTION • SUPERNATURAL • NINJA</div>
+
 <h1>BLACK<br><span>TORCH</span></h1>
-<p>A young man with a special ability to communicate with animals encounters a mysterious black cat. An extraordinary supernatural journey begins as hidden powers and dangerous spirits enter his life.</p>
+
+<p>
+Jiro Azuma is a young ninja descendant who can communicate
+with animals. His life changes after meeting Rago, a mysterious
+black cat who hides an extraordinary supernatural power.
+Together they enter a dangerous world of ninjas and Mononoke.
+</p>
+
 <a class="btn" href="#episodes">▶ Explore Episodes</a>
 <a class="btn outline" href="#details">View Details</a>
 </div>
 </div>
+
+<!-- DETAILS -->
 
 <section id="details">
 <h2>About <span>Black Torch</span></h2>
 <p class="sub">A supernatural action story filled with ninja powers and mysterious spirits.</p>
 
 <div class="story">
-Jiro Azuma has an unusual connection with animals and comes from a family with a ninja heritage. His encounter with a mysterious black cat named Rago draws him into a hidden world of supernatural beings and dangerous battles.
+Jiro Azuma comes from a family with a long ninja heritage.
+He has the unusual ability to communicate with animals.
+One day, he encounters a mysterious black cat named Rago.
+But Rago is no ordinary cat — he is a legendary Mononoke
+known as the Black Star of Doom.
+
+Their meeting pulls Jiro into a hidden battle against powerful
+supernatural beings and brings him into the secret organization
+known as BLACK TORCH.
 </div>
 
 <div class="info">
-<div class="card"><small>GENRE</small><strong>Action / Supernatural</strong></div>
-<div class="card"><small>MAIN CHARACTER</small><strong>Jiro Azuma</strong></div>
-<div class="card"><small>KEY COMPANION</small><strong>Rago</strong></div>
+<div class="card">
+<small>GENRE</small>
+<strong>Action / Supernatural</strong>
+</div>
+
+<div class="card">
+<small>MAIN CHARACTER</small>
+<strong>Jiro Azuma</strong>
+</div>
+
+<div class="card">
+<small>KEY COMPANION</small>
+<strong>Rago</strong>
+</div>
+
+<div class="card">
+<small>ORIGINAL CREATOR</small>
+<strong>Tsuyoshi Takaki</strong>
+</div>
+
+<div class="card">
+<small>ANIMATION STUDIO</small>
+<strong>100studio</strong>
+</div>
+
+<div class="card">
+<small>EPISODES</small>
+<strong>12 Episodes</strong>
+</div>
 </div>
 </section>
+
+<!-- CHARACTERS -->
 
 <section class="dark">
 <h2>Main <span>Characters</span></h2>
-<p class="sub">Discover the people and spirits of Black Torch.</p>
+<p class="sub">Meet the main characters of BLACK TORCH.</p>
 
 <div class="characters">
-<div class="card"><h3>🐈‍⬛ Jiro Azuma</h3><p>A young man with a remarkable ability to communicate with animals.</p></div>
-<div class="card"><h3>🌑 Rago</h3><p>A mysterious black cat with a powerful supernatural identity.</p></div>
-<div class="card"><h3>⚔️ Ninja Legacy</h3><p>A hidden family heritage connected to combat and special abilities.</p></div>
+
+<div class="card">
+<img
+class="character-img"
+src="https://de7i3bh7bgh0d.cloudfront.net/2026/03/16/18/11/42/b3ed5da4-cc2d-4269-9615-79fcaf97d0d3/Jiro%20V3.png"
+alt="Jiro Azuma"
+onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg'">
+
+<div class="character-info">
+<h3>Jiro Azuma</h3>
+<p>
+A young ninja descendant who can communicate with animals.
+He becomes involved in the supernatural world after meeting Rago.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img
+class="character-img"
+src="https://ami.animecharactersdatabase.com/uploads/chars/67712-1942033649.png"
+alt="Rago"
+onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg'">
+
+<div class="character-info">
+<h3>Rago</h3>
+<p>
+A mysterious black cat who is actually a legendary Mononoke.
+His enormous power makes him a target of dangerous spirits.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img
+class="character-img"
+src="https://prcdn.freetls.fastly.net/release_image/14827/8775/14827-8775-3dc6858bc04275401b0b3ffebc717e03-1358x1920.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&quality=85%2C75&width=536"
+alt="Ichika Kishimojin"
+onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg'">
+
+<div class="character-info">
+<h3>Ichika Kishimojin</h3>
+<p>
+A skilled member of the BLACK TORCH team who joins the fight
+against dangerous Mononoke.
+</p>
+</div>
+</div>
+
 </div>
 </section>
 
-<section id="episodes">
+<!-- IMAGE GALLERY -->
+
+<section>
+<h2>Anime <span>Gallery</span></h2>
+<p class="sub">Official BLACK TORCH promotional artwork.</p>
+
+<div class="gallery">
+<img
+src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg"
+alt="Black Torch official visual">
+
+<img
+src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg"
+alt="Black Torch character visual">
+
+<img
+src="https://img2.animatetimes.com/2026/06/0885659ea7a54581ed6c8dbfcf6295ce6a2235d4b49376_31411855_b2edd4d150b597ba9f019841c14ab84d0a3c1963.jpg"
+alt="Black Torch anime key visual">
+
+<img
+src="https://prcdn.freetls.fastly.net/release_image/14827/9424/14827-9424-9ed240bb7eab6ca7308c476429ec45ac-1280x901.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950"
+alt="Black Torch team visual">
+</div>
+</section>
+
+<!-- EPISODES -->
+
+<section class="dark" id="episodes">
 <h2>Episode <span>Library</span></h2>
 <p class="sub">Select an episode to watch.</p>
 
 <div class="controls">
 <input id="search" placeholder="Search episode...">
+
 <select id="season">
 <option value="all">All Seasons</option>
 <option value="1">Season 1</option>
@@ -117,6 +396,8 @@ Jiro Azuma has an unusual connection with animals and comes from a family with a
 
 <div class="episodes" id="grid"></div>
 </section>
+
+<!-- VIDEO PLAYER -->
 
 <section id="watch">
 <h2>Watch <span>Now</span></h2>
@@ -127,7 +408,8 @@ Jiro Azuma has an unusual connection with animals and comes from a family with a
 
 <video id="video" controls playsinline style="display:none"></video>
 
-<iframe id="drivePlayer"
+<iframe
+id="drivePlayer"
 style="display:none"
 allow="autoplay; fullscreen"
 allowfullscreen>
@@ -149,34 +431,39 @@ Select an episode to start watching.
    BLACK TORCH EPISODE VIDEO LINKS
 ================================== */
 
-/*
-Paste your Google Drive share links
-inside driveLink below.
-
-Example:
-https://drive.google.com/file/d/FILE_ID/view?usp=sharing
-
-Keep blank until you add your real links.
-*/
-
 const episodes = [
+
 {
-number:1,
-title:"Episode 1",
-season:1,
-driveLink:"https://drive.google.com/file/d/1K1ZiAX9veN9TOn_NvInvmVIuhbXZRk5Q/view?usp=drive_link"
+ number:1,
+ title:"Episode 1",
+ season:1,
+ driveLink:"https://drive.google.com/file/d/1K1ZiAX9veN9TOn_NvInvmVIuhbXZRk5Q/view?usp=drive_link"
 },
-{number:2,title:"Episode 2",season:1,driveLink:""},
-{number:3,title:"Episode 3",season:1,driveLink:""},
-{number:4,title:"Episode 4",season:1,driveLink:""},
-{number:5,title:"Episode 5",season:1,driveLink:""},
-{number:6,title:"Episode 6",season:1,driveLink:""},
-{number:7,title:"Episode 7",season:1,driveLink:""},
-{number:8,title:"Episode 8",season:1,driveLink:""},
-{number:9,title:"Episode 9",season:1,driveLink:""},
-{number:10,title:"Episode 10",season:1,driveLink:""},
-{number:11,title:"Episode 11",season:1,driveLink:""},
-{number:12,title:"Episode 12",season:1,driveLink:""}
+
+{number:2,title:"Episode 2",season:1,driveLink:"PASTE_EPISODE_2_GOOGLE_DRIVE_LINK"},
+{number:3,title:"Episode 3",season:1,driveLink:"PASTE_EPISODE_3_GOOGLE_DRIVE_LINK"},
+{number:4,title:"Episode 4",season:1,driveLink:"PASTE_EPISODE_4_GOOGLE_DRIVE_LINK"},
+{number:5,title:"Episode 5",season:1,driveLink:"PASTE_EPISODE_5_GOOGLE_DRIVE_LINK"},
+{number:6,title:"Episode 6",season:1,driveLink:"PASTE_EPISODE_6_GOOGLE_DRIVE_LINK"},
+{number:7,title:"Episode 7",season:1,driveLink:"PASTE_EPISODE_7_GOOGLE_DRIVE_LINK"},
+{number:8,title:"Episode 8",season:1,driveLink:"PASTE_EPISODE_8_GOOGLE_DRIVE_LINK"},
+{number:9,title:"Episode 9",season:1,driveLink:"PASTE_EPISODE_9_GOOGLE_DRIVE_LINK"},
+{number:10,title:"Episode 10",season:1,driveLink:"PASTE_EPISODE_10_GOOGLE_DRIVE_LINK"},
+{number:11,title:"Episode 11",season:1,driveLink:"PASTE_EPISODE_11_GOOGLE_DRIVE_LINK"},
+{number:12,title:"Episode 12",season:1,driveLink:"PASTE_EPISODE_12_GOOGLE_DRIVE_LINK"}
+
+];
+
+
+/* ==================================
+   PROMOTIONAL IMAGES
+================================== */
+
+const episodeImages = [
+ "https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg",
+ "https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg",
+ "https://img2.animatetimes.com/2026/06/0885659ea7a54581ed6c8dbfcf6295ce6a2235d4b49376_31411855_b2edd4d150b597ba9f019841c14ab84d0a3c1963.jpg",
+ "https://de7i3bh7bgh0d.cloudfront.net/2026/03/16/18/11/42/b3ed5da4-cc2d-4269-9615-79fcaf97d0d3/Jiro%20V3.png"
 ];
 
 
@@ -186,15 +473,17 @@ driveLink:"https://drive.google.com/file/d/1K1ZiAX9veN9TOn_NvInvmVIuhbXZRk5Q/vie
 
 function getGoogleDrivePreview(link){
 
-if(!link) return "";
+ if(!link) return "";
 
-const match = link.match(/\/file\/d\/([^/]+)/);
+ if(link.includes("PASTE_EPISODE")) return "";
 
-if(match && match[1]){
-return "https://drive.google.com/file/d/"+match[1]+"/preview";
-}
+ const match = link.match(/\/file\/d\/([^/]+)/);
 
-return "";
+ if(match && match[1]){
+  return "https://drive.google.com/file/d/"+match[1]+"/preview";
+ }
+
+ return "";
 }
 
 
@@ -206,48 +495,52 @@ const grid=document.getElementById("grid");
 
 function render(){
 
-const q=document.getElementById("search").value.toLowerCase();
-const selectedSeason=document.getElementById("season").value;
+ const q=document.getElementById("search").value.toLowerCase();
+ const selectedSeason=document.getElementById("season").value;
 
-grid.innerHTML="";
+ grid.innerHTML="";
 
-const found=episodes.filter(e=>{
+ const found=episodes.filter(e=>{
 
-const matchesSearch =
-e.title.toLowerCase().includes(q) ||
-String(e.number).includes(q);
+  const matchesSearch =
+   e.title.toLowerCase().includes(q) ||
+   String(e.number).includes(q);
 
-const matchesSeason =
-selectedSeason==="all" ||
-String(e.season)===selectedSeason;
+  const matchesSeason =
+   selectedSeason==="all" ||
+   String(e.season)===selectedSeason;
 
-return matchesSearch && matchesSeason;
+  return matchesSearch && matchesSeason;
 
-});
+ });
 
-if(!found.length){
-grid.innerHTML="<p>No episodes found.</p>";
-return;
-}
+ if(!found.length){
+  grid.innerHTML="<p>No episodes found.</p>";
+  return;
+ }
 
-found.forEach(e=>{
+ found.forEach(e=>{
 
-const d=document.createElement("div");
+  const d=document.createElement("div");
+  d.className="episode";
 
-d.className="episode";
+  const image=episodeImages[(e.number-1)%episodeImages.length];
 
-d.innerHTML=`
-<small>SEASON ${e.season} • EPISODE ${e.number}</small>
-<h3>${e.title}</h3>
-<p>Black Torch episode.</p>
-<button type="button">▶ WATCH NOW</button>
-`;
+  d.innerHTML=`
+   <img src="${image}" alt="BLACK TORCH promotional artwork">
+   <div class="episode-info">
+    <small>SEASON ${e.season} • EPISODE ${e.number}</small>
+    <h3>${e.title}</h3>
+    <p>BLACK TORCH — Season ${e.season}</p>
+    <button type="button">▶ WATCH NOW</button>
+   </div>
+  `;
 
-d.querySelector("button").onclick=()=>play(e);
+  d.querySelector("button").onclick=()=>play(e);
 
-grid.appendChild(d);
+  grid.appendChild(d);
 
-});
+ });
 
 }
 
@@ -258,53 +551,55 @@ grid.appendChild(d);
 
 function play(e){
 
-const video=document.getElementById("video");
-const drivePlayer=document.getElementById("drivePlayer");
-const title=document.getElementById("playerTitle");
-const note=document.getElementById("playerNote");
+ const video=document.getElementById("video");
+ const drivePlayer=document.getElementById("drivePlayer");
+ const title=document.getElementById("playerTitle");
+ const note=document.getElementById("playerNote");
 
-title.textContent="BLACK TORCH — "+e.title;
+ title.textContent="BLACK TORCH — "+e.title;
 
-const previewUrl=getGoogleDrivePreview(e.driveLink);
+ const previewUrl=getGoogleDrivePreview(e.driveLink);
 
-/* Stop previous video */
+ /* Stop previous video */
 
-video.pause();
-video.removeAttribute("src");
-video.load();
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
 
-drivePlayer.src="";
+ drivePlayer.src="";
 
-if(previewUrl){
+ if(previewUrl){
 
-/* Google Drive video */
+  /* Google Drive video */
 
-video.style.display="none";
-drivePlayer.style.display="block";
-drivePlayer.src=previewUrl;
+  video.style.display="none";
+  drivePlayer.style.display="block";
+  drivePlayer.src=previewUrl;
 
-note.textContent="Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link – Viewer.";
+  note.textContent=
+   "Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link – Viewer.";
 
-}else{
+ }else{
 
-/* Local MP4 fallback */
+  /* Local MP4 fallback */
 
-drivePlayer.style.display="none";
-video.style.display="block";
+  drivePlayer.style.display="none";
+  video.style.display="block";
 
-video.src=`videos/black-torch/season-${e.season}/episode-${e.number}.mp4`;
+  video.src=`videos/black-torch/season-${e.season}/episode-${e.number}.mp4`;
 
-video.load();
+  video.load();
 
-note.textContent="Google Drive link not added. Trying the local MP4 video.";
+  note.textContent=
+   "Google Drive link not added. Trying the local MP4 video.";
 
-video.play().catch(()=>{});
+  video.play().catch(()=>{});
 
-}
+ }
 
-document.getElementById("watch").scrollIntoView({
-behavior:"smooth"
-});
+ document.getElementById("watch").scrollIntoView({
+  behavior:"smooth"
+ });
 
 }
 
@@ -322,4 +617,3 @@ render();
 
 </body>
 </html>
-```

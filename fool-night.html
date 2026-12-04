@@ -16,6 +16,7 @@
   --text:#e9f5ed;
   --muted:#91a69a;
 }
+html{scroll-behavior:smooth}
 body{
   background:var(--bg);
   color:var(--text);
@@ -31,8 +32,9 @@ header{
   justify-content:space-between;
   background:#080d0df2;
   border-bottom:1px solid #a5f5b522;
-  position:relative;
-  z-index:5;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 .logo{
   font-size:24px;
@@ -50,16 +52,18 @@ header{
   transition:.3s;
 }
 .home:hover{background:var(--green);color:#06100b}
+
 .hero{
-  min-height:570px;
+  min-height:590px;
   padding:80px 8%;
   display:flex;
   align-items:center;
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at 78% 48%,#174d3a88,transparent 38%),
-    linear-gradient(110deg,#080d0d 35%,#10241c 100%);
+    linear-gradient(90deg,#080d0d 5%,#080d0de8 45%,#080d0d55),
+    url("https://img.youtube.com/vi/HOVddIVHYQo/maxresdefault.jpg")
+    center/cover no-repeat;
 }
 .hero:before{
   content:"";
@@ -109,45 +113,12 @@ header{
 }
 .btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #a5f5b566}
 .btn-outline{background:transparent;color:var(--green)}
-.hero-art{
-  position:absolute;
-  right:9%;
-  width:310px;height:390px;
-  border:1px solid #a5f5b544;
-  background:
-    radial-gradient(circle at 50% 35%,#b2ffc044,transparent 30%),
-    linear-gradient(145deg,#244d3b,#091310 70%);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:hidden;
-  transform:rotate(3deg);
-  box-shadow:0 20px 80px #000;
-}
-.hero-art:before,.hero-art:after{
-  content:"";
-  position:absolute;
-  width:170px;height:330px;
-  border:2px solid #a5f5b566;
-  border-radius:100% 0 100% 0;
-  transform:rotate(35deg);
-}
-.hero-art:after{transform:rotate(-35deg);width:110px}
-.art-title{
-  position:relative;z-index:2;
-  font-size:43px;font-weight:900;
-  text-align:center;letter-spacing:4px;
-  color:#eaffed;
-  text-shadow:0 0 20px #a5f5b5;
-}
-.art-title small{display:block;font-size:12px;letter-spacing:7px;color:var(--green)}
+
 section{padding:65px 8%}
-.section-title{
-  font-size:30px;
-  margin-bottom:12px;
-}
+.section-title{font-size:30px;margin-bottom:12px}
 .section-title span{color:var(--green)}
 .subtitle{color:var(--muted);line-height:1.7;margin-bottom:28px}
+
 .story-box{
   background:linear-gradient(135deg,#12221a,#0b1210);
   border:1px solid #a5f5b522;
@@ -170,6 +141,66 @@ section{padding:65px 8%}
 }
 .info-card small{color:var(--muted);display:block;margin-bottom:9px}
 .info-card strong{color:var(--green)}
+
+.characters{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.character{
+  background:linear-gradient(145deg,#14241b,#0c1310);
+  border:1px solid #a5f5b533;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}
+.character:hover{
+  transform:translateY(-5px);
+  border-color:var(--green);
+  box-shadow:0 10px 30px #0008;
+}
+.character img{
+  width:100%;
+  height:370px;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  background:#101a16;
+  padding:10px;
+}
+.character-info{padding:22px}
+.character h3{color:var(--green);margin-bottom:10px}
+.character p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.world-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.world-card{
+  position:relative;
+  min-height:220px;
+  border:1px solid #a5f5b533;
+  border-radius:10px;
+  overflow:hidden;
+  background:#101a16;
+}
+.world-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  opacity:.65;
+}
+.world-card div{
+  position:absolute;
+  inset:auto 0 0;
+  padding:22px;
+  background:linear-gradient(transparent,#07100df5);
+}
+.world-card h3{color:var(--green);margin-bottom:7px}
+.world-card p{color:#d0ded3;font-size:13px;line-height:1.6}
+
 .episodes-section{background:#0b1210}
 .controls{
   display:flex;
@@ -187,31 +218,61 @@ section{padding:65px 8%}
   min-width:190px;
 }
 .controls input{flex:1}
-.episode-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
+
+.season{
+  background:linear-gradient(145deg,#15241c,#0c1310);
+  border:1px solid #a5f5b533;
+  border-radius:10px;
+  margin:15px 0;
+  overflow:hidden;
 }
+.season-head{
+  width:100%;
+  padding:19px;
+  background:linear-gradient(90deg,#183a2b,#101a16);
+  color:var(--green);
+  border:0;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  text-align:left;
+}
+.episodes{display:none;padding:15px}
+.episodes.show{display:block}
+
 .episode{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:18px;
+  align-items:center;
   background:linear-gradient(145deg,#15241c,#0c1310);
   border:1px solid #a5f5b522;
-  border-radius:10px;
-  padding:20px;
+  border-left:3px solid var(--green);
+  border-radius:9px;
+  padding:15px;
+  margin:12px 0;
   transition:.3s;
 }
 .episode:hover{
-  transform:translateY(-5px);
   border-color:var(--green);
   box-shadow:0 10px 30px #0008;
 }
-.ep-number{color:var(--green);font-size:12px;letter-spacing:2px}
-.episode h3{margin:12px 0 8px}
-.episode p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}
-.episode button{
-  margin-top:17px;
+.episode img{
   width:100%;
+  height:115px;
+  object-fit:cover;
+  border-radius:6px;
+  background:#101a16;
+}
+.ep-number{color:var(--green);font-size:12px;letter-spacing:2px}
+.episode h3{margin:10px 0}
+.episode p{color:var(--muted);font-size:13px;line-height:1.6}
+.episode button{
+  margin-top:13px;
+  padding:12px 18px;
   border:0;
-  padding:12px;
   border-radius:5px;
   background:var(--green);
   color:#07120b;
@@ -219,6 +280,7 @@ section{padding:65px 8%}
   cursor:pointer;
 }
 .episode button:hover{background:white}
+
 .player-section{background:#080d0d}
 .player-box{
   background:#101a16;
@@ -233,22 +295,19 @@ video{
   background:#000;
   border-radius:7px;
 }
-.player-note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
-.characters{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+#drivePlayer{
+  width:100%;
+  height:520px;
+  background:#000;
+  border:0;
+  border-radius:7px;
 }
-.character{
-  min-height:180px;
-  padding:25px;
-  background:linear-gradient(145deg,#14241b,#0c1310);
-  border:1px solid #a5f5b522;
-  border-radius:10px;
+.player-note{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.6;
 }
-.character .symbol{font-size:30px;color:var(--green);margin-bottom:15px}
-.character h3{margin-bottom:10px}
-.character p{color:var(--muted);font-size:13px;line-height:1.7}
 footer{
   text-align:center;
   padding:28px 15px;
@@ -258,21 +317,25 @@ footer{
   font-size:13px;
 }
 footer strong{color:var(--green)}
+
 @media(max-width:900px){
-  .hero-art{right:4%;width:230px;height:300px;opacity:.45}
   .info-grid{grid-template-columns:repeat(2,1fr)}
-  .episode-grid{grid-template-columns:repeat(2,1fr)}
+  .character img{height:300px}
 }
 @media(max-width:600px){
   header{padding:0 5%}
   .logo{font-size:19px}
-  .hero{padding:70px 6%;min-height:520px}
-  .hero-art{right:-65px;opacity:.2}
+  .hero{padding:70px 6%;min-height:520px;background-position:60% center}
   .hero h1{letter-spacing:-3px}
   section{padding:48px 6%}
-  .episode-grid,.characters{grid-template-columns:1fr}
+  .characters{grid-template-columns:1fr}
+  .character img{height:330px}
+  .world-grid{grid-template-columns:1fr}
   .info-grid{grid-template-columns:1fr 1fr}
   .info-card{padding:15px}
+  #drivePlayer{height:300px}
+  .episode{grid-template-columns:1fr}
+  .episode img{height:190px}
 }
 </style>
 </head>
@@ -290,32 +353,35 @@ footer strong{color:var(--green)}
     <div class="tag">DARK SCI-FI • DYSTOPIAN WORLD</div>
     <h1>FOOL<br><span>NIGHT</span></h1>
     <p>
-      A dark and mysterious world where nature has disappeared
-      and humanity faces an uncertain future. Explore the story
-      of survival, sacrifice and a world waiting to bloom again.
+      In a distant future where the sun has disappeared and
+      plants have withered away, humanity depends on a mysterious
+      technology called Transfloration. Follow Toshiro Kamiya
+      through a world where survival comes at a terrible cost.
     </p>
     <div class="hero-buttons">
       <a href="#episodes" class="btn">▶ Explore Episodes</a>
       <a href="#story" class="btn btn-outline">View Details</a>
     </div>
   </div>
-
-  <div class="hero-art">
-    <div class="art-title">FOOL<br>NIGHT<small>THE LAST BLOOM</small></div>
-  </div>
 </div>
 
 <!-- STORY -->
 <section id="story">
   <h2 class="section-title">About <span>Fool Night</span></h2>
-  <p class="subtitle">Enter a world where humanity is fighting against extinction.</p>
+  <p class="subtitle">A dark science-fiction story about survival, sacrifice and humanity.</p>
 
   <div class="story-box">
-    In a dark future where the Earth has lost its ability to support
-    ordinary plant life, humanity struggles to survive. A mysterious
-    transformation offers a possible way forward, but it comes with
-    a terrible cost. This page is a fan-made viewing layout inspired
-    by the Fool Night story.
+    For a century, thick clouds have blocked sunlight, leaving Earth
+    trapped in constant winter and darkness. Most plants have died,
+    and humanity faces a serious oxygen shortage.
+
+    To survive, people developed Transfloration — a technology that
+    transforms humans near the end of their lives into plants called
+    Spiriflora.
+
+    Toshiro Kamiya is a young man struggling with poverty and family
+    responsibilities. After undergoing Transfloration, he discovers
+    that he can hear the voices of Spiriflora.
   </div>
 
   <div class="info-grid">
@@ -324,60 +390,117 @@ footer strong{color:var(--green)}
       <strong>Drama / Sci-Fi</strong>
     </div>
     <div class="info-card">
-      <small>THEME</small>
-      <strong>Dystopian Future</strong>
-    </div>
-    <div class="info-card">
       <small>MAIN CHARACTER</small>
-      <strong>Toshiro</strong>
+      <strong>Toshiro Kamiya</strong>
     </div>
     <div class="info-card">
-      <small>PAGE STATUS</small>
-      <strong>Fan-made Demo</strong>
+      <small>ANIMATION STUDIO</small>
+      <strong>SUNRISE × SHAFT</strong>
+    </div>
+    <div class="info-card">
+      <small>STREAMING</small>
+      <strong>Netflix</strong>
     </div>
   </div>
 </section>
 
 <!-- CHARACTERS -->
-<section>
-  <h2 class="section-title">World <span>Details</span></h2>
-  <p class="subtitle">A glimpse into the strange world of Fool Night.</p>
+<section id="characters">
+  <h2 class="section-title">Main <span>Characters</span></h2>
+  <p class="subtitle">Official character artwork from the Fool Night anime website.</p>
 
   <div class="characters">
+
     <div class="character">
-      <div class="symbol">✿</div>
-      <h3>Transfloration</h3>
-      <p>A mysterious transformation connected to the survival of humanity.</p>
+      <img
+        src="https://www.foolnight.com/assets/webp/sp/home/img_character_toshiro.webp"
+        alt="Toshiro Kamiya official Fool Night character artwork"
+        loading="lazy"
+        onerror="this.style.display='none'">
+
+      <div class="character-info">
+        <h3>Toshiro Kamiya</h3>
+        <p>
+          A young man living in harsh conditions. After undergoing
+          Transfloration, he gains the unusual ability to hear the
+          voices of Spiriflora.
+        </p>
+      </div>
     </div>
+
     <div class="character">
-      <div class="symbol">♧</div>
-      <h3>Last Green World</h3>
-      <p>A future where nature and plants have become precious resources.</p>
+      <img
+        src="https://www.foolnight.com/assets/webp/sp/home/img_character_yomiko.webp"
+        alt="Yomiko Horai official Fool Night character artwork"
+        loading="lazy"
+        onerror="this.style.display='none'">
+
+      <div class="character-info">
+        <h3>Yomiko Horai</h3>
+        <p>
+          A worker at the Transflora Medical who handles various
+          duties related to Transfloration. She is also Toshiro's
+          childhood friend.
+        </p>
+      </div>
     </div>
-    <div class="character">
-      <div class="symbol">◈</div>
-      <h3>Toshiro</h3>
-      <p>The central character whose journey explores difficult choices and survival.</p>
+
+  </div>
+</section>
+
+<!-- WORLD DETAILS -->
+<section>
+  <h2 class="section-title">The <span>World of Fool Night</span></h2>
+  <p class="subtitle">Discover the unusual technology and world behind the story.</p>
+
+  <div class="world-grid">
+
+    <div class="world-card">
+      <img
+        src="https://img.youtube.com/vi/HOVddIVHYQo/maxresdefault.jpg"
+        alt="Fool Night official anime visual"
+        loading="lazy">
+      <div>
+        <h3>Transfloration</h3>
+        <p>A technology that transforms humans into plants to help humanity survive.</p>
+      </div>
     </div>
+
+    <div class="world-card">
+      <img
+        src="https://img.youtube.com/vi/we-eaYBtUDE/maxresdefault.jpg"
+        alt="Fool Night official teaser visual"
+        loading="lazy">
+      <div>
+        <h3>Spiriflora</h3>
+        <p>Plants created through the transformation of human bodies.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- EPISODES -->
 <section class="episodes-section" id="episodes">
-  <h2 class="section-title">Episode <span>Library</span></h2>
+  <h2 class="section-title">Season & <span>Episodes</span></h2>
   <p class="subtitle">
-    Demo episode list. Replace these sample entries with confirmed episode information.
+    Fool Night Season 1 — 12 episodes.
+    Select an episode to play your video.
   </p>
 
   <div class="controls">
-    <input type="text" id="searchInput" placeholder="Search episode...">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search episode number or title...">
+
     <select id="seasonFilter">
       <option value="all">All Seasons</option>
       <option value="1">Season 1</option>
     </select>
   </div>
 
-  <div class="episode-grid" id="episodeGrid"></div>
+  <div id="seasonList"></div>
 </section>
 
 <!-- VIDEO PLAYER -->
@@ -388,13 +511,27 @@ footer strong{color:var(--green)}
   <div class="player-box">
     <h3 id="playerTitle">FOOL NIGHT — Select an Episode</h3>
 
-    <video id="videoPlayer" controls playsinline preload="metadata">
+    <iframe
+      id="drivePlayer"
+      style="display:none"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+
+    <video
+      id="videoPlayer"
+      controls
+      playsinline
+      preload="metadata"
+      style="display:none">
       Your browser does not support HTML video.
     </video>
 
     <p class="player-note">
-      Video not playing? Add your MP4 file to the correct episode folder
-      and check that the file name matches the code.
+      Google Drive videos need sharing permission:
+      Anyone with the link — Viewer.
+
+      If no Drive link is added, the player will try the local MP4 file.
     </p>
   </div>
 </section>
@@ -404,93 +541,308 @@ footer strong{color:var(--green)}
 </footer>
 
 <script>
-const episodes = [
-  {season:1, number:1, title:"The Last Green", description:"A glimpse into a world without nature."},
-  {season:1, number:2, title:"A New Beginning", description:"A mysterious path toward survival."},
-  {season:1, number:3, title:"The Transformation", description:"The cost of a strange new future."},
-  {season:1, number:4, title:"A Difficult Choice", description:"A decision that could change everything."},
-  {season:1, number:5, title:"The Greenhouse", description:"A closer look at the world around them."},
-  {season:1, number:6, title:"Hidden Truth", description:"Secrets begin to come to light."},
-  {season:1, number:7, title:"The Unknown", description:"An unexpected discovery."},
-  {season:1, number:8, title:"The Price of Hope", description:"Hope comes with a heavy price."},
-  {season:1, number:9, title:"A New Threat", description:"The future becomes more uncertain."},
-  {season:1, number:10, title:"The Last Chance", description:"A final chance to move forward."},
-  {season:1, number:11, title:"Fading Memories", description:"The past returns with new questions."},
-  {season:1, number:12, title:"A World to Bloom", description:"A new chapter begins."}
+
+/* =====================================
+   GOOGLE DRIVE LINKS
+   Har episode ka apna alag link lagao.
+===================================== */
+
+const driveLinks = {
+  "1-1": "",
+  "1-2": "",
+  "1-3": "",
+  "1-4": "",
+  "1-5": "",
+  "1-6": "",
+  "1-7": "",
+  "1-8": "",
+  "1-9": "",
+  "1-10": "",
+  "1-11": "",
+  "1-12": ""
+};
+
+
+/* =====================================
+   OFFICIAL EPISODE COUNT
+===================================== */
+
+const seasons = [
+  {
+    number:1,
+    name:"Season 1",
+    count:12
+  }
 ];
 
-const grid = document.getElementById("episodeGrid");
+
+/* =====================================
+   OFFICIAL ANIME IMAGES
+===================================== */
+
+const episodeImages = [
+  "https://img.youtube.com/vi/HOVddIVHYQo/maxresdefault.jpg",
+  "https://www.foolnight.com/assets/webp/sp/home/img_character_toshiro.webp",
+  "https://www.foolnight.com/assets/webp/sp/home/img_character_yomiko.webp",
+  "https://img.youtube.com/vi/we-eaYBtUDE/maxresdefault.jpg"
+];
+
+
+/* =====================================
+   CREATE EPISODES
+===================================== */
+
+const episodes = [];
+
+seasons.forEach(season => {
+
+  for(let i=1;i<=season.count;i++){
+
+    episodes.push({
+      season:season.number,
+      number:i,
+      title:"Episode "+i,
+      description:"Fool Night • Season 1 • Episode "+i,
+      image:episodeImages[(i-1)%episodeImages.length]
+    });
+
+  }
+
+});
+
+
+/* =====================================
+   RENDER SEASONS & EPISODES
+===================================== */
+
+const grid = document.getElementById("seasonList");
 const searchInput = document.getElementById("searchInput");
 const seasonFilter = document.getElementById("seasonFilter");
 
 function renderEpisodes(){
-  const search = searchInput.value.toLowerCase();
-  const season = seasonFilter.value;
 
-  const filtered = episodes.filter(ep => {
-    const matchesSearch =
-      ep.title.toLowerCase().includes(search) ||
-      ep.description.toLowerCase().includes(search) ||
-      String(ep.number).includes(search);
-
-    const matchesSeason =
-      season === "all" || String(ep.season) === season;
-
-    return matchesSearch && matchesSeason;
-  });
+  const search = searchInput.value.toLowerCase().trim();
+  const selected = seasonFilter.value;
 
   grid.innerHTML = "";
 
-  if(filtered.length === 0){
-    grid.innerHTML = "<p>No episodes found.</p>";
-    return;
-  }
+  seasons.forEach(season => {
 
-  filtered.forEach(ep => {
-    const card = document.createElement("div");
-    card.className = "episode";
+    if(
+      selected !== "all" &&
+      selected !== String(season.number)
+    ){
+      return;
+    }
 
-    card.innerHTML = `
-      <div class="ep-number">SEASON ${ep.season} • EPISODE ${ep.number}</div>
-      <h3>${ep.title}</h3>
-      <p>${ep.description}</p>
-      <button type="button">▶ WATCH NOW</button>
-    `;
+    const seasonEpisodes = episodes.filter(ep => {
 
-    card.querySelector("button").addEventListener("click", () => {
-      playEpisode(ep);
+      const matchesSeason = ep.season === season.number;
+
+      const matchesSearch =
+        ep.title.toLowerCase().includes(search) ||
+        ep.description.toLowerCase().includes(search) ||
+        String(ep.number).includes(search);
+
+      return matchesSeason && matchesSearch;
+
     });
 
-    grid.appendChild(card);
+    if(!seasonEpisodes.length)return;
+
+    const seasonBox = document.createElement("div");
+    seasonBox.className = "season";
+
+    const head = document.createElement("button");
+    head.className = "season-head";
+
+    head.innerHTML = `
+      <span>${season.name} — ${seasonEpisodes.length} Episodes</span>
+      <span>＋</span>
+    `;
+
+    const episodeBox = document.createElement("div");
+    episodeBox.className = "episodes";
+
+    head.addEventListener("click",() => {
+
+      const isOpen = episodeBox.classList.toggle("show");
+
+      head.querySelector("span:last-child").textContent =
+        isOpen ? "−" : "＋";
+
+    });
+
+    seasonEpisodes.forEach(ep => {
+
+      const card = document.createElement("div");
+      card.className = "episode";
+
+      const img = document.createElement("img");
+      img.src = ep.image;
+      img.alt = "Fool Night official artwork";
+      img.loading = "lazy";
+
+      img.onerror = function(){
+        this.style.display = "none";
+      };
+
+      const content = document.createElement("div");
+
+      const number = document.createElement("div");
+      number.className = "ep-number";
+      number.textContent =
+        `SEASON ${ep.season} • EPISODE ${ep.number}`;
+
+      const title = document.createElement("h3");
+      title.textContent = ep.title;
+
+      const description = document.createElement("p");
+      description.textContent = ep.description;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "▶ WATCH NOW";
+
+      button.addEventListener("click",() => {
+        playEpisode(ep);
+      });
+
+      content.append(number,title,description,button);
+      card.append(img,content);
+      episodeBox.appendChild(card);
+
+    });
+
+    if(search){
+      episodeBox.classList.add("show");
+      head.querySelector("span:last-child").textContent = "−";
+    }
+
+    seasonBox.append(head,episodeBox);
+    grid.appendChild(seasonBox);
+
   });
+
+  if(!grid.children.length){
+
+    grid.innerHTML =
+      "<p style='color:#91a69a;padding:15px'>No episodes found.</p>";
+
+  }
+
 }
 
+
+/* =====================================
+   GOOGLE DRIVE LINK CONVERTER
+===================================== */
+
+function getGoogleDrivePreview(link){
+
+  if(!link)return "";
+
+  const fileIdMatch =
+    link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+
+  const queryIdMatch =
+    link.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+  const fileId = fileIdMatch
+    ? fileIdMatch[1]
+    : queryIdMatch
+    ? queryIdMatch[1]
+    : "";
+
+  if(fileId){
+
+    return `https://drive.google.com/file/d/${fileId}/preview`;
+
+  }
+
+  if(link.includes("drive.google.com")){
+    return link;
+  }
+
+  return "";
+
+}
+
+
+/* =====================================
+   PLAY EPISODE
+===================================== */
+
 function playEpisode(ep){
-  const player = document.getElementById("videoPlayer");
+
+  const video = document.getElementById("videoPlayer");
+  const drive = document.getElementById("drivePlayer");
+
   const title = document.getElementById("playerTitle");
 
   const videoPath =
     `videos/fool-night/season-${ep.season}/episode-${ep.number}.mp4`;
 
-  title.textContent =
-    `FOOL NIGHT — Season ${ep.season} Episode ${ep.number}: ${ep.title}`;
+  const driveLink =
+    driveLinks[`${ep.season}-${ep.number}`] || "";
 
-  player.src = videoPath;
-  player.load();
+  title.textContent =
+    `FOOL NIGHT — Season ${ep.season} Episode ${ep.number}`;
+
+  // Stop previous video
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  // Clear previous Drive video
+  drive.src = "";
+
+  const previewUrl = getGoogleDrivePreview(driveLink);
+
+  if(previewUrl){
+
+    // Google Drive playback
+    video.style.display = "none";
+    drive.style.display = "block";
+    drive.src = previewUrl;
+
+  }else{
+
+    // Local MP4 fallback
+    drive.style.display = "none";
+    video.style.display = "block";
+
+    video.src = videoPath;
+    video.load();
+
+    video.play().catch(() => {
+
+      alert(
+        "Video file nahi mili!\n\n"+
+        "Google Drive link add karo ya local MP4 file check karo:\n\n"+
+        videoPath
+      );
+
+    });
+
+  }
 
   document.getElementById("watch").scrollIntoView({
     behavior:"smooth"
   });
 
-  player.play().catch(() => {
-    console.log("Press play to start the video.");
-  });
 }
 
-searchInput.addEventListener("input", renderEpisodes);
-seasonFilter.addEventListener("change", renderEpisodes);
+
+/* =====================================
+   SEARCH & FILTER
+===================================== */
+
+searchInput.addEventListener("input",renderEpisodes);
+seasonFilter.addEventListener("change",renderEpisodes);
 
 renderEpisodes();
+
 </script>
 
 </body>
