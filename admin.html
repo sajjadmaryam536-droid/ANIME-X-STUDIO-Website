@@ -8,11 +8,9 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* ===== ANIME X STUDIO ADMIN THEME ===== */
 :root{
   --bg:#070711;
   --panel:#111225;
-  --panel2:#171a32;
   --line:rgba(151,139,255,.22);
   --purple:#8b5cf6;
   --blue:#38bdf8;
@@ -22,11 +20,8 @@
   --good:#4adea2;
   --shadow:0 18px 55px rgba(0,0,0,.38)
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
   margin:0!important;
   min-height:100vh;
@@ -37,371 +32,142 @@ body{
     linear-gradient(145deg,#070711,#0b0c1b 55%,#080a14)!important;
   font-family:Inter,Arial,sans-serif!important
 }
-
 a{color:inherit}
-
 .topbar{
-  position:sticky;
-  top:0;
-  z-index:20;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  padding:17px clamp(18px,5vw,70px)!important;
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:17px clamp(18px,5vw,70px)!important;
   background:rgba(8,9,22,.88)!important;
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(16px);
   box-shadow:0 8px 30px rgba(0,0,0,.18)
 }
-
-.brand{
-  font-size:19px!important;
-  font-weight:900;
-  letter-spacing:2px;
-  text-decoration:none
-}
-
+.brand{font-size:19px!important;font-weight:900;letter-spacing:2px;text-decoration:none}
 .brand span{color:#a78bfa!important}
-
 .topbar nav a{
-  padding:10px 16px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  text-decoration:none;
-  color:#d8d5ff
+  padding:10px 16px;border:1px solid var(--line);
+  border-radius:10px;text-decoration:none;color:#d8d5ff
 }
-
-.topbar nav a:hover{
-  border-color:var(--blue);
-  color:#fff;
-  background:rgba(56,189,248,.08)
-}
-
 .wrap.admin-wrap{
   width:min(1200px,calc(100% - 34px))!important;
-  max-width:1200px;
-  margin:0 auto!important;
-  padding:38px 0 70px!important
+  max-width:1200px;margin:0 auto!important;padding:38px 0 70px!important
 }
-
 .admin-intro{
-  padding:32px 34px!important;
-  margin-bottom:24px!important;
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:
-    linear-gradient(120deg,rgba(91,55,180,.28),rgba(21,34,69,.45)),
-    rgba(17,18,37,.75);
-  box-shadow:var(--shadow);
-  position:relative;
-  overflow:hidden
+  padding:32px 34px!important;margin-bottom:24px!important;
+  border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(120deg,rgba(91,55,180,.28),rgba(21,34,69,.45)),rgba(17,18,37,.75);
+  box-shadow:var(--shadow);position:relative;overflow:hidden
 }
-
 .admin-intro:after{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:240px;
-  right:-65px;
-  top:-130px;
-  border-radius:50%;
+  content:"";position:absolute;width:240px;height:240px;
+  right:-65px;top:-130px;border-radius:50%;
   border:1px solid rgba(167,139,250,.28);
-  box-shadow:
-    0 0 0 25px rgba(139,92,246,.04),
-    0 0 0 55px rgba(56,189,248,.035)
+  box-shadow:0 0 0 25px rgba(139,92,246,.04),0 0 0 55px rgba(56,189,248,.035)
 }
-
-.eyebrow{
-  color:#9c83ff!important;
-  font-size:11px!important;
-  letter-spacing:3px;
-  font-weight:800
-}
-
-.admin-intro h1{
-  font-size:clamp(30px,5vw,46px)!important;
-  margin:9px 0!important;
-  letter-spacing:-1.5px
-}
-
-.muted{
-  color:var(--muted)!important;
-  line-height:1.6
-}
-
+.eyebrow{color:#9c83ff!important;font-size:11px!important;letter-spacing:3px;font-weight:800}
+.admin-intro h1{font-size:clamp(30px,5vw,46px)!important;margin:9px 0!important;letter-spacing:-1.5px}
+.muted{color:var(--muted)!important;line-height:1.6}
 .panel{
-  background:
-    linear-gradient(160deg,rgba(22,24,48,.96),rgba(13,15,31,.98))!important;
-  border:1px solid var(--line)!important;
-  border-radius:18px!important;
-  padding:24px!important;
-  margin:0 0 22px!important;
-  box-shadow:var(--shadow)
+  background:linear-gradient(160deg,rgba(22,24,48,.96),rgba(13,15,31,.98))!important;
+  border:1px solid var(--line)!important;border-radius:18px!important;
+  padding:24px!important;margin:0 0 22px!important;box-shadow:var(--shadow)
 }
-
-.panel h2,.panel h3{
-  color:#f7f5ff!important;
-  margin:0 0 18px!important
-}
-
-.panel h2{font-size:22px}
-.panel h3{font-size:18px}
-
-.narrow{
-  max-width:470px;
-  margin:30px auto!important
-}
-
-.form{
-  display:grid;
-  gap:15px
-}
-
+.panel h2,.panel h3{color:#f7f5ff!important;margin:0 0 18px!important}
+.panel h2{font-size:22px}.panel h3{font-size:18px}
+.narrow{max-width:470px;margin:30px auto!important}
+.form{display:grid;gap:15px}
 .form label{
-  display:grid;
-  gap:8px;
-  color:#d9d7f2;
-  font-size:13px;
-  font-weight:650
+  display:grid;gap:8px;color:#d9d7f2;
+  font-size:13px;font-weight:650
 }
-
 input,textarea,select{
-  width:100%;
-  min-width:0;
-  padding:12px 13px!important;
-  border-radius:10px!important;
-  border:1px solid rgba(166,164,220,.22)!important;
-  background:#090b1b!important;
-  color:#f5f4ff!important;
-  font:inherit!important;
-  outline:none;
-  transition:.2s
+  width:100%;min-width:0;padding:12px 13px!important;
+  border-radius:10px!important;border:1px solid rgba(166,164,220,.22)!important;
+  background:#090b1b!important;color:#f5f4ff!important;
+  font:inherit!important;outline:none;transition:.2s
 }
-
 input:focus,textarea:focus,select:focus{
-  border-color:#8b5cf6!important;
-  box-shadow:0 0 0 3px rgba(139,92,246,.15)
+  border-color:#8b5cf6!important;box-shadow:0 0 0 3px rgba(139,92,246,.15)
 }
-
-input::placeholder,textarea::placeholder{
-  color:#777894
-}
-
-textarea{
-  resize:vertical;
-  min-height:80px
-}
-
-.form label.check{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-direction:row
-}
-
-.form label.check input{
-  width:17px;
-  height:17px;
-  accent-color:#8b5cf6
-}
-
+input::placeholder,textarea::placeholder{color:#777894}
+textarea{resize:vertical;min-height:80px}
+.form label.check{display:flex;align-items:center;gap:10px;flex-direction:row}
+.form label.check input{width:17px;height:17px;accent-color:#8b5cf6}
 .btn,.danger-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  border:0!important;
-  border-radius:10px!important;
-  padding:11px 17px!important;
-  font-weight:800!important;
-  font-size:12px!important;
-  letter-spacing:.5px;
-  cursor:pointer;
-  transition:.2s
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0!important;border-radius:10px!important;padding:11px 17px!important;
+  font-weight:800!important;font-size:12px!important;letter-spacing:.5px;
+  cursor:pointer;transition:.2s
 }
-
 .btn{
-  color:#fff!important;
-  background:linear-gradient(110deg,#7544df,#3b82f6)!important;
+  color:#fff!important;background:linear-gradient(110deg,#7544df,#3b82f6)!important;
   box-shadow:0 7px 22px rgba(101,75,220,.22)
 }
-
-.btn:hover{
-  filter:brightness(1.15);
-  transform:translateY(-1px)
-}
-
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
 .btn-outline{
   background:rgba(139,92,246,.08)!important;
   border:1px solid rgba(167,139,250,.42)!important;
-  color:#dcd5ff!important;
-  box-shadow:none
+  color:#dcd5ff!important;box-shadow:none
 }
-
 .danger-btn{
   background:rgba(251,85,117,.12)!important;
-  border:1px solid rgba(251,85,117,.35)!important;
-  color:#ff91a7!important
+  border:1px solid rgba(251,85,117,.35)!important;color:#ff91a7!important
 }
-
-.danger-btn:hover{
-  background:rgba(251,85,117,.22)!important
-}
-
 .dashboard-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  margin-bottom:18px
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:18px
 }
-
-.dashboard-head h2,.dashboard-head h3{
-  margin:0!important
-}
-
+.dashboard-head h2,.dashboard-head h3{margin:0!important}
 #dashboard>.dashboard-head{
-  padding:18px 21px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:rgba(17,18,37,.8)
+  padding:18px 21px;border:1px solid var(--line);
+  border-radius:15px;background:rgba(17,18,37,.8)
 }
-
 .admin-columns{
-  display:grid!important;
-  grid-template-columns:1fr 1fr;
-  gap:22px!important;
-  align-items:start
+  display:grid!important;grid-template-columns:1fr 1fr;
+  gap:22px!important;align-items:start
 }
-
-.admin-columns>.panel{
-  margin:0!important
-}
-
-.admin-columns hr{
-  border:0;
-  border-top:1px solid var(--line);
-  margin:25px 0
-}
-
+.admin-columns>.panel{margin:0!important}
+.admin-columns hr{border:0;border-top:1px solid var(--line);margin:25px 0}
 #drivePreviewBox{
-  padding:10px;
-  border:1px solid rgba(56,189,248,.25);
-  border-radius:14px;
-  background:#070914
+  padding:10px;border:1px solid rgba(56,189,248,.25);
+  border-radius:14px;background:#070914
 }
-
-#drivePreview{
-  display:block;
-  max-width:100%
-}
-
-#driveTestMessage{
-  font-size:12px;
-  margin:4px 0
-}
-
+#drivePreview{display:block;max-width:100%}
+#driveTestMessage{font-size:12px;margin:4px 0}
 .success{color:var(--good)!important}
 .error{color:#ff7895!important}
-
-.admin-list{
-  display:grid;
-  gap:10px
-}
-
+.admin-list{display:grid;gap:10px}
 .admin-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  padding:15px 16px;
-  border:1px solid rgba(151,139,255,.16);
-  border-radius:12px;
-  background:rgba(8,10,25,.72)
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:15px 16px;border:1px solid rgba(151,139,255,.16);
+  border-radius:12px;background:rgba(8,10,25,.72)
 }
-
-.admin-row strong{
-  display:block;
-  color:#f0eeff;
-  margin-bottom:5px
+.admin-row strong{display:block;color:#f0eeff;margin-bottom:5px}
+.admin-row small{color:var(--muted);font-size:11px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.select-help{
+  padding:12px;border:1px solid rgba(56,189,248,.2);
+  border-radius:10px;background:rgba(56,189,248,.06);
+  color:#b9dfff;font-size:12px;line-height:1.6
 }
-
-.admin-row small{
-  color:var(--muted);
-  font-size:11px
-}
-
-.row-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap
-}
-
 footer{
-  padding:22px!important;
-  text-align:center;
-  color:#777895!important;
-  border-top:1px solid var(--line);
-  background:#080916
+  padding:22px!important;text-align:center;color:#777895!important;
+  border-top:1px solid var(--line);background:#080916
 }
-
 [hidden]{display:none!important}
-
-@media(max-width:850px){
-  .admin-columns{
-    grid-template-columns:1fr!important
-  }
-}
-
+@media(max-width:850px){.admin-columns{grid-template-columns:1fr!important}}
 @media(max-width:560px){
-  .wrap.admin-wrap{
-    width:calc(100% - 22px)!important;
-    padding-top:22px!important
-  }
-
-  .admin-intro{
-    padding:24px 20px!important
-  }
-
-  .panel{
-    padding:18px!important
-  }
-
-  .topbar{
-    padding:13px 15px!important
-  }
-
-  .brand{
-    font-size:15px!important;
-    letter-spacing:1px
-  }
-
-  .topbar nav a{
-    font-size:12px;
-    padding:9px 11px
-  }
-
-  .admin-row{
-    align-items:flex-start;
-    flex-direction:column
-  }
-
-  .row-actions{
-    width:100%
-  }
-
-  .row-actions button{
-    flex:1
-  }
-
-  .dashboard-head{
-    align-items:flex-start
-  }
-
-  #drivePreview{
-    height:230px!important
-  }
+  .wrap.admin-wrap{width:calc(100% - 22px)!important;padding-top:22px!important}
+  .admin-intro{padding:24px 20px!important}
+  .panel{padding:18px!important}
+  .topbar{padding:13px 15px!important}
+  .brand{font-size:15px!important;letter-spacing:1px}
+  .topbar nav a{font-size:12px;padding:9px 11px}
+  .admin-row{align-items:flex-start;flex-direction:column}
+  .row-actions{width:100%}
+  .row-actions button{flex:1}
+  .dashboard-head{align-items:flex-start}
+  #drivePreview{height:230px!important}
 }
 </style>
 </head>
@@ -428,14 +194,11 @@ footer{
       <label>Email
         <input id="email" type="email" required autocomplete="username">
       </label>
-
       <label>Password
         <input id="password" type="password" required autocomplete="current-password">
       </label>
-
       <button class="btn" type="submit">Sign In</button>
     </form>
-
     <p id="loginMessage" class="error"></p>
   </section>
 
@@ -456,7 +219,6 @@ footer{
         <h3>Add Anime</h3>
 
         <form id="animeForm" class="form">
-
           <input id="aId" type="hidden">
 
           <label>Anime title *
@@ -511,7 +273,6 @@ footer{
             <button class="btn" type="submit">Save Anime</button>
             <button id="cancelEdit" class="btn btn-outline" type="button" hidden>Cancel Edit</button>
           </div>
-
         </form>
       </section>
 
@@ -521,7 +282,6 @@ footer{
         <h3>Add Season</h3>
 
         <form id="seasonForm" class="form">
-
           <label>Select anime
             <select id="seasonAnime" required></select>
           </label>
@@ -535,7 +295,6 @@ footer{
           </label>
 
           <button class="btn" type="submit">Save Season</button>
-
         </form>
 
         <hr>
@@ -544,8 +303,22 @@ footer{
 
         <form id="episodeForm" class="form">
 
-          <label>Select season
-            <select id="episodeSeason" required></select>
+          <!-- NEW: SELECT ANIME FIRST -->
+          <label>Select Anime *
+            <select id="episodeAnime" required>
+              <option value="">Loading Anime...</option>
+            </select>
+          </label>
+
+          <div class="select-help">
+            پہلے Anime منتخب کریں۔ اس کے بعد نیچے صرف اسی Anime کے Seasons دکھائی دیں گے۔
+          </div>
+
+          <!-- SEASONS FILTERED BY SELECTED ANIME -->
+          <label>Select Season *
+            <select id="episodeSeason" required disabled>
+              <option value="">First select an Anime</option>
+            </select>
           </label>
 
           <label>Episode number
@@ -577,8 +350,7 @@ footer{
 
           <label>Google Drive Video Share Link
             <input id="episodeVideo" type="url"
-              placeholder="Paste Google Drive share link here"
-              required>
+              placeholder="Paste Google Drive share link here" required>
           </label>
 
           <button id="testDriveVideo" class="btn btn-outline" type="button">
@@ -605,7 +377,6 @@ footer{
           </label>
 
           <button class="btn" type="submit">Save Episode</button>
-
         </form>
       </section>
 
@@ -718,18 +489,14 @@ async function setAuthUI() {
   if (allowed) {
     await refreshData();
   } else if (user) {
-    message(
-      "loginMessage",
-      "This account is not registered as an admin.",
-      true
-    );
+    message("loginMessage",
+      "This account is not registered as an admin.", true);
   }
 }
 
 // LOGIN
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
-
   message("loginMessage", "Signing in...");
 
   const { error } = await db.auth.signInWithPassword({
@@ -761,6 +528,10 @@ $("refresh").addEventListener("click", refreshData);
 
 // LOAD DATABASE
 async function refreshData() {
+  message("adminMessage", "Loading database...");
+
+  const previousSeasonAnime = $("seasonAnime").value;
+  const previousEpisodeAnime = $("episodeAnime").value;
 
   const { data: anime, error } = await db
     .from("anime")
@@ -774,9 +545,8 @@ async function refreshData() {
 
   animeCache = anime || [];
 
-  $("seasonAnime").innerHTML = animeCache.map(a =>
-    `<option value="${a.id}">${escapeHtml(a.title)}</option>`
-  ).join("");
+  // Fill both Anime dropdowns
+  fillAnimeDropdowns(previousSeasonAnime, previousEpisodeAnime);
 
   const { data: seasons, error: se } = await db
     .from("seasons")
@@ -789,7 +559,9 @@ async function refreshData() {
   }
 
   seasonCache = seasons || [];
-  updateSeasonSelect();
+
+  // Fill Episode Season dropdown according to selected Anime
+  updateEpisodeSeasonSelect();
 
   const { data: eps, error: ee } = await db
     .from("episodes")
@@ -803,7 +575,79 @@ async function refreshData() {
 
   episodeCache = eps || [];
 
-  // ANIME LIST
+  renderAdminLists();
+
+  message("adminMessage", "Data loaded successfully.");
+}
+
+// FILL ANIME DROPDOWNS
+function fillAnimeDropdowns(previousSeasonAnime, previousEpisodeAnime) {
+  const options = animeCache.map(a =>
+    `<option value="${escapeHtml(a.id)}">${escapeHtml(a.title)}</option>`
+  ).join("");
+
+  $("seasonAnime").innerHTML = options ||
+    '<option value="">No Anime added yet</option>';
+
+  $("episodeAnime").innerHTML = options ||
+    '<option value="">No Anime added yet</option>';
+
+  if (animeCache.some(a => String(a.id) === String(previousSeasonAnime))) {
+    $("seasonAnime").value = previousSeasonAnime;
+  }
+
+  if (animeCache.some(a => String(a.id) === String(previousEpisodeAnime))) {
+    $("episodeAnime").value = previousEpisodeAnime;
+  }
+
+  $("seasonAnime").disabled = animeCache.length === 0;
+  $("episodeAnime").disabled = animeCache.length === 0;
+}
+
+// UPDATE EPISODE SEASONS BASED ON SELECTED ANIME
+function updateEpisodeSeasonSelect() {
+  const selectedAnimeId = $("episodeAnime").value;
+  const seasonSelect = $("episodeSeason");
+
+  // Keep only seasons belonging to the selected Anime
+  const filteredSeasons = seasonCache.filter(s =>
+    String(s.anime_id) === String(selectedAnimeId)
+  );
+
+  if (!selectedAnimeId) {
+    seasonSelect.innerHTML =
+      '<option value="">First select an Anime</option>';
+    seasonSelect.disabled = true;
+    return;
+  }
+
+  if (!filteredSeasons.length) {
+    seasonSelect.innerHTML =
+      '<option value="">No Season added for this Anime</option>';
+    seasonSelect.disabled = true;
+    return;
+  }
+
+  seasonSelect.innerHTML =
+    '<option value="">Select Season</option>' +
+    filteredSeasons.map(s =>
+      `<option value="${escapeHtml(s.id)}">
+        ${escapeHtml(s.title || ("Season " + s.season_number))}
+      </option>`
+    ).join("");
+
+  seasonSelect.disabled = false;
+}
+
+// When user changes Anime, update Season list
+$("episodeAnime").addEventListener("change", () => {
+  updateEpisodeSeasonSelect();
+  $("episodeSeason").value = "";
+});
+
+// ANIME LISTS
+function renderAdminLists() {
+
   $("animeAdminList").innerHTML = animeCache.length
     ? animeCache.map(a => `
       <div class="admin-row">
@@ -812,8 +656,8 @@ async function refreshData() {
           <small>${escapeHtml(a.slug)} · ${a.published ? "Published" : "Hidden"}</small>
         </div>
         <div class="row-actions">
-          <button class="btn btn-outline" data-edit-anime="${a.id}">Edit</button>
-          <button class="danger-btn" data-delete-anime="${a.id}">Delete</button>
+          <button class="btn btn-outline" data-edit-anime="${escapeHtml(a.id)}">Edit</button>
+          <button class="danger-btn" data-delete-anime="${escapeHtml(a.id)}">Delete</button>
         </div>
       </div>
     `).join("")
@@ -830,14 +674,19 @@ async function refreshData() {
   // SEASON LIST
   $("seasonAdminList").innerHTML = seasonCache.length
     ? seasonCache.map(s => {
-      const a = animeCache.find(x => x.id === s.anime_id);
+      const a = animeCache.find(x =>
+        String(x.id) === String(s.anime_id)
+      );
 
       return `
         <div class="admin-row">
           <div>
-            <strong>${escapeHtml(a?.title || "Anime")} — ${escapeHtml(s.title || ("Season " + s.season_number))}</strong>
+            <strong>
+              ${escapeHtml(a?.title || "Anime")} —
+              ${escapeHtml(s.title || ("Season " + s.season_number))}
+            </strong>
           </div>
-          <button class="danger-btn" data-delete-season="${s.id}">Delete</button>
+          <button class="danger-btn" data-delete-season="${escapeHtml(s.id)}">Delete</button>
         </div>
       `;
     }).join("")
@@ -850,23 +699,28 @@ async function refreshData() {
   // EPISODE LIST
   $("episodeAdminList").innerHTML = episodeCache.length
     ? episodeCache.map(ep => {
-      const season = seasonCache.find(x => x.id === ep.season_id);
-      const a = animeCache.find(x => x.id === season?.anime_id);
+      const season = seasonCache.find(x =>
+        String(x.id) === String(ep.season_id)
+      );
+      const a = animeCache.find(x =>
+        String(x.id) === String(season?.anime_id)
+      );
 
       return `
         <div class="admin-row">
           <div>
             <strong>
               ${escapeHtml(a?.title || "Anime")} ·
-              S${season?.season_number || "?"}
-              E${ep.episode_number}: ${escapeHtml(ep.title)}
+              S${escapeHtml(season?.season_number || "?")}
+              E${escapeHtml(ep.episode_number)}:
+              ${escapeHtml(ep.title)}
             </strong>
             <small>
               ${ep.published ? "Published" : "Hidden"}
               · Drive: ${escapeHtml(ep.drive_account || "account1")}
             </small>
           </div>
-          <button class="danger-btn" data-delete-episode="${ep.id}">Delete</button>
+          <button class="danger-btn" data-delete-episode="${escapeHtml(ep.id)}">Delete</button>
         </div>
       `;
     }).join("")
@@ -875,31 +729,7 @@ async function refreshData() {
   $("episodeAdminList").querySelectorAll("[data-delete-episode]").forEach(b => {
     b.addEventListener("click", () => deleteEpisode(b.dataset.deleteEpisode));
   });
-
-  message("adminMessage", "Data loaded successfully.");
 }
-
-// SEASON DROPDOWN
-function updateSeasonSelect() {
-  const selectedAnime = $("seasonAnime").value;
-
-  const filtered = seasonCache.filter(s =>
-    !selectedAnime || s.anime_id === selectedAnime
-  );
-
-  $("episodeSeason").innerHTML = filtered.map(s => {
-    const anime = animeCache.find(a => a.id === s.anime_id);
-
-    return `
-      <option value="${s.id}">
-        ${escapeHtml(anime?.title || "")} —
-        ${escapeHtml(s.title || ("Season " + s.season_number))}
-      </option>
-    `;
-  }).join("");
-}
-
-$("seasonAnime").addEventListener("change", updateSeasonSelect);
 
 // SAVE ANIME
 $("animeForm").addEventListener("submit", async e => {
@@ -933,16 +763,13 @@ $("animeForm").addEventListener("submit", async e => {
   }
 
   e.target.reset();
-
   $("aId").value = "";
   $("aPublished").checked = true;
   $("aSlug").dataset.edited = "";
   $("cancelEdit").hidden = true;
 
-  message(
-    "adminMessage",
-    editingId ? "Anime updated successfully." : "Anime added successfully."
-  );
+  message("adminMessage",
+    editingId ? "Anime updated successfully." : "Anime added successfully.");
 
   await refreshData();
 });
@@ -951,8 +778,15 @@ $("animeForm").addEventListener("submit", async e => {
 $("seasonForm").addEventListener("submit", async e => {
   e.preventDefault();
 
+  const animeId = $("seasonAnime").value;
+
+  if (!animeId) {
+    message("adminMessage", "Please add and select an Anime first.", true);
+    return;
+  }
+
   const { error } = await db.from("seasons").insert({
-    anime_id: $("seasonAnime").value,
+    anime_id: animeId,
     season_number: Number($("seasonNumber").value),
     title: $("seasonTitle").value.trim()
   });
@@ -966,27 +800,47 @@ $("seasonForm").addEventListener("submit", async e => {
 
   await refreshData();
 
-  message("adminMessage", "Season added successfully.");
+  // Select same Anime in Episode form after adding Season
+  $("episodeAnime").value = animeId;
+  updateEpisodeSeasonSelect();
+
+  message("adminMessage", "Season added successfully. Now you can add its episodes.");
 });
 
 // SAVE EPISODE
 $("episodeForm").addEventListener("submit", async e => {
   e.preventDefault();
 
+  const selectedAnimeId = $("episodeAnime").value;
+  const selectedSeasonId = $("episodeSeason").value;
+
+  if (!selectedAnimeId || !selectedSeasonId) {
+    message("adminMessage", "Please select Anime and its Season first.", true);
+    return;
+  }
+
+  // Confirm selected season belongs to selected anime
+  const selectedSeason = seasonCache.find(s =>
+    String(s.id) === String(selectedSeasonId)
+  );
+
+  if (!selectedSeason ||
+      String(selectedSeason.anime_id) !== String(selectedAnimeId)) {
+    message("adminMessage", "Selected Season does not belong to this Anime.", true);
+    return;
+  }
+
   const driveLink = $("episodeVideo").value.trim();
 
   if (!convertDriveLinkToPreview(driveLink)) {
-    message(
-      "adminMessage",
-      "Please enter a valid Google Drive share link and test the video first.",
-      true
-    );
+    message("adminMessage",
+      "Please enter a valid Google Drive share link.", true);
     $("episodeVideo").focus();
     return;
   }
 
   const { error } = await db.from("episodes").insert({
-    season_id: $("episodeSeason").value,
+    season_id: selectedSeasonId,
     episode_number: Number($("episodeNumber").value),
     title: $("episodeTitle").value.trim(),
     description: $("episodeDescription").value.trim(),
@@ -1002,19 +856,34 @@ $("episodeForm").addEventListener("submit", async e => {
     return;
   }
 
+  // Keep Anime and Season selected for adding next episode
+  const keepAnime = selectedAnimeId;
+  const keepSeason = selectedSeasonId;
+
   e.target.reset();
+
+  $("episodeAnime").value = keepAnime;
+  updateEpisodeSeasonSelect();
+  $("episodeSeason").value = keepSeason;
 
   $("episodePublished").checked = true;
   $("driveAccount").value = "account1";
+  $("drivePreview").src = "about:blank";
+  $("drivePreviewBox").hidden = true;
+  $("driveTestMessage").textContent = "";
 
   message("adminMessage", "Episode added successfully!");
 
   await refreshData();
+
+  $("episodeAnime").value = keepAnime;
+  updateEpisodeSeasonSelect();
+  $("episodeSeason").value = keepSeason;
 });
 
 // EDIT ANIME
 function editAnime(id) {
-  const a = animeCache.find(x => x.id === id);
+  const a = animeCache.find(x => String(x.id) === String(id));
   if (!a) return;
 
   $("aId").value = a.id;
@@ -1034,15 +903,14 @@ function editAnime(id) {
   $("cancelEdit").hidden = false;
 
   $("aTitle").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+    behavior:"smooth",
+    block:"center"
   });
 }
 
 // CANCEL EDIT
 $("cancelEdit").addEventListener("click", () => {
   $("animeForm").reset();
-
   $("aId").value = "";
   $("aPublished").checked = true;
   $("aSlug").dataset.edited = "";
@@ -1153,8 +1021,8 @@ $("testDriveVideo").addEventListener("click", () => {
   status.className = "success";
 
   previewBox.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+    behavior:"smooth",
+    block:"center"
   });
 });
 
