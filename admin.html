@@ -6,7 +6,406 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin | Anime X Studio</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== ANIME X STUDIO ADMIN THEME ===== */
+:root{
+  --bg:#070711;
+  --panel:#111225;
+  --panel2:#171a32;
+  --line:rgba(151,139,255,.22);
+  --purple:#8b5cf6;
+  --blue:#38bdf8;
+  --text:#f4f3ff;
+  --muted:#a6a4c4;
+  --danger:#fb5575;
+  --good:#4adea2;
+  --shadow:0 18px 55px rgba(0,0,0,.38)
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0!important;
+  min-height:100vh;
+  color:var(--text)!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(110,65,230,.22),transparent 38%),
+    radial-gradient(ellipse at 90% 15%,rgba(30,144,255,.13),transparent 32%),
+    linear-gradient(145deg,#070711,#0b0c1b 55%,#080a14)!important;
+  font-family:Inter,Arial,sans-serif!important
+}
+
+a{color:inherit}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:17px clamp(18px,5vw,70px)!important;
+  background:rgba(8,9,22,.88)!important;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 30px rgba(0,0,0,.18)
+}
+
+.brand{
+  font-size:19px!important;
+  font-weight:900;
+  letter-spacing:2px;
+  text-decoration:none
+}
+
+.brand span{color:#a78bfa!important}
+
+.topbar nav a{
+  padding:10px 16px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-decoration:none;
+  color:#d8d5ff
+}
+
+.topbar nav a:hover{
+  border-color:var(--blue);
+  color:#fff;
+  background:rgba(56,189,248,.08)
+}
+
+.wrap.admin-wrap{
+  width:min(1200px,calc(100% - 34px))!important;
+  max-width:1200px;
+  margin:0 auto!important;
+  padding:38px 0 70px!important
+}
+
+.admin-intro{
+  padding:32px 34px!important;
+  margin-bottom:24px!important;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:
+    linear-gradient(120deg,rgba(91,55,180,.28),rgba(21,34,69,.45)),
+    rgba(17,18,37,.75);
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden
+}
+
+.admin-intro:after{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-65px;
+  top:-130px;
+  border-radius:50%;
+  border:1px solid rgba(167,139,250,.28);
+  box-shadow:
+    0 0 0 25px rgba(139,92,246,.04),
+    0 0 0 55px rgba(56,189,248,.035)
+}
+
+.eyebrow{
+  color:#9c83ff!important;
+  font-size:11px!important;
+  letter-spacing:3px;
+  font-weight:800
+}
+
+.admin-intro h1{
+  font-size:clamp(30px,5vw,46px)!important;
+  margin:9px 0!important;
+  letter-spacing:-1.5px
+}
+
+.muted{
+  color:var(--muted)!important;
+  line-height:1.6
+}
+
+.panel{
+  background:
+    linear-gradient(160deg,rgba(22,24,48,.96),rgba(13,15,31,.98))!important;
+  border:1px solid var(--line)!important;
+  border-radius:18px!important;
+  padding:24px!important;
+  margin:0 0 22px!important;
+  box-shadow:var(--shadow)
+}
+
+.panel h2,.panel h3{
+  color:#f7f5ff!important;
+  margin:0 0 18px!important
+}
+
+.panel h2{font-size:22px}
+.panel h3{font-size:18px}
+
+.narrow{
+  max-width:470px;
+  margin:30px auto!important
+}
+
+.form{
+  display:grid;
+  gap:15px
+}
+
+.form label{
+  display:grid;
+  gap:8px;
+  color:#d9d7f2;
+  font-size:13px;
+  font-weight:650
+}
+
+input,textarea,select{
+  width:100%;
+  min-width:0;
+  padding:12px 13px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(166,164,220,.22)!important;
+  background:#090b1b!important;
+  color:#f5f4ff!important;
+  font:inherit!important;
+  outline:none;
+  transition:.2s
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#8b5cf6!important;
+  box-shadow:0 0 0 3px rgba(139,92,246,.15)
+}
+
+input::placeholder,textarea::placeholder{
+  color:#777894
+}
+
+textarea{
+  resize:vertical;
+  min-height:80px
+}
+
+.form label.check{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-direction:row
+}
+
+.form label.check input{
+  width:17px;
+  height:17px;
+  accent-color:#8b5cf6
+}
+
+.btn,.danger-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0!important;
+  border-radius:10px!important;
+  padding:11px 17px!important;
+  font-weight:800!important;
+  font-size:12px!important;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.2s
+}
+
+.btn{
+  color:#fff!important;
+  background:linear-gradient(110deg,#7544df,#3b82f6)!important;
+  box-shadow:0 7px 22px rgba(101,75,220,.22)
+}
+
+.btn:hover{
+  filter:brightness(1.15);
+  transform:translateY(-1px)
+}
+
+.btn-outline{
+  background:rgba(139,92,246,.08)!important;
+  border:1px solid rgba(167,139,250,.42)!important;
+  color:#dcd5ff!important;
+  box-shadow:none
+}
+
+.danger-btn{
+  background:rgba(251,85,117,.12)!important;
+  border:1px solid rgba(251,85,117,.35)!important;
+  color:#ff91a7!important
+}
+
+.danger-btn:hover{
+  background:rgba(251,85,117,.22)!important
+}
+
+.dashboard-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:18px
+}
+
+.dashboard-head h2,.dashboard-head h3{
+  margin:0!important
+}
+
+#dashboard>.dashboard-head{
+  padding:18px 21px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(17,18,37,.8)
+}
+
+.admin-columns{
+  display:grid!important;
+  grid-template-columns:1fr 1fr;
+  gap:22px!important;
+  align-items:start
+}
+
+.admin-columns>.panel{
+  margin:0!important
+}
+
+.admin-columns hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:25px 0
+}
+
+#drivePreviewBox{
+  padding:10px;
+  border:1px solid rgba(56,189,248,.25);
+  border-radius:14px;
+  background:#070914
+}
+
+#drivePreview{
+  display:block;
+  max-width:100%
+}
+
+#driveTestMessage{
+  font-size:12px;
+  margin:4px 0
+}
+
+.success{color:var(--good)!important}
+.error{color:#ff7895!important}
+
+.admin-list{
+  display:grid;
+  gap:10px
+}
+
+.admin-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:15px 16px;
+  border:1px solid rgba(151,139,255,.16);
+  border-radius:12px;
+  background:rgba(8,10,25,.72)
+}
+
+.admin-row strong{
+  display:block;
+  color:#f0eeff;
+  margin-bottom:5px
+}
+
+.admin-row small{
+  color:var(--muted);
+  font-size:11px
+}
+
+.row-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+
+footer{
+  padding:22px!important;
+  text-align:center;
+  color:#777895!important;
+  border-top:1px solid var(--line);
+  background:#080916
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+  .admin-columns{
+    grid-template-columns:1fr!important
+  }
+}
+
+@media(max-width:560px){
+  .wrap.admin-wrap{
+    width:calc(100% - 22px)!important;
+    padding-top:22px!important
+  }
+
+  .admin-intro{
+    padding:24px 20px!important
+  }
+
+  .panel{
+    padding:18px!important
+  }
+
+  .topbar{
+    padding:13px 15px!important
+  }
+
+  .brand{
+    font-size:15px!important;
+    letter-spacing:1px
+  }
+
+  .topbar nav a{
+    font-size:12px;
+    padding:9px 11px
+  }
+
+  .admin-row{
+    align-items:flex-start;
+    flex-direction:column
+  }
+
+  .row-actions{
+    width:100%
+  }
+
+  .row-actions button{
+    flex:1
+  }
+
+  .dashboard-head{
+    align-items:flex-start
+  }
+
+  #drivePreview{
+    height:230px!important
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -19,7 +418,7 @@
   <section class="admin-intro">
     <p class="eyebrow">CONTROL CENTER</p>
     <h1>Admin Panel</h1>
-    <p class="muted">Sign in with your Supabase admin account.</p>
+    <p class="muted">Manage your Anime X Studio content from one place.</p>
   </section>
 
   <!-- LOGIN -->
@@ -29,11 +428,14 @@
       <label>Email
         <input id="email" type="email" required autocomplete="username">
       </label>
+
       <label>Password
         <input id="password" type="password" required autocomplete="current-password">
       </label>
+
       <button class="btn" type="submit">Sign In</button>
     </form>
+
     <p id="loginMessage" class="error"></p>
   </section>
 
@@ -113,7 +515,7 @@
         </form>
       </section>
 
-      <!-- ADD SEASON AND EPISODE -->
+      <!-- SEASON AND EPISODE -->
       <section class="panel">
 
         <h3>Add Season</h3>
@@ -173,9 +575,26 @@
             </select>
           </label>
 
-          <label>Video URL
-            <input id="episodeVideo" type="url" placeholder="https://...">
+          <label>Google Drive Video Share Link
+            <input id="episodeVideo" type="url"
+              placeholder="Paste Google Drive share link here"
+              required>
           </label>
+
+          <button id="testDriveVideo" class="btn btn-outline" type="button">
+            TEST GOOGLE DRIVE VIDEO
+          </button>
+
+          <p id="driveTestMessage" class="muted" aria-live="polite"></p>
+
+          <div id="drivePreviewBox" hidden style="margin-top:15px">
+            <iframe id="drivePreview"
+              title="Google Drive video preview"
+              style="width:100%;height:350px;border:0;border-radius:10px;background:#000"
+              allow="autoplay; fullscreen"
+              allowfullscreen>
+            </iframe>
+          </div>
 
           <label>Duration
             <input id="episodeDuration" placeholder="24 min">
@@ -550,9 +969,21 @@ $("seasonForm").addEventListener("submit", async e => {
   message("adminMessage", "Season added successfully.");
 });
 
-// SAVE EPISODE - ONLY ONE FUNCTION
+// SAVE EPISODE
 $("episodeForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  const driveLink = $("episodeVideo").value.trim();
+
+  if (!convertDriveLinkToPreview(driveLink)) {
+    message(
+      "adminMessage",
+      "Please enter a valid Google Drive share link and test the video first.",
+      true
+    );
+    $("episodeVideo").focus();
+    return;
+  }
 
   const { error } = await db.from("episodes").insert({
     season_id: $("episodeSeason").value,
@@ -560,7 +991,7 @@ $("episodeForm").addEventListener("submit", async e => {
     title: $("episodeTitle").value.trim(),
     description: $("episodeDescription").value.trim(),
     thumbnail_url: $("episodeThumbnail").value.trim(),
-    video_url: $("episodeVideo").value.trim(),
+    video_url: driveLink,
     drive_account: $("driveAccount").value,
     duration: $("episodeDuration").value.trim(),
     published: $("episodePublished").checked
@@ -662,6 +1093,70 @@ async function deleteEpisode(id) {
   message("adminMessage", "Episode deleted.");
   await refreshData();
 }
+
+// GOOGLE DRIVE SHARE LINK TO PREVIEW URL
+function convertDriveLinkToPreview(link) {
+  try {
+    const url = new URL(link);
+
+    if (url.hostname !== "drive.google.com") return "";
+
+    let fileId = "";
+    const fileMatch = url.pathname.match(/\/file\/d\/([^/]+)/);
+
+    if (fileMatch) {
+      fileId = fileMatch[1];
+    } else {
+      fileId = url.searchParams.get("id") || "";
+    }
+
+    if (!fileId) return "";
+
+    return "https://drive.google.com/file/d/" +
+      encodeURIComponent(fileId) + "/preview";
+
+  } catch (error) {
+    return "";
+  }
+}
+
+// TEST GOOGLE DRIVE VIDEO
+$("testDriveVideo").addEventListener("click", () => {
+  const link = $("episodeVideo").value.trim();
+  const previewUrl = convertDriveLinkToPreview(link);
+  const status = $("driveTestMessage");
+  const previewBox = $("drivePreviewBox");
+  const preview = $("drivePreview");
+
+  if (!link) {
+    status.textContent = "Please paste your Google Drive share link first.";
+    status.className = "error";
+    previewBox.hidden = true;
+    preview.src = "about:blank";
+    return;
+  }
+
+  if (!previewUrl) {
+    status.textContent = "Invalid Google Drive link. Please check the link.";
+    status.className = "error";
+    previewBox.hidden = true;
+    preview.src = "about:blank";
+    return;
+  }
+
+  preview.src = previewUrl;
+  previewBox.hidden = false;
+
+  status.textContent =
+    "Preview opened below. If it does not play, set Drive access to Anyone with the link — Viewer.";
+
+  status.className = "success";
+
+  previewBox.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
 
 // START
 setAuthUI();

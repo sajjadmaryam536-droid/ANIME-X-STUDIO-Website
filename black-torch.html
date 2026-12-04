@@ -1,10 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BLACK TORCH | Anime X Studio</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif}
@@ -42,14 +43,25 @@ button{margin-top:15px;padding:12px;width:100%;border:0;border-radius:5px;backgr
 button:hover{background:#55b1ff}
 .player h3{color:#69b7ff;margin-bottom:15px}
 video{width:100%;background:#000;border-radius:6px}
+iframe{width:100%;height:500px;border:0;border-radius:6px;background:#000}
 .note{color:#92a8c2;font-size:13px;line-height:1.6;margin-top:12px}
 footer{text-align:center;background:#04070c;padding:27px;color:#8396aa;font-size:13px}
 footer strong{color:#56aaff}
-@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%}.hero:after{right:-50px}.info,.characters,.episodes{grid-template-columns:1fr 1fr}}
-@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}}
+@media(max-width:700px){
+section{padding:45px 6%}
+.hero{padding:70px 6%}
+.hero:after{right:-50px}
+.info,.characters,.episodes{grid-template-columns:1fr 1fr}
+iframe{height:300px}
+}
+@media(max-width:450px){
+.info,.characters,.episodes{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <a class="logo" href="index.html">ANIME X STUDIO</a>
 <a class="home" href="index.html">⌂ Home</a>
@@ -68,7 +80,11 @@ footer strong{color:#56aaff}
 <section id="details">
 <h2>About <span>Black Torch</span></h2>
 <p class="sub">A supernatural action story filled with ninja powers and mysterious spirits.</p>
-<div class="story">Jiro Azuma has an unusual connection with animals and comes from a family with a ninja heritage. His encounter with a mysterious black cat named Rago draws him into a hidden world of supernatural beings and dangerous battles.</div>
+
+<div class="story">
+Jiro Azuma has an unusual connection with animals and comes from a family with a ninja heritage. His encounter with a mysterious black cat named Rago draws him into a hidden world of supernatural beings and dangerous battles.
+</div>
+
 <div class="info">
 <div class="card"><small>GENRE</small><strong>Action / Supernatural</strong></div>
 <div class="card"><small>MAIN CHARACTER</small><strong>Jiro Azuma</strong></div>
@@ -79,6 +95,7 @@ footer strong{color:#56aaff}
 <section class="dark">
 <h2>Main <span>Characters</span></h2>
 <p class="sub">Discover the people and spirits of Black Torch.</p>
+
 <div class="characters">
 <div class="card"><h3>🐈‍⬛ Jiro Azuma</h3><p>A young man with a remarkable ability to communicate with animals.</p></div>
 <div class="card"><h3>🌑 Rago</h3><p>A mysterious black cat with a powerful supernatural identity.</p></div>
@@ -88,52 +105,221 @@ footer strong{color:#56aaff}
 
 <section id="episodes">
 <h2>Episode <span>Library</span></h2>
-<p class="sub">Demo episode entries. Replace these with confirmed adaptation episodes when available.</p>
+<p class="sub">Select an episode to watch.</p>
+
 <div class="controls">
 <input id="search" placeholder="Search episode...">
-<select id="season"><option value="all">All Seasons</option><option value="1">Season 1</option></select>
+<select id="season">
+<option value="all">All Seasons</option>
+<option value="1">Season 1</option>
+</select>
 </div>
+
 <div class="episodes" id="grid"></div>
 </section>
 
 <section id="watch">
 <h2>Watch <span>Now</span></h2>
-<p class="sub">Choose an episode to load your video.</p>
+<p class="sub">Your selected episode will play here.</p>
+
 <div class="player">
 <h3 id="playerTitle">BLACK TORCH — Select an Episode</h3>
-<video id="video" controls playsinline></video>
-<p class="note">Add your legally obtained MP4 videos to the matching folders.</p>
+
+<video id="video" controls playsinline style="display:none"></video>
+
+<iframe id="drivePlayer"
+style="display:none"
+allow="autoplay; fullscreen"
+allowfullscreen>
+</iframe>
+
+<p class="note" id="playerNote">
+Select an episode to start watching.
+</p>
 </div>
 </section>
 
-<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+<footer>
+<strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved
+</footer>
 
 <script>
-const episodes=Array.from({length:12},(_,i)=>({number:i+1,title:"Demo Episode "+(i+1)}));
+
+/* ==================================
+   BLACK TORCH EPISODE VIDEO LINKS
+================================== */
+
+/*
+Paste your Google Drive share links
+inside driveLink below.
+
+Example:
+https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+
+Keep blank until you add your real links.
+*/
+
+const episodes = [
+{
+number:1,
+title:"Episode 1",
+season:1,
+driveLink:"https://drive.google.com/file/d/1K1ZiAX9veN9TOn_NvInvmVIuhbXZRk5Q/view?usp=drive_link"
+},
+{number:2,title:"Episode 2",season:1,driveLink:""},
+{number:3,title:"Episode 3",season:1,driveLink:""},
+{number:4,title:"Episode 4",season:1,driveLink:""},
+{number:5,title:"Episode 5",season:1,driveLink:""},
+{number:6,title:"Episode 6",season:1,driveLink:""},
+{number:7,title:"Episode 7",season:1,driveLink:""},
+{number:8,title:"Episode 8",season:1,driveLink:""},
+{number:9,title:"Episode 9",season:1,driveLink:""},
+{number:10,title:"Episode 10",season:1,driveLink:""},
+{number:11,title:"Episode 11",season:1,driveLink:""},
+{number:12,title:"Episode 12",season:1,driveLink:""}
+];
+
+
+/* ==================================
+   GOOGLE DRIVE LINK CONVERTER
+================================== */
+
+function getGoogleDrivePreview(link){
+
+if(!link) return "";
+
+const match = link.match(/\/file\/d\/([^/]+)/);
+
+if(match && match[1]){
+return "https://drive.google.com/file/d/"+match[1]+"/preview";
+}
+
+return "";
+}
+
+
+/* ==================================
+   EPISODE DISPLAY
+================================== */
+
 const grid=document.getElementById("grid");
+
 function render(){
+
 const q=document.getElementById("search").value.toLowerCase();
+const selectedSeason=document.getElementById("season").value;
+
 grid.innerHTML="";
-const found=episodes.filter(e=>e.title.toLowerCase().includes(q)||String(e.number).includes(q));
-if(!found.length){grid.innerHTML="<p>No episodes found.</p>";return}
-found.forEach(e=>{
-const d=document.createElement("div");
-d.className="episode";
-d.innerHTML=`<small>SEASON 1 • EPISODE ${e.number}</small><h3>${e.title}</h3><p>Black Torch demo episode entry.</p><button>▶ WATCH NOW</button>`;
-d.querySelector("button").onclick=()=>play(e);
-grid.appendChild(d);
+
+const found=episodes.filter(e=>{
+
+const matchesSearch =
+e.title.toLowerCase().includes(q) ||
+String(e.number).includes(q);
+
+const matchesSeason =
+selectedSeason==="all" ||
+String(e.season)===selectedSeason;
+
+return matchesSearch && matchesSeason;
+
 });
+
+if(!found.length){
+grid.innerHTML="<p>No episodes found.</p>";
+return;
 }
+
+found.forEach(e=>{
+
+const d=document.createElement("div");
+
+d.className="episode";
+
+d.innerHTML=`
+<small>SEASON ${e.season} • EPISODE ${e.number}</small>
+<h3>${e.title}</h3>
+<p>Black Torch episode.</p>
+<button type="button">▶ WATCH NOW</button>
+`;
+
+d.querySelector("button").onclick=()=>play(e);
+
+grid.appendChild(d);
+
+});
+
+}
+
+
+/* ==================================
+   PLAY EPISODE
+================================== */
+
 function play(e){
-const v=document.getElementById("video");
-document.getElementById("playerTitle").textContent="BLACK TORCH — Episode "+e.number;
-v.src=`videos/black-torch/season-1/episode-${e.number}.mp4`;
-v.load();
-document.getElementById("watch").scrollIntoView({behavior:"smooth"});
-v.play().catch(()=>{});
+
+const video=document.getElementById("video");
+const drivePlayer=document.getElementById("drivePlayer");
+const title=document.getElementById("playerTitle");
+const note=document.getElementById("playerNote");
+
+title.textContent="BLACK TORCH — "+e.title;
+
+const previewUrl=getGoogleDrivePreview(e.driveLink);
+
+/* Stop previous video */
+
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+drivePlayer.src="";
+
+if(previewUrl){
+
+/* Google Drive video */
+
+video.style.display="none";
+drivePlayer.style.display="block";
+drivePlayer.src=previewUrl;
+
+note.textContent="Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link – Viewer.";
+
+}else{
+
+/* Local MP4 fallback */
+
+drivePlayer.style.display="none";
+video.style.display="block";
+
+video.src=`videos/black-torch/season-${e.season}/episode-${e.number}.mp4`;
+
+video.load();
+
+note.textContent="Google Drive link not added. Trying the local MP4 video.";
+
+video.play().catch(()=>{});
+
 }
+
+document.getElementById("watch").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ==================================
+   SEARCH AND SEASON FILTER
+================================== */
+
 document.getElementById("search").addEventListener("input",render);
+document.getElementById("season").addEventListener("change",render);
+
 render();
+
 </script>
+
 </body>
 </html>
+```
