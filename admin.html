@@ -1,1034 +1,1132 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin | Anime X Studio</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | ANIME X STUDIO</title>
 
 <style>
-:root{
-  --bg:#070711;
-  --panel:#111225;
-  --line:rgba(151,139,255,.22);
-  --purple:#8b5cf6;
-  --blue:#38bdf8;
-  --text:#f4f3ff;
-  --muted:#a6a4c4;
-  --danger:#fb5575;
-  --good:#4adea2;
-  --shadow:0 18px 55px rgba(0,0,0,.38)
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#1d1d1d;
+  --gold:#ffad55;
+  --text:#fff;
+  --muted:#aaa;
+  --border:#333;
+  --red:#d94343;
+  --green:#238b57;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0!important;
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+button,input,textarea,select {font:inherit}
+
+button {cursor:pointer}
+
+.hidden {display:none!important}
+
+.login-screen {
   min-height:100vh;
-  color:var(--text)!important;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(110,65,230,.22),transparent 38%),
-    radial-gradient(ellipse at 90% 15%,rgba(30,144,255,.13),transparent 32%),
-    linear-gradient(145deg,#070711,#0b0c1b 55%,#080a14)!important;
-  font-family:Inter,Arial,sans-serif!important
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
-a{color:inherit}
-.topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;padding:17px clamp(18px,5vw,70px)!important;
-  background:rgba(8,9,22,.88)!important;
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);
-  box-shadow:0 8px 30px rgba(0,0,0,.18)
+
+.login-box {
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px;
 }
-.brand{font-size:19px!important;font-weight:900;letter-spacing:2px;text-decoration:none}
-.brand span{color:#a78bfa!important}
-.topbar nav a{
-  padding:10px 16px;border:1px solid var(--line);
-  border-radius:10px;text-decoration:none;color:#d8d5ff
+
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  text-align:center;
+  margin-bottom:25px;
 }
-.wrap.admin-wrap{
-  width:min(1200px,calc(100% - 34px))!important;
-  max-width:1200px;margin:0 auto!important;padding:38px 0 70px!important
+
+.login-box h2 {
+  text-align:center;
+  margin-bottom:25px;
 }
-.admin-intro{
-  padding:32px 34px!important;margin-bottom:24px!important;
-  border:1px solid var(--line);border-radius:22px;
-  background:linear-gradient(120deg,rgba(91,55,180,.28),rgba(21,34,69,.45)),rgba(17,18,37,.75);
-  box-shadow:var(--shadow);position:relative;overflow:hidden
+
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  margin:7px 0 15px;
+  background:#090909;
+  color:white;
+  border:1px solid #444;
+  border-radius:7px;
+  outline:none;
 }
-.admin-intro:after{
-  content:"";position:absolute;width:240px;height:240px;
-  right:-65px;top:-130px;border-radius:50%;
-  border:1px solid rgba(167,139,250,.28);
-  box-shadow:0 0 0 25px rgba(139,92,246,.04),0 0 0 55px rgba(56,189,248,.035)
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--gold);
 }
-.eyebrow{color:#9c83ff!important;font-size:11px!important;letter-spacing:3px;font-weight:800}
-.admin-intro h1{font-size:clamp(30px,5vw,46px)!important;margin:9px 0!important;letter-spacing:-1.5px}
-.muted{color:var(--muted)!important;line-height:1.6}
-.panel{
-  background:linear-gradient(160deg,rgba(22,24,48,.96),rgba(13,15,31,.98))!important;
-  border:1px solid var(--line)!important;border-radius:18px!important;
-  padding:24px!important;margin:0 0 22px!important;box-shadow:var(--shadow)
+
+textarea {
+  min-height:100px;
+  resize:vertical;
 }
-.panel h2,.panel h3{color:#f7f5ff!important;margin:0 0 18px!important}
-.panel h2{font-size:22px}.panel h3{font-size:18px}
-.narrow{max-width:470px;margin:30px auto!important}
-.form{display:grid;gap:15px}
-.form label{
-  display:grid;gap:8px;color:#d9d7f2;
-  font-size:13px;font-weight:650
+
+label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
 }
-input,textarea,select{
-  width:100%;min-width:0;padding:12px 13px!important;
-  border-radius:10px!important;border:1px solid rgba(166,164,220,.22)!important;
-  background:#090b1b!important;color:#f5f4ff!important;
-  font:inherit!important;outline:none;transition:.2s
+
+.btn {
+  padding:11px 17px;
+  border:0;
+  border-radius:7px;
+  background:var(--gold);
+  color:#111;
+  font-weight:bold;
 }
-input:focus,textarea:focus,select:focus{
-  border-color:#8b5cf6!important;box-shadow:0 0 0 3px rgba(139,92,246,.15)
+
+.btn:hover {opacity:.85}
+
+.btn-full {width:100%}
+
+.btn-red {
+  background:var(--red);
+  color:white;
 }
-input::placeholder,textarea::placeholder{color:#777894}
-textarea{resize:vertical;min-height:80px}
-.form label.check{display:flex;align-items:center;gap:10px;flex-direction:row}
-.form label.check input{width:17px;height:17px;accent-color:#8b5cf6}
-.btn,.danger-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:0!important;border-radius:10px!important;padding:11px 17px!important;
-  font-weight:800!important;font-size:12px!important;letter-spacing:.5px;
-  cursor:pointer;transition:.2s
+
+.btn-green {
+  background:var(--green);
+  color:white;
 }
-.btn{
-  color:#fff!important;background:linear-gradient(110deg,#7544df,#3b82f6)!important;
-  box-shadow:0 7px 22px rgba(101,75,220,.22)
+
+.message {
+  color:var(--gold);
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.5;
 }
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.btn-outline{
-  background:rgba(139,92,246,.08)!important;
-  border:1px solid rgba(167,139,250,.42)!important;
-  color:#dcd5ff!important;box-shadow:none
+
+/* ADMIN LAYOUT */
+
+.admin-layout {
+  display:flex;
+  min-height:100vh;
 }
-.danger-btn{
-  background:rgba(251,85,117,.12)!important;
-  border:1px solid rgba(251,85,117,.35)!important;color:#ff91a7!important
+
+.sidebar {
+  width:245px;
+  background:#101010;
+  border-right:1px solid var(--border);
+  padding:22px 15px;
+  flex-shrink:0;
 }
-.dashboard-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;margin-bottom:18px
+
+.sidebar-logo {
+  text-align:center;
+  color:var(--gold);
+  font-size:21px;
+  font-weight:bold;
+  padding:12px 5px 25px;
+  border-bottom:1px solid var(--border);
 }
-.dashboard-head h2,.dashboard-head h3{margin:0!important}
-#dashboard>.dashboard-head{
-  padding:18px 21px;border:1px solid var(--line);
-  border-radius:15px;background:rgba(17,18,37,.8)
+
+.menu {
+  margin-top:25px;
+  display:grid;
+  gap:8px;
 }
-.admin-columns{
-  display:grid!important;grid-template-columns:1fr 1fr;
-  gap:22px!important;align-items:start
+
+.menu button {
+  text-align:left;
+  padding:13px;
+  background:transparent;
+  color:#bbb;
+  border:0;
+  border-radius:7px;
 }
-.admin-columns>.panel{margin:0!important}
-.admin-columns hr{border:0;border-top:1px solid var(--line);margin:25px 0}
-#drivePreviewBox{
-  padding:10px;border:1px solid rgba(56,189,248,.25);
-  border-radius:14px;background:#070914
+
+.menu button:hover,
+.menu button.active {
+  background:var(--gold);
+  color:#111;
 }
-#drivePreview{display:block;max-width:100%}
-#driveTestMessage{font-size:12px;margin:4px 0}
-.success{color:var(--good)!important}
-.error{color:#ff7895!important}
-.admin-list{display:grid;gap:10px}
-.admin-row{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:15px 16px;border:1px solid rgba(151,139,255,.16);
-  border-radius:12px;background:rgba(8,10,25,.72)
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:25px;
 }
-.admin-row strong{display:block;color:#f0eeff;margin-bottom:5px}
-.admin-row small{color:var(--muted);font-size:11px}
-.row-actions{display:flex;gap:8px;flex-wrap:wrap}
-.select-help{
-  padding:12px;border:1px solid rgba(56,189,248,.2);
-  border-radius:10px;background:rgba(56,189,248,.06);
-  color:#b9dfff;font-size:12px;line-height:1.6
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px 20px;
+  border-radius:10px;
+  margin-bottom:25px;
 }
-footer{
-  padding:22px!important;text-align:center;color:#777895!important;
-  border-top:1px solid var(--line);background:#080916
+
+.topbar h2 {
+  color:var(--gold);
+  margin:0;
 }
-[hidden]{display:none!important}
-@media(max-width:850px){.admin-columns{grid-template-columns:1fr!important}}
-@media(max-width:560px){
-  .wrap.admin-wrap{width:calc(100% - 22px)!important;padding-top:22px!important}
-  .admin-intro{padding:24px 20px!important}
-  .panel{padding:18px!important}
-  .topbar{padding:13px 15px!important}
-  .brand{font-size:15px!important;letter-spacing:1px}
-  .topbar nav a{font-size:12px;padding:9px 11px}
-  .admin-row{align-items:flex-start;flex-direction:column}
-  .row-actions{width:100%}
-  .row-actions button{flex:1}
-  .dashboard-head{align-items:flex-start}
-  #drivePreview{height:230px!important}
+
+.section {display:none}
+.section.active {display:block}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-bottom:22px;
+}
+
+.stat-card,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+
+.stat-card h3 {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.stat-number {
+  color:var(--gold);
+  font-size:28px;
+  font-weight:bold;
+}
+
+.panel {margin-bottom:22px}
+
+.panel h3 {
+  color:var(--gold);
+  margin-top:0;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 15px;
+}
+
+.full {grid-column:1/-1}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td {
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+th {color:var(--gold)}
+td {color:#ddd}
+
+.poster {
+  width:48px;
+  height:60px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.small-btn {
+  border:0;
+  border-radius:5px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.edit-btn {
+  background:#d99a42;
+  color:#111;
+}
+
+.delete-btn {
+  background:var(--red);
+  color:white;
+}
+
+.publish-btn {
+  background:var(--green);
+  color:white;
+}
+
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  background:#333;
+}
+
+.status.published {
+  color:#8cf0ad;
+  background:#17432a;
+}
+
+.status.hidden-status {
+  color:#ffb2b2;
+  background:#492222;
+}
+
+@media(max-width:850px) {
+  .admin-layout {flex-direction:column}
+  .sidebar {
+    width:100%;
+    min-height:auto;
+  }
+  .menu {
+    display:flex;
+    flex-wrap:wrap;
+  }
+  .menu button {flex:1 1 130px}
+  .main {padding:15px}
+}
+
+@media(max-width:550px) {
+  .stats {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .topbar {padding:14px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a class="brand" href="index.html">ANIME <span>X STUDIO</span></a>
-  <nav><a href="index.html">View Website</a></nav>
-</header>
+<!-- LOGIN -->
 
-<main class="wrap admin-wrap">
-
-  <section class="admin-intro">
-    <p class="eyebrow">CONTROL CENTER</p>
-    <h1>Admin Panel</h1>
-    <p class="muted">Manage your Anime X Studio content from one place.</p>
-  </section>
-
-  <!-- LOGIN -->
-  <section id="loginPanel" class="panel narrow">
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="logo">ANIME X STUDIO</div>
     <h2>Admin Login</h2>
-    <form id="loginForm" class="form">
-      <label>Email
-        <input id="email" type="email" required autocomplete="username">
-      </label>
-      <label>Password
-        <input id="password" type="password" required autocomplete="current-password">
-      </label>
-      <button class="btn" type="submit">Sign In</button>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" required
+             placeholder="Admin email">
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" required
+             placeholder="Password">
+
+      <button class="btn btn-full" type="submit">
+        LOGIN TO ADMIN
+      </button>
     </form>
-    <p id="loginMessage" class="error"></p>
-  </section>
 
-  <!-- DASHBOARD -->
-  <section id="dashboard" hidden>
+    <div class="message" id="loginMessage"></div>
+  </div>
+</div>
 
-    <div class="dashboard-head">
-      <h2>Content Manager</h2>
-      <button id="logout" class="btn btn-outline">Sign Out</button>
+<!-- ADMIN PANEL -->
+
+<div class="admin-layout hidden" id="adminPanel">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">ANIME X STUDIO</div>
+
+    <div class="menu">
+      <button class="active" data-page="dashboard">📊 Dashboard</button>
+      <button data-page="addAnime">➕ Add New Anime</button>
+      <button data-page="manageAnime">🎬 Manage Anime</button>
+      <button data-page="seasons">📚 Manage Seasons</button>
+      <button data-page="episodes">▶ Manage Episodes</button>
+      <button data-page="settings">⚙ Website Settings</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div>
+        <span id="adminEmail"></span>
+        <button class="btn btn-red" id="logoutBtn">Logout</button>
+      </div>
     </div>
 
-    <p id="adminMessage" class="muted"></p>
+    <!-- DASHBOARD -->
 
-    <div class="admin-columns">
+    <section class="section active" id="dashboard">
 
-      <!-- ADD ANIME -->
-      <section class="panel">
-        <h3>Add Anime</h3>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Anime</h3>
+          <div class="stat-number" id="totalAnime">0</div>
+        </div>
 
-        <form id="animeForm" class="form">
-          <input id="aId" type="hidden">
+        <div class="stat-card">
+          <h3>Published Anime</h3>
+          <div class="stat-number" id="publishedAnime">0</div>
+        </div>
 
-          <label>Anime title *
-            <input id="aTitle" required>
-          </label>
+        <div class="stat-card">
+          <h3>Hidden Anime</h3>
+          <div class="stat-number" id="hiddenAnime">0</div>
+        </div>
+      </div>
 
-          <label>Slug *
-            <input id="aSlug" required placeholder="solo-leveling">
-          </label>
+      <div class="panel">
+        <h3>Welcome to Admin Dashboard</h3>
+        <p style="color:#aaa;line-height:1.7">
+          Manage your anime, seasons and episodes from here.
+          Changes saved here are stored in your Supabase database.
+        </p>
+      </div>
 
-          <label>Synopsis
-            <textarea id="aSynopsis" rows="3"></textarea>
-          </label>
+    </section>
 
-          <label>Poster image URL
-            <input id="aPoster" type="url">
-          </label>
+    <!-- ADD ANIME -->
 
-          <label>Banner image URL
-            <input id="aBanner" type="url">
-          </label>
+    <section class="section" id="addAnime">
 
-          <label>Genres (comma separated)
-            <input id="aGenres" placeholder="Action, Fantasy">
-          </label>
+      <div class="panel">
+        <h3 id="animeFormTitle">Add New Anime</h3>
 
-          <label>Studio
-            <input id="aStudio">
-          </label>
+        <form id="animeForm" class="form-grid">
 
-          <label>Release year
-            <input id="aYear" type="number" min="1900" max="2100">
-          </label>
+          <input type="hidden" id="editAnimeId">
 
-          <label>Status
-            <select id="aStatus">
-              <option>Ongoing</option>
-              <option>Completed</option>
-              <option>Upcoming</option>
-            </select>
-          </label>
-
-          <label class="check">
-            <input id="aFeatured" type="checkbox"> Featured
-          </label>
-
-          <label class="check">
-            <input id="aPublished" type="checkbox" checked> Published
-          </label>
-
-          <div class="dashboard-head">
-            <button class="btn" type="submit">Save Anime</button>
-            <button id="cancelEdit" class="btn btn-outline" type="button" hidden>Cancel Edit</button>
+          <div>
+            <label>Anime Name *</label>
+            <input id="animeTitle" required
+                   placeholder="Naruto">
           </div>
+
+          <div>
+            <label>URL Slug *</label>
+            <input id="animeSlug" required
+                   placeholder="naruto">
+          </div>
+
+          <div>
+            <label>Release Year</label>
+            <input type="number" id="animeYear"
+                   placeholder="2026">
+          </div>
+
+          <div>
+            <label>Status</label>
+            <select id="animeStatus">
+              <option value="Ongoing">Ongoing</option>
+              <option value="Completed">Completed</option>
+              <option value="Upcoming">Upcoming</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Genres</label>
+            <input id="animeGenre"
+                   placeholder="Action, Adventure, Fantasy">
+          </div>
+
+          <div>
+            <label>Poster Image URL</label>
+            <input type="url" id="animePoster"
+                   placeholder="https://example.com/poster.jpg">
+          </div>
+
+          <div class="full">
+            <label>Banner Image URL</label>
+            <input type="url" id="animeBanner"
+                   placeholder="https://example.com/banner.jpg">
+          </div>
+
+          <div class="full">
+            <label>Description / Story</label>
+            <textarea id="animeDescription"
+                      placeholder="Write anime story..."></textarea>
+          </div>
+
+          <div class="full">
+            <button type="submit" class="btn" id="saveAnimeBtn">
+              SAVE ANIME
+            </button>
+            <button type="button" class="btn btn-red hidden"
+                    id="cancelEditBtn">
+              CANCEL EDIT
+            </button>
+          </div>
+
         </form>
-      </section>
 
-      <!-- SEASON AND EPISODE -->
-      <section class="panel">
+        <div class="message" id="animeMessage"></div>
+      </div>
 
+    </section>
+
+    <!-- MANAGE ANIME -->
+
+    <section class="section" id="manageAnime">
+
+      <div class="panel">
+        <h3>All Anime</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Poster</th>
+                <th>Name</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Published</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="animeTable">
+              <tr><td colspan="6">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SEASONS -->
+
+    <section class="section" id="seasons">
+
+      <div class="panel">
         <h3>Add Season</h3>
 
-        <form id="seasonForm" class="form">
-          <label>Select anime
-            <select id="seasonAnime" required></select>
-          </label>
+        <form id="seasonForm">
+          <label>Select Anime</label>
+          <select id="seasonAnime" required></select>
 
-          <label>Season number
-            <input id="seasonNumber" type="number" min="1" required>
-          </label>
+          <label>Season Number</label>
+          <input type="number" id="seasonNumber"
+                 min="1" required placeholder="1">
 
-          <label>Season title
-            <input id="seasonTitle" placeholder="Season 1">
-          </label>
+          <label>Season Title</label>
+          <input id="seasonTitle" placeholder="Season 1">
 
-          <button class="btn" type="submit">Save Season</button>
+          <button class="btn" type="submit">SAVE SEASON</button>
         </form>
 
-        <hr>
+        <div class="message" id="seasonMessage"></div>
+      </div>
 
+      <div class="panel">
+        <h3>Existing Seasons</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Anime</th>
+                <th>Season</th>
+                <th>Title</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="seasonTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- EPISODES -->
+
+    <section class="section" id="episodes">
+
+      <div class="panel">
         <h3>Add Episode</h3>
 
-        <form id="episodeForm" class="form">
+        <form id="episodeForm">
 
-          <!-- NEW: SELECT ANIME FIRST -->
-          <label>Select Anime *
-            <select id="episodeAnime" required>
-              <option value="">Loading Anime...</option>
-            </select>
-          </label>
+          <label>Select Season</label>
+          <select id="episodeSeason" required></select>
 
-          <div class="select-help">
-            پہلے Anime منتخب کریں۔ اس کے بعد نیچے صرف اسی Anime کے Seasons دکھائی دیں گے۔
-          </div>
+          <label>Episode Number</label>
+          <input type="number" id="episodeNumber"
+                 min="1" required placeholder="1">
 
-          <!-- SEASONS FILTERED BY SELECTED ANIME -->
-          <label>Select Season *
-            <select id="episodeSeason" required disabled>
-              <option value="">First select an Anime</option>
-            </select>
-          </label>
+          <label>Episode Title</label>
+          <input id="episodeTitle" placeholder="Episode 1">
 
-          <label>Episode number
-            <input id="episodeNumber" type="number" min="1" required>
-          </label>
+          <label>Google Drive / Video Link</label>
+          <input type="url" id="episodeVideo"
+                 placeholder="https://drive.google.com/file/d/...">
 
-          <label>Episode title
-            <input id="episodeTitle" required>
-          </label>
+          <label>Thumbnail Image URL</label>
+          <input type="url" id="episodeThumbnail"
+                 placeholder="https://example.com/image.jpg">
 
-          <label>Description
-            <textarea id="episodeDescription" rows="2"></textarea>
-          </label>
-
-          <label>Thumbnail URL
-            <input id="episodeThumbnail" type="url">
-          </label>
-
-          <label>Google Drive Account
-            <select id="driveAccount">
-              <option value="account1">Google Drive Account 1</option>
-              <option value="account2">Google Drive Account 2</option>
-              <option value="account3">Google Drive Account 3</option>
-              <option value="account4">Google Drive Account 4</option>
-              <option value="account5">Google Drive Account 5</option>
-              <option value="account6">Google Drive Account 6</option>
-            </select>
-          </label>
-
-          <label>Google Drive Video Share Link
-            <input id="episodeVideo" type="url"
-              placeholder="Paste Google Drive share link here" required>
-          </label>
-
-          <button id="testDriveVideo" class="btn btn-outline" type="button">
-            TEST GOOGLE DRIVE VIDEO
-          </button>
-
-          <p id="driveTestMessage" class="muted" aria-live="polite"></p>
-
-          <div id="drivePreviewBox" hidden style="margin-top:15px">
-            <iframe id="drivePreview"
-              title="Google Drive video preview"
-              style="width:100%;height:350px;border:0;border-radius:10px;background:#000"
-              allow="autoplay; fullscreen"
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <label>Duration
-            <input id="episodeDuration" placeholder="24 min">
-          </label>
-
-          <label class="check">
-            <input id="episodePublished" type="checkbox" checked> Published
-          </label>
-
-          <button class="btn" type="submit">Save Episode</button>
+          <button class="btn" type="submit">SAVE EPISODE</button>
         </form>
-      </section>
 
-    </div>
-
-    <!-- EXISTING ANIME -->
-    <section class="panel">
-      <div class="dashboard-head">
-        <h3>Existing Anime</h3>
-        <button id="refresh" class="btn btn-outline">Refresh</button>
+        <div class="message" id="episodeMessage"></div>
       </div>
-      <div id="animeAdminList" class="admin-list"></div>
+
+      <div class="panel">
+        <h3>Existing Episodes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Episode</th>
+                <th>Title</th>
+                <th>Video Link</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="episodeTable"></tbody>
+          </table>
+        </div>
+      </div>
+
     </section>
 
-    <!-- EXISTING SEASONS -->
-    <section class="panel">
-      <h3>Existing Seasons</h3>
-      <div id="seasonAdminList" class="admin-list"></div>
+    <!-- SETTINGS -->
+
+    <section class="section" id="settings">
+      <div class="panel">
+        <h3>Website Settings</h3>
+        <p style="color:#aaa;line-height:1.7">
+          Global theme settings and other website options
+          will be connected in the next stage.
+        </p>
+      </div>
     </section>
 
-    <!-- EXISTING EPISODES -->
-    <section class="panel">
-      <h3>Existing Episodes</h3>
-      <div id="episodeAdminList" class="admin-list"></div>
-    </section>
-
-  </section>
-</main>
-
-<footer>ANIME X STUDIO • ADMIN</footer>
+  </main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<script src="js/config.js"></script>
 
 <script>
 const $ = id => document.getElementById(id);
 
-const loginPanel = $("loginPanel");
-const dashboard = $("dashboard");
+let animeList = [];
+let seasonList = [];
+let episodeList = [];
 
-let animeCache = [];
-let seasonCache = [];
-let episodeCache = [];
-
-function message(id, text, isError = false) {
-  $(id).textContent = text;
-  $(id).className = isError ? "error" : "success";
+function showMessage(id, message) {
+  $(id).textContent = message;
 }
 
-function slugify(s) {
-  return s.toLowerCase().trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function escapeHtml(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+function showPage(page, title) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  $(page).classList.add("active");
+
+  document.querySelectorAll(".menu button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  $("pageTitle").textContent = title;
 }
 
-// AUTO SLUG
-$("aTitle").addEventListener("input", () => {
-  if (!$("aSlug").dataset.edited) {
-    $("aSlug").value = slugify($("aTitle").value);
-  }
+document.querySelectorAll(".menu button").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+    showPage(page, button.textContent.trim());
+
+    if (page === "dashboard") loadDashboard();
+    if (page === "manageAnime") loadAnime();
+    if (page === "seasons") loadSeasons();
+    if (page === "episodes") loadEpisodes();
+  });
 });
 
-$("aSlug").addEventListener("input", () => {
-  $("aSlug").dataset.edited = "yes";
-});
+/* AUTHENTICATION */
 
-// CHECK ADMIN
-async function isAdmin(user) {
-  if (!user) return false;
+async function checkAdmin() {
+  try {
+    const {data:sessionData, error:sessionError} =
+      await supabaseClient.auth.getSession();
 
-  const { data, error } = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
+    if (sessionError) throw sessionError;
 
-  if (error) {
-    console.error("Admin check error:", error);
-    return false;
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      $("loginScreen").classList.remove("hidden");
+      $("adminPanel").classList.add("hidden");
+      return;
+    }
+
+    const {data:admin, error} = await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!admin) {
+      await supabaseClient.auth.signOut();
+      $("loginMessage").textContent =
+        "This account is not registered as an admin.";
+      return;
+    }
+
+    $("loginScreen").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    $("adminEmail").textContent = user.email || "Admin";
+
+    await loadDashboard();
+    await loadAnime();
+    await loadSeasons();
+    await loadEpisodes();
+
+  } catch(error) {
+    $("loginScreen").classList.remove("hidden");
+    showMessage("loginMessage", error.message);
   }
-
-  return !!data;
 }
 
-// AUTH UI
-async function setAuthUI() {
-  const { data, error } = await db.auth.getUser();
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-  if (error) {
-    message("loginMessage", error.message, true);
-    return;
-  }
+  showMessage("loginMessage", "Checking login...");
 
-  const user = data.user;
-  const allowed = await isAdmin(user);
-
-  loginPanel.hidden = allowed;
-  dashboard.hidden = !allowed;
-
-  if (allowed) {
-    await refreshData();
-  } else if (user) {
-    message("loginMessage",
-      "This account is not registered as an admin.", true);
-  }
-}
-
-// LOGIN
-$("loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  message("loginMessage", "Signing in...");
-
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
+  const {error} = await supabaseClient.auth.signInWithPassword({
+    email:$("loginEmail").value.trim(),
+    password:$("loginPassword").value
   });
 
   if (error) {
-    message("loginMessage", error.message, true);
+    showMessage("loginMessage", error.message);
     return;
   }
 
-  await setAuthUI();
+  await checkAdmin();
 });
 
-// LOGOUT
-$("logout").addEventListener("click", async () => {
-  const { error } = await db.auth.signOut();
+$("logoutBtn").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  location.reload();
+});
+
+/* DASHBOARD */
+
+async function loadDashboard() {
+  const {data, error} = await supabaseClient
+    .from("anime")
+    .select("id,is_published");
 
   if (error) {
-    message("adminMessage", error.message, true);
+    console.error(error);
     return;
   }
 
-  await setAuthUI();
+  const rows = data || [];
+
+  $("totalAnime").textContent = rows.length;
+  $("publishedAnime").textContent =
+    rows.filter(item => item.is_published).length;
+  $("hiddenAnime").textContent =
+    rows.filter(item => !item.is_published).length;
+}
+
+/* ANIME */
+
+function makeSlug(value) {
+  return value.toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
+
+$("animeTitle").addEventListener("input", () => {
+  if (!$("editAnimeId").value) {
+    $("animeSlug").value = makeSlug($("animeTitle").value);
+  }
 });
 
-$("refresh").addEventListener("click", refreshData);
-
-// LOAD DATABASE
-async function refreshData() {
-  message("adminMessage", "Loading database...");
-
-  const previousSeasonAnime = $("seasonAnime").value;
-  const previousEpisodeAnime = $("episodeAnime").value;
-
-  const { data: anime, error } = await db
+async function loadAnime() {
+  const {data, error} = await supabaseClient
     .from("anime")
     .select("*")
-    .order("title");
+    .order("created_at",{ascending:false});
 
   if (error) {
-    message("adminMessage", error.message, true);
+    showMessage("animeMessage", error.message);
     return;
   }
 
-  animeCache = anime || [];
+  animeList = data || [];
 
-  // Fill both Anime dropdowns
-  fillAnimeDropdowns(previousSeasonAnime, previousEpisodeAnime);
+  $("animeTable").innerHTML = animeList.map(item => `
+    <tr>
+      <td>
+        ${item.poster_url
+          ? `<img class="poster" src="${escapeHTML(item.poster_url)}" alt="">`
+          : "No image"}
+      </td>
+      <td>${escapeHTML(item.title)}</td>
+      <td>${escapeHTML(item.release_year || "-")}</td>
+      <td>${escapeHTML(item.status || "-")}</td>
+      <td>
+        <span class="status ${item.is_published ? "published":"hidden-status"}">
+          ${item.is_published ? "Published":"Hidden"}
+        </span>
+      </td>
+      <td>
+        <div class="actions">
+          <button class="small-btn edit-btn"
+            onclick="editAnime('${item.id}')">Edit</button>
 
-  const { data: seasons, error: se } = await db
-    .from("seasons")
-    .select("id,anime_id,season_number,title")
-    .order("season_number");
+          <button class="small-btn publish-btn"
+            onclick="togglePublish('${item.id}',${!item.is_published})">
+            ${item.is_published ? "Hide":"Publish"}
+          </button>
 
-  if (se) {
-    message("adminMessage", se.message, true);
-    return;
-  }
+          <button class="small-btn delete-btn"
+            onclick="deleteAnime('${item.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="6">No anime added yet.</td></tr>`;
 
-  seasonCache = seasons || [];
-
-  // Fill Episode Season dropdown according to selected Anime
-  updateEpisodeSeasonSelect();
-
-  const { data: eps, error: ee } = await db
-    .from("episodes")
-    .select("id,season_id,episode_number,title,published,drive_account")
-    .order("episode_number");
-
-  if (ee) {
-    message("adminMessage", ee.message, true);
-    return;
-  }
-
-  episodeCache = eps || [];
-
-  renderAdminLists();
-
-  message("adminMessage", "Data loaded successfully.");
+  updateAnimeSelects();
+  await loadDashboard();
 }
 
-// FILL ANIME DROPDOWNS
-function fillAnimeDropdowns(previousSeasonAnime, previousEpisodeAnime) {
-  const options = animeCache.map(a =>
-    `<option value="${escapeHtml(a.id)}">${escapeHtml(a.title)}</option>`
-  ).join("");
+$("animeForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-  $("seasonAnime").innerHTML = options ||
-    '<option value="">No Anime added yet</option>';
+  const id = $("editAnimeId").value;
 
-  $("episodeAnime").innerHTML = options ||
-    '<option value="">No Anime added yet</option>';
-
-  if (animeCache.some(a => String(a.id) === String(previousSeasonAnime))) {
-    $("seasonAnime").value = previousSeasonAnime;
-  }
-
-  if (animeCache.some(a => String(a.id) === String(previousEpisodeAnime))) {
-    $("episodeAnime").value = previousEpisodeAnime;
-  }
-
-  $("seasonAnime").disabled = animeCache.length === 0;
-  $("episodeAnime").disabled = animeCache.length === 0;
-}
-
-// UPDATE EPISODE SEASONS BASED ON SELECTED ANIME
-function updateEpisodeSeasonSelect() {
-  const selectedAnimeId = $("episodeAnime").value;
-  const seasonSelect = $("episodeSeason");
-
-  // Keep only seasons belonging to the selected Anime
-  const filteredSeasons = seasonCache.filter(s =>
-    String(s.anime_id) === String(selectedAnimeId)
-  );
-
-  if (!selectedAnimeId) {
-    seasonSelect.innerHTML =
-      '<option value="">First select an Anime</option>';
-    seasonSelect.disabled = true;
-    return;
-  }
-
-  if (!filteredSeasons.length) {
-    seasonSelect.innerHTML =
-      '<option value="">No Season added for this Anime</option>';
-    seasonSelect.disabled = true;
-    return;
-  }
-
-  seasonSelect.innerHTML =
-    '<option value="">Select Season</option>' +
-    filteredSeasons.map(s =>
-      `<option value="${escapeHtml(s.id)}">
-        ${escapeHtml(s.title || ("Season " + s.season_number))}
-      </option>`
-    ).join("");
-
-  seasonSelect.disabled = false;
-}
-
-// When user changes Anime, update Season list
-$("episodeAnime").addEventListener("change", () => {
-  updateEpisodeSeasonSelect();
-  $("episodeSeason").value = "";
-});
-
-// ANIME LISTS
-function renderAdminLists() {
-
-  $("animeAdminList").innerHTML = animeCache.length
-    ? animeCache.map(a => `
-      <div class="admin-row">
-        <div>
-          <strong>${escapeHtml(a.title)}</strong>
-          <small>${escapeHtml(a.slug)} · ${a.published ? "Published" : "Hidden"}</small>
-        </div>
-        <div class="row-actions">
-          <button class="btn btn-outline" data-edit-anime="${escapeHtml(a.id)}">Edit</button>
-          <button class="danger-btn" data-delete-anime="${escapeHtml(a.id)}">Delete</button>
-        </div>
-      </div>
-    `).join("")
-    : '<p class="muted">No anime added yet.</p>';
-
-  $("animeAdminList").querySelectorAll("[data-delete-anime]").forEach(b => {
-    b.addEventListener("click", () => deleteAnime(b.dataset.deleteAnime));
-  });
-
-  $("animeAdminList").querySelectorAll("[data-edit-anime]").forEach(b => {
-    b.addEventListener("click", () => editAnime(b.dataset.editAnime));
-  });
-
-  // SEASON LIST
-  $("seasonAdminList").innerHTML = seasonCache.length
-    ? seasonCache.map(s => {
-      const a = animeCache.find(x =>
-        String(x.id) === String(s.anime_id)
-      );
-
-      return `
-        <div class="admin-row">
-          <div>
-            <strong>
-              ${escapeHtml(a?.title || "Anime")} —
-              ${escapeHtml(s.title || ("Season " + s.season_number))}
-            </strong>
-          </div>
-          <button class="danger-btn" data-delete-season="${escapeHtml(s.id)}">Delete</button>
-        </div>
-      `;
-    }).join("")
-    : '<p class="muted">No seasons added yet.</p>';
-
-  $("seasonAdminList").querySelectorAll("[data-delete-season]").forEach(b => {
-    b.addEventListener("click", () => deleteSeason(b.dataset.deleteSeason));
-  });
-
-  // EPISODE LIST
-  $("episodeAdminList").innerHTML = episodeCache.length
-    ? episodeCache.map(ep => {
-      const season = seasonCache.find(x =>
-        String(x.id) === String(ep.season_id)
-      );
-      const a = animeCache.find(x =>
-        String(x.id) === String(season?.anime_id)
-      );
-
-      return `
-        <div class="admin-row">
-          <div>
-            <strong>
-              ${escapeHtml(a?.title || "Anime")} ·
-              S${escapeHtml(season?.season_number || "?")}
-              E${escapeHtml(ep.episode_number)}:
-              ${escapeHtml(ep.title)}
-            </strong>
-            <small>
-              ${ep.published ? "Published" : "Hidden"}
-              · Drive: ${escapeHtml(ep.drive_account || "account1")}
-            </small>
-          </div>
-          <button class="danger-btn" data-delete-episode="${escapeHtml(ep.id)}">Delete</button>
-        </div>
-      `;
-    }).join("")
-    : '<p class="muted">No episodes added yet.</p>';
-
-  $("episodeAdminList").querySelectorAll("[data-delete-episode]").forEach(b => {
-    b.addEventListener("click", () => deleteEpisode(b.dataset.deleteEpisode));
-  });
-}
-
-// SAVE ANIME
-$("animeForm").addEventListener("submit", async e => {
-  e.preventDefault();
+  const title = $("animeTitle").value.trim();
+  const slug = $("animeSlug").value.trim();
 
   const payload = {
-    title: $("aTitle").value.trim(),
-    slug: slugify($("aSlug").value),
-    synopsis: $("aSynopsis").value.trim(),
-    poster_url: $("aPoster").value.trim(),
-    banner_url: $("aBanner").value.trim(),
-    genres: $("aGenres").value.split(",").map(x => x.trim()).filter(Boolean),
-    studio: $("aStudio").value.trim(),
-    release_year: $("aYear").value ? Number($("aYear").value) : null,
-    status: $("aStatus").value,
-    featured: $("aFeatured").checked,
-    published: $("aPublished").checked
+    title,
+    slug,
+    description:$("animeDescription").value.trim(),
+    poster_url:$("animePoster").value.trim() || null,
+    banner_url:$("animeBanner").value.trim() || null,
+    genre:$("animeGenre").value.split(",")
+      .map(value => value.trim()).filter(Boolean),
+    release_year:$("animeYear").value
+      ? Number($("animeYear").value) : null,
+    status:$("animeStatus").value
   };
 
-  const editingId = $("aId").value;
-
-  const request = editingId
-    ? db.from("anime").update(payload).eq("id", editingId)
-    : db.from("anime").insert(payload);
-
-  const { error } = await request;
-
-  if (error) {
-    message("adminMessage", error.message, true);
+  if (!title || !slug) {
+    showMessage("animeMessage","Anime name and slug are required.");
     return;
   }
 
-  e.target.reset();
-  $("aId").value = "";
-  $("aPublished").checked = true;
-  $("aSlug").dataset.edited = "";
-  $("cancelEdit").hidden = true;
+  $("saveAnimeBtn").disabled = true;
 
-  message("adminMessage",
-    editingId ? "Anime updated successfully." : "Anime added successfully.");
+  let result;
 
-  await refreshData();
+  if (id) {
+    result = await supabaseClient
+      .from("anime")
+      .update(payload)
+      .eq("id",id);
+  } else {
+    result = await supabaseClient
+      .from("anime")
+      .insert([payload]);
+  }
+
+  $("saveAnimeBtn").disabled = false;
+
+  if (result.error) {
+    showMessage("animeMessage",result.error.message);
+    return;
+  }
+
+  showMessage("animeMessage",id
+    ? "Anime updated successfully!"
+    : "Anime added successfully!");
+
+  resetAnimeForm();
+  await loadAnime();
 });
 
-// SAVE SEASON
-$("seasonForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const animeId = $("seasonAnime").value;
-
-  if (!animeId) {
-    message("adminMessage", "Please add and select an Anime first.", true);
-    return;
-  }
-
-  const { error } = await db.from("seasons").insert({
-    anime_id: animeId,
-    season_number: Number($("seasonNumber").value),
-    title: $("seasonTitle").value.trim()
-  });
-
-  if (error) {
-    message("adminMessage", error.message, true);
-    return;
-  }
-
-  e.target.reset();
-
-  await refreshData();
-
-  // Select same Anime in Episode form after adding Season
-  $("episodeAnime").value = animeId;
-  updateEpisodeSeasonSelect();
-
-  message("adminMessage", "Season added successfully. Now you can add its episodes.");
-});
-
-// SAVE EPISODE
-$("episodeForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const selectedAnimeId = $("episodeAnime").value;
-  const selectedSeasonId = $("episodeSeason").value;
-
-  if (!selectedAnimeId || !selectedSeasonId) {
-    message("adminMessage", "Please select Anime and its Season first.", true);
-    return;
-  }
-
-  // Confirm selected season belongs to selected anime
-  const selectedSeason = seasonCache.find(s =>
-    String(s.id) === String(selectedSeasonId)
-  );
-
-  if (!selectedSeason ||
-      String(selectedSeason.anime_id) !== String(selectedAnimeId)) {
-    message("adminMessage", "Selected Season does not belong to this Anime.", true);
-    return;
-  }
-
-  const driveLink = $("episodeVideo").value.trim();
-
-  if (!convertDriveLinkToPreview(driveLink)) {
-    message("adminMessage",
-      "Please enter a valid Google Drive share link.", true);
-    $("episodeVideo").focus();
-    return;
-  }
-
-  const { error } = await db.from("episodes").insert({
-    season_id: selectedSeasonId,
-    episode_number: Number($("episodeNumber").value),
-    title: $("episodeTitle").value.trim(),
-    description: $("episodeDescription").value.trim(),
-    thumbnail_url: $("episodeThumbnail").value.trim(),
-    video_url: driveLink,
-    drive_account: $("driveAccount").value,
-    duration: $("episodeDuration").value.trim(),
-    published: $("episodePublished").checked
-  });
-
-  if (error) {
-    message("adminMessage", error.message, true);
-    return;
-  }
-
-  // Keep Anime and Season selected for adding next episode
-  const keepAnime = selectedAnimeId;
-  const keepSeason = selectedSeasonId;
-
-  e.target.reset();
-
-  $("episodeAnime").value = keepAnime;
-  updateEpisodeSeasonSelect();
-  $("episodeSeason").value = keepSeason;
-
-  $("episodePublished").checked = true;
-  $("driveAccount").value = "account1";
-  $("drivePreview").src = "about:blank";
-  $("drivePreviewBox").hidden = true;
-  $("driveTestMessage").textContent = "";
-
-  message("adminMessage", "Episode added successfully!");
-
-  await refreshData();
-
-  $("episodeAnime").value = keepAnime;
-  updateEpisodeSeasonSelect();
-  $("episodeSeason").value = keepSeason;
-});
-
-// EDIT ANIME
 function editAnime(id) {
-  const a = animeCache.find(x => String(x.id) === String(id));
-  if (!a) return;
+  const item = animeList.find(anime => anime.id === id);
+  if (!item) return;
 
-  $("aId").value = a.id;
-  $("aTitle").value = a.title || "";
-  $("aSlug").value = a.slug || "";
-  $("aSlug").dataset.edited = "yes";
-  $("aSynopsis").value = a.synopsis || "";
-  $("aPoster").value = a.poster_url || "";
-  $("aBanner").value = a.banner_url || "";
-  $("aGenres").value = (a.genres || []).join(", ");
-  $("aStudio").value = a.studio || "";
-  $("aYear").value = a.release_year || "";
-  $("aStatus").value = a.status || "Ongoing";
-  $("aFeatured").checked = !!a.featured;
-  $("aPublished").checked = !!a.published;
+  $("editAnimeId").value = item.id;
+  $("animeTitle").value = item.title || "";
+  $("animeSlug").value = item.slug || "";
+  $("animeYear").value = item.release_year || "";
+  $("animeStatus").value = item.status || "Ongoing";
+  $("animeGenre").value = (item.genre || []).join(", ");
+  $("animePoster").value = item.poster_url || "";
+  $("animeBanner").value = item.banner_url || "";
+  $("animeDescription").value = item.description || "";
 
-  $("cancelEdit").hidden = false;
+  $("animeFormTitle").textContent = "Edit Anime";
+  $("saveAnimeBtn").textContent = "UPDATE ANIME";
+  $("cancelEditBtn").classList.remove("hidden");
 
-  $("aTitle").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
+  showPage("addAnime","Edit Anime");
 }
 
-// CANCEL EDIT
-$("cancelEdit").addEventListener("click", () => {
+async function togglePublish(id, publish) {
+  const {error} = await supabaseClient
+    .from("anime")
+    .update({is_published:publish})
+    .eq("id",id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadAnime();
+}
+
+async function deleteAnime(id) {
+  if (!confirm("Are you sure you want to delete this anime? Its seasons and episodes will also be deleted.")) return;
+
+  const {error} = await supabaseClient
+    .from("anime")
+    .delete()
+    .eq("id",id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadAnime();
+}
+
+function resetAnimeForm() {
   $("animeForm").reset();
-  $("aId").value = "";
-  $("aPublished").checked = true;
-  $("aSlug").dataset.edited = "";
-  $("cancelEdit").hidden = true;
+  $("editAnimeId").value = "";
+  $("animeFormTitle").textContent = "Add New Anime";
+  $("saveAnimeBtn").textContent = "SAVE ANIME";
+  $("cancelEditBtn").classList.add("hidden");
+}
+
+$("cancelEditBtn").addEventListener("click", resetAnimeForm);
+
+/* ANIME DROPDOWNS */
+
+function updateAnimeSelects() {
+  const options = animeList.map(item =>
+    `<option value="${item.id}">${escapeHTML(item.title)}</option>`
+  ).join("");
+
+  $("seasonAnime").innerHTML =
+    `<option value="">Select Anime</option>` + options;
+}
+
+/* SEASONS */
+
+async function loadSeasons() {
+  const {data,error} = await supabaseClient
+    .from("seasons")
+    .select("*, anime(title)")
+    .order("season_number");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  seasonList = data || [];
+
+  $("seasonTable").innerHTML = seasonList.map(item => `
+    <tr>
+      <td>${escapeHTML(item.anime?.title || "Anime")}</td>
+      <td>${escapeHTML(item.season_number)}</td>
+      <td>${escapeHTML(item.title || "")}</td>
+      <td>
+        <button class="small-btn delete-btn"
+          onclick="deleteSeason('${item.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="4">No seasons yet.</td></tr>`;
+
+  updateSeasonSelect();
+}
+
+$("seasonForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const payload = {
+    anime_id:$("seasonAnime").value,
+    season_number:Number($("seasonNumber").value),
+    title:$("seasonTitle").value.trim()
+  };
+
+  const {error} = await supabaseClient
+    .from("seasons")
+    .insert([payload]);
+
+  if (error) {
+    showMessage("seasonMessage",error.message);
+    return;
+  }
+
+  $("seasonForm").reset();
+  showMessage("seasonMessage","Season added successfully!");
+
+  await loadSeasons();
 });
 
-// DELETE ANIME
-async function deleteAnime(id) {
-  if (!confirm("Delete this anime and all its seasons and episodes?")) return;
-
-  const { error } = await db.from("anime").delete().eq("id", id);
-
-  if (error) {
-    message("adminMessage", error.message, true);
-    return;
-  }
-
-  message("adminMessage", "Anime deleted.");
-  await refreshData();
-}
-
-// DELETE SEASON
 async function deleteSeason(id) {
-  if (!confirm("Delete this season and all its episodes?")) return;
+  if (!confirm("Delete this season and its episodes?")) return;
 
-  const { error } = await db.from("seasons").delete().eq("id", id);
+  const {error} = await supabaseClient
+    .from("seasons")
+    .delete()
+    .eq("id",id);
 
   if (error) {
-    message("adminMessage", error.message, true);
+    alert(error.message);
     return;
   }
 
-  message("adminMessage", "Season deleted.");
-  await refreshData();
+  await loadSeasons();
+  await loadEpisodes();
 }
 
-// DELETE EPISODE
+function updateSeasonSelect() {
+  $("episodeSeason").innerHTML =
+    `<option value="">Select Season</option>` +
+    seasonList.map(item => `
+      <option value="${item.id}">
+        ${escapeHTML(item.anime?.title || "Anime")}
+        - Season ${escapeHTML(item.season_number)}
+      </option>
+    `).join("");
+}
+
+/* EPISODES */
+
+async function loadEpisodes() {
+  const {data,error} = await supabaseClient
+    .from("episodes")
+    .select("*")
+    .order("episode_number");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  episodeList = data || [];
+
+  $("episodeTable").innerHTML = episodeList.map(item => `
+    <tr>
+      <td>${escapeHTML(item.episode_number)}</td>
+      <td>${escapeHTML(item.title || "")}</td>
+      <td>
+        ${item.video_url
+          ? `<a href="${escapeHTML(item.video_url)}"
+               target="_blank" rel="noopener"
+               style="color:var(--gold)">Open Link</a>`
+          : "No link"}
+      </td>
+      <td>
+        <button class="small-btn delete-btn"
+          onclick="deleteEpisode('${item.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="4">No episodes yet.</td></tr>`;
+}
+
+$("episodeForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const payload = {
+    season_id:$("episodeSeason").value,
+    episode_number:Number($("episodeNumber").value),
+    title:$("episodeTitle").value.trim(),
+    video_url:$("episodeVideo").value.trim() || null,
+    thumbnail_url:$("episodeThumbnail").value.trim() || null
+  };
+
+  const {error} = await supabaseClient
+    .from("episodes")
+    .insert([payload]);
+
+  if (error) {
+    showMessage("episodeMessage",error.message);
+    return;
+  }
+
+  $("episodeForm").reset();
+  showMessage("episodeMessage","Episode added successfully!");
+
+  await loadEpisodes();
+});
+
 async function deleteEpisode(id) {
   if (!confirm("Delete this episode?")) return;
 
-  const { error } = await db.from("episodes").delete().eq("id", id);
+  const {error} = await supabaseClient
+    .from("episodes")
+    .delete()
+    .eq("id",id);
 
   if (error) {
-    message("adminMessage", error.message, true);
+    alert(error.message);
     return;
   }
 
-  message("adminMessage", "Episode deleted.");
-  await refreshData();
+  await loadEpisodes();
 }
 
-// GOOGLE DRIVE SHARE LINK TO PREVIEW URL
-function convertDriveLinkToPreview(link) {
-  try {
-    const url = new URL(link);
+/* START */
 
-    if (url.hostname !== "drive.google.com") return "";
-
-    let fileId = "";
-    const fileMatch = url.pathname.match(/\/file\/d\/([^/]+)/);
-
-    if (fileMatch) {
-      fileId = fileMatch[1];
-    } else {
-      fileId = url.searchParams.get("id") || "";
-    }
-
-    if (!fileId) return "";
-
-    return "https://drive.google.com/file/d/" +
-      encodeURIComponent(fileId) + "/preview";
-
-  } catch (error) {
-    return "";
-  }
-}
-
-// TEST GOOGLE DRIVE VIDEO
-$("testDriveVideo").addEventListener("click", () => {
-  const link = $("episodeVideo").value.trim();
-  const previewUrl = convertDriveLinkToPreview(link);
-  const status = $("driveTestMessage");
-  const previewBox = $("drivePreviewBox");
-  const preview = $("drivePreview");
-
-  if (!link) {
-    status.textContent = "Please paste your Google Drive share link first.";
-    status.className = "error";
-    previewBox.hidden = true;
-    preview.src = "about:blank";
-    return;
-  }
-
-  if (!previewUrl) {
-    status.textContent = "Invalid Google Drive link. Please check the link.";
-    status.className = "error";
-    previewBox.hidden = true;
-    preview.src = "about:blank";
-    return;
-  }
-
-  preview.src = previewUrl;
-  previewBox.hidden = false;
-
-  status.textContent =
-    "Preview opened below. If it does not play, set Drive access to Anyone with the link — Viewer.";
-
-  status.className = "success";
-
-  previewBox.scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-});
-
-// START
-setAuthUI();
-
+checkAdmin();
 </script>
+
 </body>
 </html>
+>
