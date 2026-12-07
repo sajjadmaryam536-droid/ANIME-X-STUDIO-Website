@@ -1,8 +1,8 @@
 
-const SUPABASE_URL = "https://fnthcrebohtgkiirzrwe.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_geKGqpolLt0JKXga-Tr36w_yT-6H70S";
+const SUPABASE_URL = "https://dhksivavjijghcobpife.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_r13Dz-nTnbcezKLBmsnchg_TinDRTjN";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
 );
