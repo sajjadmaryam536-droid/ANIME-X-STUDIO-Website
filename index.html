@@ -13,6 +13,7 @@
  --bg:#0c0a08;
  --orange:#ffad55;
  --light:#ffd09a;
+ --panel:#17110c;
 }
 
 body{
@@ -23,6 +24,7 @@ body{
 }
 
 a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
 
 /* HEADER */
 header{
@@ -80,10 +82,7 @@ nav a{
  transition:.3s;
 }
 
-nav a:hover{
- color:var(--orange);
- text-shadow:0 0 12px var(--orange);
-}
+nav a:hover{color:var(--orange)}
 
 /* HERO */
 .hero{
@@ -132,11 +131,10 @@ nav a:hover{
 }
 
 .hero p{
- color:#fff;
+ color:white;
  line-height:1.8;
  max-width:560px;
  font-size:15px;
- text-shadow:0 2px 10px #000;
 }
 
 .hero-btn{
@@ -151,22 +149,17 @@ nav a:hover{
  transition:.3s;
 }
 
-.hero-btn:hover{
- transform:translateY(-4px);
- box-shadow:0 0 35px #ffad5599;
-}
+.hero-btn:hover{transform:translateY(-4px)}
 
-/* YOUR NAME RECTANGULAR IMAGE */
+/* HERO IMAGE */
 .hero-image{
  width:100%;
  height:370px;
  position:relative;
  overflow:hidden;
- border:2px solid #ffad55;
+ border:2px solid var(--orange);
  border-radius:16px;
- box-shadow:
- 0 0 20px #ffad5566,
- 0 0 55px #ffad5533;
+ box-shadow:0 0 20px #ffad5566,0 0 55px #ffad5533;
  background:#17100a;
 }
 
@@ -179,17 +172,7 @@ nav a:hover{
  transition:transform .5s;
 }
 
-.hero-image:hover img{
- transform:scale(1.035);
-}
-
-.hero-image:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(0deg,#10090035,transparent 45%);
- pointer-events:none;
-}
+.hero-image:hover img{transform:scale(1.035)}
 
 /* SEARCH */
 .search-area{
@@ -207,7 +190,6 @@ nav a:hover{
  border-radius:30px;
  outline:none;
  font-size:15px;
- transition:.3s;
 }
 
 .search-area input:focus{
@@ -227,8 +209,9 @@ nav a:hover{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ flex-wrap:wrap;
  margin-bottom:25px;
- gap:10px;
+ gap:12px;
 }
 
 .section-heading h2{font-size:25px}
@@ -243,51 +226,67 @@ nav a:hover{
  color:#999;
 }
 
+.live-now{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:8px 13px;
+ border:1px solid #238b5755;
+ border-radius:30px;
+ background:#10251a;
+ color:#9fffc1;
+ font-size:12px;
+}
+
+.live-dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#36d879;
+ box-shadow:0 0 10px #36d879;
+}
+
+.database-status{
+ color:var(--orange);
+ font-size:12px;
+ text-align:center;
+ margin:-10px 0 18px;
+ min-height:15px;
+}
+
+/* ONE GRID FOR ALL ANIME */
 .anime-list{
  display:grid;
  grid-template-columns:repeat(7,minmax(0,1fr));
  gap:17px;
+ align-items:start;
 }
 
-/* CARDS */
-.anime-card{
+/* CARD WRAPPER */
+.anime-card-item{
  min-width:0;
- position:relative;
+ width:100%;
  background:linear-gradient(145deg,#21180f,#120e0a);
  border:1px solid #ffffff12;
  border-radius:12px;
  overflow:hidden;
- cursor:pointer;
- transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-
-.anime-card:before{
- content:"";
- position:absolute;
- inset:0;
- border-radius:12px;
- padding:1px;
- background:linear-gradient(140deg,#ffad55,#fff0d9,#ff7b22);
- -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
- -webkit-mask-composite:xor;
- mask-composite:exclude;
- opacity:0;
  transition:.3s;
- pointer-events:none;
- z-index:2;
 }
 
-.anime-card:hover{
- transform:translateY(-8px) scale(1.025);
- border-color:var(--orange);
- box-shadow:0 0 12px #ffad5566,0 0 30px #ff7b2244,0 12px 30px #000;
+.anime-card-item:hover{
+ border-color:#ffad5577;
+ box-shadow:0 0 20px #ffad5522;
+ transform:translateY(-5px);
 }
 
-.anime-card:hover:before{opacity:1}
-
-.anime-card:active{
- transform:scale(.96);
- box-shadow:0 0 35px var(--orange);
+/* CARD */
+.anime-card{
+ display:block;
+ min-width:0;
+ position:relative;
+ overflow:hidden;
+ cursor:pointer;
+ background:#19130f;
 }
 
 .anime-card img{
@@ -299,24 +298,21 @@ nav a:hover{
  background:#19130f;
 }
 
-/* SOLO LEVELING POSTER */
+.anime-card:hover img{
+ transform:scale(1.05);
+ filter:brightness(1.12) saturate(1.12);
+}
+
 .solo-card img{
  object-fit:cover;
  object-position:center;
  background:#080b15;
 }
 
-/* BLACK TORCH POSTER */
 .blacktorch-card img{
  object-fit:contain;
- object-position:center;
  padding:5px;
  background:linear-gradient(145deg,#080808,#292018);
-}
-
-.anime-card:hover img{
- transform:scale(1.05);
- filter:brightness(1.12) saturate(1.12);
 }
 
 .anime-card h3{
@@ -329,13 +325,9 @@ nav a:hover{
  display:flex;
  align-items:center;
  justify-content:center;
- transition:.3s;
 }
 
-.anime-card:hover h3{
- color:var(--light);
- text-shadow:0 0 12px #ffad5588;
-}
+.anime-card:hover h3{color:var(--light)}
 
 .card-overlay{
  position:absolute;
@@ -367,12 +359,120 @@ nav a:hover{
  box-shadow:0 0 30px #ffad55;
 }
 
+/* FALLBACK POSTER */
+.poster-fallback{
+ width:100%;
+ aspect-ratio:2/3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:12px;
+ color:var(--light);
+ font-size:15px;
+ font-weight:bold;
+ background:linear-gradient(145deg,#302014,#100b07,#4a2810);
+ overflow:hidden;
+}
+
+/* HINDI LABEL */
+.hindi-label{
+ position:absolute;
+ top:8px;
+ left:8px;
+ z-index:5;
+ background:var(--orange);
+ color:#111;
+ padding:5px 8px;
+ border-radius:4px;
+ font-size:9px;
+ font-weight:bold;
+}
+
+/* LIKE / RATING / VIEWS */
+.card-engagement{
+ padding:9px 7px 11px;
+ border-top:1px solid #ffffff13;
+ background:#100d0a;
+}
+
+.card-stats{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:3px;
+ flex-wrap:wrap;
+ font-size:10px;
+ color:#bbb;
+ margin-bottom:8px;
+}
+
+.card-stats span{white-space:nowrap}
+
+.card-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:7px;
+}
+
+.like-button{
+ background:#26150f;
+ border:1px solid #78412e;
+ color:#ffb7a5;
+ border-radius:20px;
+ padding:6px 9px;
+ font-size:10px;
+}
+
+.like-button.liked{
+ background:#531e29;
+ border-color:#ff617f;
+ color:#ff91a5;
+}
+
+.like-button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.rating-stars{
+ display:flex;
+ gap:1px;
+}
+
+.star-button{
+ background:transparent;
+ border:0;
+ color:#555;
+ padding:2px;
+ font-size:15px;
+ line-height:1;
+}
+
+.star-button.active{color:#ffbd42}
+
+.star-button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+
+.engagement-hint{
+ color:#777;
+ text-align:center;
+ font-size:9px;
+ margin-top:7px;
+ line-height:1.4;
+}
+
 .no-results{
  display:none;
  text-align:center;
  color:#aaa;
  padding:50px 10px;
  font-size:16px;
+ grid-column:1/-1;
 }
 
 /* ABOUT */
@@ -412,9 +512,7 @@ footer strong{color:var(--orange)}
 
 /* LAPTOP */
 @media(max-width:1200px){
- .anime-list{
-  grid-template-columns:repeat(5,minmax(0,1fr));
- }
+ .anime-list{grid-template-columns:repeat(5,minmax(0,1fr))}
  .hero-image{height:340px}
 }
 
@@ -422,22 +520,15 @@ footer strong{color:var(--orange)}
 @media(max-width:768px){
  header{padding:16px 4%}
  .logo{font-size:20px}
-
- .anime-list{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
- }
-
+ .anime-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
  .hero{
   grid-template-columns:1fr 1fr;
   min-height:420px;
   padding:45px 5%;
   gap:20px;
  }
-
  .hero-image{height:300px}
  .hero h1{font-size:48px}
-
  .container{padding:15px 12px 35px}
 }
 
@@ -446,17 +537,14 @@ footer strong{color:var(--orange)}
  header{padding:15px 12px}
  .logo{font-size:17px;letter-spacing:1px}
  .admin{padding:8px 13px;font-size:12px}
-
  nav{gap:17px;padding:14px 8px}
  nav a{font-size:12px}
-
  .hero{
   grid-template-columns:1fr;
   min-height:auto;
   padding:45px 6% 35px;
   gap:28px;
  }
-
  .hero-content{order:1}
  .hero-image{
   order:2;
@@ -464,29 +552,23 @@ footer strong{color:var(--orange)}
   height:280px;
   border-radius:12px;
  }
-
  .hero h1{font-size:48px}
  .hero p{font-size:13px}
-
- .anime-list{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
- }
-
+ .anime-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .container{padding:12px 10px 30px}
- .anime-card{border-radius:9px}
-
+ .anime-card-item{border-radius:9px}
  .anime-card h3{
   font-size:12px;
   min-height:45px;
   padding:9px 4px;
  }
-
  .section-heading h2{font-size:21px}
  .section-heading p{font-size:10px}
-
  .card-overlay{height:calc(100% - 45px)}
  .play-circle{width:45px;height:45px;font-size:19px}
+ .card-stats{font-size:9px}
+ .star-button{font-size:14px}
+ .like-button{font-size:9px;padding:5px 7px}
 }
 
 /* SMALL MOBILE */
@@ -503,7 +585,7 @@ footer strong{color:var(--orange)}
 
 <header>
 <a href="index.html" class="logo">ANIME <span>X STUDIO</span></a>
-<a href="login.html" class="admin">ADMIN LOGIN</a>
+<a href="admin.html" class="admin">ADMIN LOGIN</a>
 </header>
 
 <nav>
@@ -514,29 +596,22 @@ footer strong{color:var(--orange)}
 
 <!-- HERO -->
 <section class="hero">
-
 <div class="hero-content">
 <div class="hero-tag">WELCOME TO ANIME UNIVERSE</div>
-
 <h1>ANIME <span>WORLD</span></h1>
-
 <p>
 Enter a world of legendary anime, powerful heroes,
 epic battles and unforgettable adventures.
 Discover your next favourite anime at Anime X Studio.
 </p>
-
 <a href="#anime" class="hero-btn">EXPLORE ANIME →</a>
 </div>
 
-<!-- YOUR NAME STAIRCASE IMAGE -->
 <div class="hero-image">
 <img
 src="https://megapx-assets.dcard.tw/images/c56f9fbf-ccf2-461c-8434-faf75b61e43b/1280.jpeg"
-alt="Your Name Taki and Mitsuha on the staircase"
-onerror="this.onerror=null;this.src='https://megapx-assets.dcard.tw/images/c56f9fbf-ccf2-461c-8434-faf75b61e43b/1280.jpeg">
+alt="Your Name Taki and Mitsuha on the staircase">
 </div>
-
 </section>
 
 <!-- SEARCH -->
@@ -544,15 +619,27 @@ onerror="this.onerror=null;this.src='https://megapx-assets.dcard.tw/images/c56f9
 <input type="text" id="search" placeholder="🔍 Search your favourite anime...">
 </div>
 
-<!-- ANIME COLLECTION -->
+<!-- ALL ANIME IN ONE GRID -->
 <div class="container" id="anime">
 
 <div class="section-heading">
+<div>
 <h2>POPULAR <span>ANIME</span></h2>
-<p>EXPLORE YOUR FAVOURITES</p>
+<p>ALL ANIME COLLECTION</p>
 </div>
 
+<div class="live-now">
+<span class="live-dot"></span>
+<span>LIVE NOW:</span>
+<strong id="liveCount">Connecting...</strong>
+</div>
+</div>
+
+<p class="database-status" id="databaseStatus" aria-live="polite"></p>
+
 <div class="anime-list" id="animeList">
+
+<!-- ORIGINAL 14 CARDS -->
 
 <a href="naruto.html" class="anime-card">
 <img loading="lazy" src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto">
@@ -573,9 +660,7 @@ onerror="this.onerror=null;this.src='https://megapx-assets.dcard.tw/images/c56f9
 </a>
 
 <a href="solo-leveling.html" class="anime-card solo-card">
-<img loading="lazy"
-src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p28725972_b_v11_ad.jpg"
-alt="Solo Leveling Season 2">
+<img loading="lazy" src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p28725972_b_v11_ad.jpg" alt="Solo Leveling Season 2">
 <div class="card-overlay"><div class="play-circle">▶</div></div>
 <h3>Solo Leveling</h3>
 </a>
@@ -605,9 +690,7 @@ alt="Solo Leveling Season 2">
 </a>
 
 <a href="black-torch.html" class="anime-card blacktorch-card">
-<img loading="lazy"
-src="https://media.kg-portal.ru/anime/b/blacktorch/posters/blacktorch_1o.jpg"
-alt="Black Torch">
+<img loading="lazy" src="https://media.kg-portal.ru/anime/b/blacktorch/posters/blacktorch_1o.jpg" alt="Black Torch">
 <div class="card-overlay"><div class="play-circle">▶</div></div>
 <h3>BLACK TORCH</h3>
 </a>
@@ -665,32 +748,913 @@ enjoy your favourite anime collection in one place.
 <p>© 2026 Anime X Studio. All Rights Reserved.</p>
 </footer>
 
+<!-- SUPABASE: LOAD ONLY ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
 <script>
-const search=document.getElementById("search");
-const cards=document.querySelectorAll(".anime-card");
-const noResults=document.getElementById("noResults");
+/* ==========================================
+   ANIME X STUDIO
+   ONE GRID + 100 POSTERS + SUPABASE
+   LIKES + RATINGS + VIEWS + LIVE USERS
+========================================== */
 
-search.addEventListener("input",function(){
+const grid = document.getElementById("animeList");
+const searchBox = document.getElementById("search");
+const noResults = document.getElementById("noResults");
+const databaseStatus = document.getElementById("databaseStatus");
+const liveCount = document.getElementById("liveCount");
 
- const value=search.value.toLowerCase();
- let visible=0;
+let currentUser = null;
+let publishedAnime = [];
+let cardStats = new Map();
+let myLikedIds = new Set();
+let myRatings = new Map();
 
- cards.forEach(function(card){
+function normalizeTitle(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "");
+}
 
-  const title=card.querySelector("h3").textContent.toLowerCase();
+function makeSlug(value) {
+    return String(value || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
 
-  if(title.includes(value)){
-   card.style.display="";
-   visible++;
-  }else{
-   card.style.display="none";
-  }
+function safeText(value) {
+    return String(value ?? "");
+}
 
- });
+/* ==========================================
+   100 POSTER IMAGE LINKS
+========================================== */
 
- noResults.style.display=visible===0?"block":"none";
+const posterCards = [
+
+["One Punch Man","https://m.media-amazon.com/images/M/MV5BMTNmZDE2NDEtNTg3MS00OTE1LThlZGUtOGZkZTg0NTUyNGVmXkEyXkFqcGdeQXVyNTgyNTA4MjM%40._V1_.jpg"],
+["Black Clover","https://images.justwatch.com/poster/47162404/s718/Black-Clover.jpg"],
+["Death Note","https://image.tmdb.org/t/p/original/o6rz8BTCl2kjQtyNBH3KddRcu7T.jpg"],
+["My Hero Academia","https://m.media-amazon.com/images/M/MV5BY2QzODA5OTQtYWJlNi00ZjIzLThhNTItMDMwODhlYzYzMjA2XkEyXkFqcGc%40._V1_.jpg"],
+["Fairy Tail","https://image.tmdb.org/t/p/original/iVOv5Agg6fxA0QZdptx0wik9RPp.jpg"],
+["Howl's Moving Castle","https://www.tallengestore.com/cdn/shop/products/Howl_sMovingCastle-HayaoMiyazake-StudioGhibliJapanaeseAnimatedMoviePoster_070aa6fa-d982-41a2-80a5-ba4f980f93bd.jpg?v=1642160431"],
+["Spirited Away","https://filmartgallery.com/cdn/shop/files/Spirited-Away-Vintage-Movie-Poster-Original_1600x.jpg?v=1771776107"],
+["Haikyuu!!","https://images.justwatch.com/poster/173574304/s718/haikyu.jpg"],
+["Food Wars","https://images.justwatch.com/poster/130525400/s718/shokugeki-no-souma.jpg"],
+["Sword Art Online","https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FxMybvQFv4XOwqRTgkmvIrclPhD4.jpg"],
+["Assassination Classroom","https://pics.filmaffinity.com/Assassination_Classroom_Serie_de_TV-546706814-large.jpg"],
+["My Neighbor Totoro","https://filmartgallery.com/cdn/shop/products/My-Neighbor-Totoro-Vintage-Movie-Poster-Original_3dc9a864_600x.jpg?v=1741709192"],
+["Princess Mononoke","https://filmartgallery.com/cdn/shop/products/Princess-Mononoke-Vintage-Movie-Poster-Original_24e56d3f_2000x.jpg?v=1771949412"],
+["The Rising of the Shield Hero","https://image.tmdb.org/t/p/original/ftavpq2PJn5pyo5opJEmj8QleKD.jpg"],
+["Mob Psycho 100","https://www.manga-news.com/public/images/dvd/mob-psycho-100-anime-poster.jpg"],
+["Kaguya-sama: Love Is War","https://ilarge.lisimg.com/image/23666449/740full-kaguya--sama%3A-love-is-war-poster.jpg"],
+["Dr. Stone","https://static.cinemagia.ro/img/resize/db/movie/33/19/765/dr-stone-395072l-600x0-w-40d8827f.jpg"],
+["Log Horizon","https://image.tmdb.org/t/p/original/vrCAD2KvtGJPwABIPd4z0gChi4g.jpg"],
+["Frieren: Beyond Journey's End","https://image.tmdb.org/t/p/original/cHhJzdUGcEBq6av4wr9jsIvUITH.jpg"],
+["Re:ZERO","https://image.tmdb.org/t/p/original/nYi56uPSfE1PrfIvwHllY8U1xdB.jpg"],
+["Vinland Saga","https://images.plex.tv/photo?scale=1&size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F9WZwylQ4VuLXaN45bMtxnztItUa.jpg"],
+["The Daily Life of the Immortal King","https://images.justwatch.com/poster/319496734/s718/the-daily-life-of-the-immortal-king.jpg"],
+["Blue Exorcist","https://image.tmdb.org/t/p/original/kpNoqNmElzGUEcEoZyfFwvYXMsR.jpg"],
+["Mashle: Magic and Muscles","https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F6tCgoRCnGkZ2FNFznIv6XBnw6xL.jpg"],
+["Blue Lock","https://www.manga-news.com/public/images/dvd/_Blue_Lock_anime_visual.jpg"],
+["Pokemon","https://artworks.thetvdb.com/banners/v4/series/428456/posters/63c65a25f3bda.jpg"],
+["Kaiju No. 8","https://images.plex.tv/photo?scale=1&size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F83yDUQVpdhv8ePy3nbTRzFaKYuQ.jpg"],
+["Chainsaw Man","https://images-cdn.u-buy.co.uk/68e43962375bfc209e0361a9-chainsaw-man-poster-print-october-2022.jpg"],
+["SPY x FAMILY","https://picfiles.alphacoders.com/483/thumb-1920-483995.jpg"],
+["Welcome to Demon School! Iruma-kun","https://hianime.lu/storage/media/2026/08/welcome-to-demon-school-iruma-kun-season-2.webp"],
+["The God of High School","https://i.imgur.com/yrutUnN.jpg"],
+["Ranking of Kings","https://pics.filmaffinity.com/osama_ranking-457561732-large.jpg"],
+["Baki","https://a.storyblok.com/f/178900/640x902/71ec348740/093bed9c83d5e9e2e6bea4709f17f84f1584801984_full.jpg/m/640x902"],
+["Suzume","https://p2.bahamut.com.tw/B/2KU/09/efde0b5dcc7b331ac497b35d871kp215.JPG?v=1678086187888"],
+["Weathering with You","https://ogre.natalie.mu/media/news/eiga/2019/0528/tenkinoko_20190529_05.jpg?imdensity=1&impolicy=m&imwidth=750"],
+["Your Lie in April","https://image.tmdb.org/t/p/original/xswPti7YWJfvqFf52P5VAN1QMuJ.jpg"],
+["Cells at Work!","https://shikimori.io/uploads/poster/animes/39586/main_2x-b7809575b7df284d577d30c0c41e3901.webp"],
+["ReLIFE","https://i3.ruliweb.com/img/16/07/17/155f5b038f046c91a.jpg"],
+["Classroom of the Elite","https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FyuHanbUUIv2UWRxxQFt9n8jtmOJ.jpg"],
+["Tokyo Ghoul","https://image.tmdb.org/t/p/original/5XBk7T4NsGeN9RG39y2nU6gRWQl.jpg"],
+["Detective Conan","https://m.media-amazon.com/images/M/MV5BNGNjMjVmODYtMGMzZi00MWUyLTk1ZDQtYzI2LTZmNmYzYTZiXkEyXkFqcGc%40._V1_.jpg"],
+["My Happy Marriage","https://www.impawards.com/intl/japan/tv/posters/watashi_no_shiawase_na_kekkon_ver2.jpg"],
+["Blue Box","https://cdn.anime-planet.com/anime/primary/blue-box-1.webp?t=1725731667"],
+["Wind Breaker","https://avatars.mds.yandex.net/get-kinopoisk-image/10671298/4d2aa4d5-461f-484e-9e99-cab29142d5bc/1920x"],
+["Sakamoto Days","https://www.hindustantimes.com/ht-img/img/2025/01/10/optimize/sakamoto_days_1_1736504602376_1736504625187.jpg"],
+["The Ancient Magus' Bride","https://image.tmdb.org/t/p/original/xlvB6j3M8nmTejSN2WCip4QMuSF.jpg"],
+["Makeine: Too Many Losing Heroines!","https://image.tmdb.org/t/p/original/gsagcG3PBCRI8ychwokti5jNk5x.jpg"],
+["Wistoria: Wand and Sword","https://m.media-amazon.com/images/M/MV5BNWU1OTgxYTMtZTViMy00MmU0LTg2ZGMtZDVkYTNlYzI4NWRjXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"],
+["Delicious in Dungeon","https://img.goldposter.com/2024/05/delicious-in-dungeon_poster_goldposter_com_3.jpg"],
+["Scarlet","https://blog-imgs-162.fc2.com/l/o/v/lovelivematocha/wAh4IdH.jpeg"],
+["Mononoke the Movie","https://i0.wp.com/anitrendz.net/news/wp-content/uploads/2024/09/Mononoke-The-Movie-The-Phantom-in-the-Rain-visual.jpeg?ssl=1"],
+["Mushoku Tensei: Jobless Reincarnation","https://mushokutensei.jp/wp-content/themes/mushoku_re/img/index/img_hero12.jpg"],
+["The Elusive Samurai","https://image.tmdb.org/t/p/original/3ff9ZIZJmBr9rhMkdTgeewH6v0e.jpg"],
+["Arifureta","https://fr.web.img6.acsta.net/pictures/21/12/02/15/45/5076690.jpg"],
+["Gintama","https://image.tmdb.org/t/p/original/zRbCuK4LzJiYvmZ9DNVbt425dAE.jpg"],
+["Shangri-La Frontier","https://www.crunchyroll.com/imgsrv/display/thumbnail/1200x1800/catalog/crunchyroll/2060f63d21f0e55ec492721b1d5dfc3c.png"],
+["Code Geass","https://i.ebayimg.com/00/s/MTYwMFgxMDY2/z/ojwAAOSwOnFmgrUN/%24_57.JPG?set_id=8800005007"],
+["The Promised Neverland","https://images.justwatch.com/poster/123155608/s718/yakusoku-no-neverland.jpg"],
+["One Piece","https://www.megazap.fr/photo/art/grande/87617838-62132569.jpg?v=1743577339"],
+["The Seven Deadly Sins","https://br.web.img2.acsta.net/pictures/20/08/11/20/56/3761241.jpg"],
+["Parasyte -the maxim-","https://photos.prnewswire.com/prnfull/20150604/220961"],
+["Noragami","https://image.tmdb.org/t/p/original/7pL2wGmy92v31ceYvCVIg4ilwLr.jpg"],
+["Seraph of the End","https://image.tmdb.org/t/p/w600_and_h900_bestv2/xGi6xll21Fa41QrrLT7IyXC3924.jpg"],
+["The Misfit of Demon King Academy","https://image.tmdb.org/t/p/w780/xBNR7V4s5b0qQfRCiyEvIC5PS6v.jpg"],
+["The Irregular at Magic High School","https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F68IuoyMz7zzWvELBytvFskmNCLg.jpg"],
+["Angel Beats!","https://image.tmdb.org/t/p/original/feOOmxkcvpj1ioHXoTctjfoVwQf.jpg"],
+["Fire Force","https://image.tmdb.org/t/p/original/q2lTO2j4Nzn3zLab0xMHeBya5sw.jpg"],
+["Akame ga Kill!","https://images.plex.tv/photo?scale=2&size=large-480&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FrMpvMbSlPbm5QYfFem9fx2Jnttq.jpg"],
+["Drifters","https://shikimori.io/uploads/poster/animes/31339/main_2x-7267049e90f8b992e1c5ada61d6f16f1.webp"],
+["Black Butler","https://images.plex.tv/photo?scale=2&size=large-720&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FyKUVnEe760CWxxFQVjaIORlG4JL.jpg"],
+["Berserk","https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FxctRBSZzvoHDHz38ZZUGxRYetvG.jpg"],
+["Yu Yu Hakusho","https://media.senscritique.com/media/000006510699/source_big/Yu_Yu_Hakusho.jpg"],
+["Magi: The Labyrinth of Magic","https://image.tmdb.org/t/p/original/htcydwrp69GeWmNFUf9Ja6wSzew.jpg"],
+["Hellsing Ultimate","https://image.movieland.af/images/2006/1769245456618-914457320.jpg?quality=65&sharpen=60&width=1920"],
+["The Devil is a Part-Timer!","https://es.web.img2.acsta.net/pictures/21/12/13/11/25/1281333.jpg"],
+["Dragon Ball Z","https://m.media-amazon.com/images/M/MV5BMTM4YmEzMjUtOWViNS00NTE0LTk2YmEtZjYwMGUyZDk5NjM4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"],
+["Hyouka","https://i.pinimg.com/736x/d7/1a/dc/d71adc5812c9ef27274bea33476e731e.jpg"],
+["Record of Ragnarok","https://m.media-amazon.com/images/M/MV5BODU1MTA3ODktMTdiZC00ODRjLWIzNWYtMDAyYjM5ZWU2MTNhXkEyXkFqcGc%40._V1_.jpg"],
+["The Way of the Househusband","https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2024/07/The-Way-of-the-Househusband.jpg?size=%2A%3A900"],
+["Violet Evergarden","https://images.justwatch.com/poster/39456301/s718/vuaioretsutoevuagaden.jpg"],
+["Digimon Adventure","https://www.toei-anim.co.jp/digimon_selection/vote/assets/img/img_dejimon-adventure.webp"],
+["The Disastrous Life of Saiki K.","https://m.media-amazon.com/images/M/MV5BMzJhYWEyMWUtZDYwNS00NTU4LTgwODItYzBlNzEwMTc5MTc2XkEyXkFqcGc%40._V1_.jpg"],
+["The Garden of Words","https://images.squarespace-cdn.com/content/v1/5ea1f794501b7153b29e7cd7/1726100262261-1YYHR31Q49U59X3QVF09/The%2BGarden%2Bof%2BWords.jpg"],
+["Grave of the Fireflies","https://image.tmdb.org/t/p/original/fs9rvMCDCqZMr6AGciakP0Ds7og.jpg"],
+["5 Centimeters per Second","https://m.media-amazon.com/images/M/MV5BYWI1YTRhMDktOWI5MC00NzM3LWJjYTktZWQ4NmRiYzQ5ODY0XkEyXkFqcGc%40._V1_.jpg"],
+["A Silent Voice","https://d2ueuvlup6lbue.cloudfront.net/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTIxNTE5LCJwdXIiOiJibG9iX2lkIn19--3fb8591606d070395d4e0b2f455d8fcf74714c0a/_.jpg"],
+["Blue Period","https://images.justwatch.com/poster/250936896/s718/blue-period.jpg"],
+["Bungo Stray Dogs","https://www.manga-sanctuary.com/imageslesseries2/Bungo-Stray-Dog-CP_%281%29.jpg"],
+["The Quintessential Quintuplets","https://hianime.tr/storage/media/2026/08/the-quintessential-quintuplets.webp"],
+["Beyblade Burst","https://images.justwatch.com/poster/304416242/s718/Staffel-1.jpg"],
+["Dragon Ball Super","https://www.cultture.com/pics/2023/11/10-peleas-de-dragon-ball-que-eran-mejores-en-el-manga-9.webp"],
+["The World God Only Knows","https://image.tmdb.org/t/p/original/uBuzGT1GiIjzNekq89MZ4cmGpfX.jpg"],
+["Tales of Zestiria the X","https://cdn.anime-planet.com/anime/primary/tales-of-zestiria-the-x-1.webp?t=1719955683"],
+["Inuyasha","https://image.tmdb.org/t/p/original/mxiMX71ZUDYRYZYer4PVm8SnO7U.jpg"],
+["TSUKIMICHI -Moonlit Fantasy-","https://image.tmdb.org/t/p/w500/7XQ2dMEARAdUZQscnIJFPI54q3r.jpg"],
+["The Case Study of Vanitas","https://image.tmdb.org/t/p/original/hk9joSlfsrVTmcoYzQ7rFg028Fq.jpg"],
+["My Dress-Up Darling","https://www.bostah.com/uploads/18b37d5d45640b573d423d36f92284e2b925d64ea2e41f4a1b6f1ef43c21a137.png"],
+["Tower of God","https://p2.bahamut.com.tw/B/2KU/83/cb8d5d5a5692b76815cbbd1431187t35.JPG?v=1586229305073"],
+["The Boy and the Beast","https://s.pacn.ws/1/p/q2/the-boy-and-the-beast-bluray-dvd-ultraviolet-469287.8.png?v=o5i00t&width=800"],
+["Kuroko's Basketball","https://image.tmdb.org/t/p/original/zSvTl6YxgTFDzMjYLuRQhoWD7RP.jpg"]
+
+];
+
+/* ==========================================
+   CREATE POSTER CARDS IN THE SAME GRID
+========================================== */
+
+function createPosterCard(item) {
+
+    const title = item[0];
+    const imageURL = item[1];
+
+    const card = document.createElement("a");
+    card.className = "anime-card";
+    card.href = "anime.html?slug=" + encodeURIComponent(makeSlug(title));
+
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.src = imageURL;
+    img.alt = title;
+    img.referrerPolicy = "no-referrer";
+
+    card.appendChild(img);
+
+    const overlay = document.createElement("div");
+    overlay.className = "card-overlay";
+
+    const play = document.createElement("div");
+    play.className = "play-circle";
+    play.textContent = "▶";
+
+    overlay.appendChild(play);
+    card.appendChild(overlay);
+
+    const label = document.createElement("span");
+    label.className = "hindi-label";
+    label.textContent = "HINDI DUB";
+    card.appendChild(label);
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    card.appendChild(heading);
+
+    addImageFallback(img, title);
+
+    return card;
+}
+
+function addImageFallback(img, title) {
+
+    img.addEventListener("error", function() {
+
+        if (!img.isConnected) return;
+
+        const fallback = document.createElement("div");
+        fallback.className = "poster-fallback";
+        fallback.textContent = title;
+
+        img.replaceWith(fallback);
+
+    }, { once:true });
+}
+
+/* Add all 100 poster cards to the one grid */
+posterCards.forEach(function(item) {
+    grid.appendChild(createPosterCard(item));
+});
+
+/* Add fallback to the original 14 poster images */
+grid.querySelectorAll(".anime-card img").forEach(function(img) {
+    addImageFallback(img, img.alt || "Anime");
+});
+
+/* ==========================================
+   CREATE DYNAMIC CARD FROM SUPABASE
+========================================== */
+
+function createDatabaseAnimeCard(item) {
+
+    const card = document.createElement("a");
+    card.className = "anime-card";
+    card.dataset.databaseAnime = "true";
+
+    const slug = item.slug || makeSlug(item.title);
+
+    card.href = "anime.html?slug=" + encodeURIComponent(slug);
+
+    if (item.poster_url) {
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src = item.poster_url;
+        img.alt = item.title || "Anime";
+
+        card.appendChild(img);
+        addImageFallback(img, item.title || "Anime");
+
+    } else {
+
+        const fallback = document.createElement("div");
+        fallback.className = "poster-fallback";
+        fallback.textContent = item.title || "Anime";
+        card.appendChild(fallback);
+
+    }
+
+    const overlay = document.createElement("div");
+    overlay.className = "card-overlay";
+
+    const play = document.createElement("div");
+    play.className = "play-circle";
+    play.textContent = "▶";
+
+    overlay.appendChild(play);
+    card.appendChild(overlay);
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title || "Untitled Anime";
+
+    card.appendChild(heading);
+
+    return card;
+}
+
+/* ==========================================
+   CARD WRAPPER AND SOCIAL CONTROLS
+========================================== */
+
+function prepareCard(card) {
+
+    if (card.parentElement &&
+        card.parentElement.classList.contains("anime-card-item")) {
+        return card.parentElement;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "anime-card-item";
+
+    card.parentNode.insertBefore(wrapper, card);
+    wrapper.appendChild(card);
+
+    const engagement = document.createElement("div");
+    engagement.className = "card-engagement";
+
+    const stats = document.createElement("div");
+    stats.className = "card-stats";
+
+    stats.innerHTML = `
+        <span>👁 <b data-view-count>—</b></span>
+        <span>♥ <b data-like-count>—</b></span>
+        <span>★ <b data-rating-average>—</b> (<b data-rating-count>0</b>)</span>
+    `;
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const likeButton = document.createElement("button");
+    likeButton.type = "button";
+    likeButton.className = "like-button";
+    likeButton.dataset.action = "like";
+    likeButton.disabled = true;
+    likeButton.textContent = "♥ Like";
+
+    const stars = document.createElement("div");
+    stars.className = "rating-stars";
+
+    for (let n = 1; n <= 5; n++) {
+
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-button";
+        star.dataset.action = "rate";
+        star.dataset.rating = String(n);
+        star.textContent = "★";
+        star.title = "Rate " + n + " star";
+
+        star.disabled = true;
+
+        stars.appendChild(star);
+    }
+
+    actions.appendChild(likeButton);
+    actions.appendChild(stars);
+
+    const hint = document.createElement("div");
+    hint.className = "engagement-hint";
+    hint.textContent = "Loading likes and ratings...";
+
+    engagement.appendChild(stats);
+    engagement.appendChild(actions);
+    engagement.appendChild(hint);
+
+    wrapper.appendChild(engagement);
+
+    return wrapper;
+}
+
+/* ==========================================
+   SEARCH ALL CARDS
+========================================== */
+
+function filterAnimeCards() {
+
+    const value = searchBox.value.toLowerCase().trim();
+    const cards = grid.querySelectorAll(".anime-card");
+
+    let visible = 0;
+
+    cards.forEach(function(card) {
+
+        const title = card.querySelector("h3")?.textContent.toLowerCase() || "";
+        const wrapper = card.closest(".anime-card-item");
+        const show = title.includes(value);
+
+        if (wrapper) {
+            wrapper.style.display = show ? "" : "none";
+        } else {
+            card.style.display = show ? "" : "none";
+        }
+
+        if (show) visible++;
+
+    });
+
+    noResults.style.display = visible === 0 ? "block" : "none";
+}
+
+searchBox.addEventListener("input", filterAnimeCards);
+
+/* ==========================================
+   UPDATE CARD STATS
+========================================== */
+
+function updateCardDisplay(wrapper) {
+
+    const card = wrapper.querySelector(".anime-card");
+    const animeId = card.dataset.animeId;
+
+    const likeButton = wrapper.querySelector(".like-button");
+    const stats = cardStats.get(animeId);
+
+    const viewElement = wrapper.querySelector("[data-view-count]");
+    const likeElement = wrapper.querySelector("[data-like-count]");
+    const averageElement = wrapper.querySelector("[data-rating-average]");
+    const ratingCountElement = wrapper.querySelector("[data-rating-count]");
+    const hint = wrapper.querySelector(".engagement-hint");
+
+    if (!animeId) {
+
+        viewElement.textContent = "—";
+        likeElement.textContent = "—";
+        averageElement.textContent = "—";
+        ratingCountElement.textContent = "0";
+
+        likeButton.disabled = true;
+
+        wrapper.querySelectorAll(".star-button").forEach(button => {
+            button.disabled = true;
+        });
+
+        hint.textContent = "Add and publish this anime in Admin Panel to activate Likes and Ratings.";
+
+        return;
+    }
+
+    const myRating = myRatings.get(animeId) || 0;
+    const isLiked = myLikedIds.has(animeId);
+
+    viewElement.textContent = Number(stats?.view_count || 0).toLocaleString();
+    likeElement.textContent = Number(stats?.like_count || 0).toLocaleString();
+    averageElement.textContent = Number(stats?.rating_average || 0).toFixed(1);
+    ratingCountElement.textContent = Number(stats?.rating_count || 0).toLocaleString();
+
+    likeButton.disabled = false;
+    likeButton.dataset.animeId = animeId;
+    likeButton.classList.toggle("liked", isLiked);
+
+    likeButton.textContent = isLiked ? "♥ Liked" : "♥ Like";
+
+    wrapper.querySelectorAll(".star-button").forEach(button => {
+
+        const rating = Number(button.dataset.rating);
+
+        button.disabled = false;
+        button.dataset.animeId = animeId;
+
+        button.classList.toggle("active", rating <= myRating);
+
+    });
+
+    hint.textContent = currentUser
+        ? (myRating ? "Your rating: " + myRating + "/5" : "Like or rate this anime")
+        : "Sign in to Like or Rate";
+}
+
+function updateAllCardDisplays() {
+
+    document.querySelectorAll(".anime-card-item").forEach(updateCardDisplay);
+
+}
+
+/* ==========================================
+   LOAD CURRENT USER INFORMATION
+========================================== */
+
+async function loadMyActions() {
+
+    myLikedIds = new Set();
+    myRatings = new Map();
+
+    const { data:sessionData, error:sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    currentUser = sessionData.session?.user || null;
+
+    if (!currentUser) return;
+
+    const { data:likes, error:likesError } = await supabaseClient
+        .from("anime_likes")
+        .select("anime_id")
+        .eq("user_id", currentUser.id);
+
+    if (likesError) throw likesError;
+
+    (likes || []).forEach(function(item) {
+        myLikedIds.add(item.anime_id);
+    });
+
+    const { data:ratings, error:ratingsError } = await supabaseClient
+        .from("ratings")
+        .select("anime_id,rating")
+        .eq("user_id", currentUser.id);
+
+    if (ratingsError) throw ratingsError;
+
+    (ratings || []).forEach(function(item) {
+        myRatings.set(item.anime_id, Number(item.rating));
+    });
+}
+
+/* ==========================================
+   FIND DATABASE MATCH FOR CARDS
+========================================== */
+
+function connectCardToAnime(card, animeRows) {
+
+    const title = card.querySelector("h3")?.textContent || "";
+    const normalized = normalizeTitle(title);
+
+    const match = animeRows.find(function(item) {
+
+        return normalizeTitle(item.title) === normalized ||
+               normalizeTitle(item.slug) === normalized;
+
+    });
+
+    if (match) {
+        card.dataset.animeId = match.id;
+    }
+}
+
+/* ==========================================
+   LOAD DATABASE STATISTICS
+========================================== */
+
+async function loadCardStats() {
+
+    const { data, error } =
+        await supabaseClient.rpc("get_anime_card_stats");
+
+    if (error) throw error;
+
+    cardStats = new Map();
+
+    (data || []).forEach(function(item) {
+        cardStats.set(item.anime_id, item);
+    });
+
+}
+
+/* ==========================================
+   LOAD PUBLISHED ANIME
+========================================== */
+
+async function loadPublishedAnime() {
+
+    try {
+
+        if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase client not found. Check config.js.");
+        }
+
+        databaseStatus.textContent = "Connecting to Anime Database...";
+
+        const { data, error } = await supabaseClient
+            .from("anime")
+            .select("id,title,slug,poster_url,is_published,created_at")
+            .eq("is_published", true)
+            .order("created_at", { ascending:false });
+
+        if (error) throw error;
+
+        publishedAnime = data || [];
+
+        /* Add all database anime as separate cards */
+        publishedAnime.forEach(function(item) {
+            grid.appendChild(createDatabaseAnimeCard(item));
+        });
+
+        /* Wrap every old, poster and database card */
+        const allCards = Array.from(
+            grid.querySelectorAll(".anime-card")
+        );
+
+        allCards.forEach(function(card) {
+            prepareCard(card);
+            connectCardToAnime(card, publishedAnime);
+        });
+
+        /* Load totals and the logged-in user's actions */
+        await loadCardStats();
+        await loadMyActions();
+
+        updateAllCardDisplays();
+
+        databaseStatus.textContent = "";
+        filterAnimeCards();
+
+        console.log("Published anime loaded:", publishedAnime.length);
+        console.log("Poster cards:", posterCards.length);
+        console.log("All cards are in one grid.");
+
+    } catch (error) {
+
+        console.error("Anime loading error:", error.message);
+
+        databaseStatus.textContent =
+            "Database Error: " + error.message;
+
+        /* Still show the original and poster cards */
+        const allCards = Array.from(
+            grid.querySelectorAll(".anime-card")
+        );
+
+        allCards.forEach(function(card) {
+            prepareCard(card);
+        });
+
+        updateAllCardDisplays();
+        filterAnimeCards();
+
+    }
+
+}
+
+/* ==========================================
+   LIKE BUTTON
+========================================== */
+
+async function handleLike(button) {
+
+    const animeId = button.dataset.animeId;
+
+    if (!animeId) return;
+
+    if (!currentUser) {
+        alert("Please sign in to your user account before liking an anime.");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+
+        if (myLikedIds.has(animeId)) {
+
+            const { error } = await supabaseClient
+                .from("anime_likes")
+                .delete()
+                .eq("anime_id", animeId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+
+            myLikedIds.delete(animeId);
+
+        } else {
+
+            const { error } = await supabaseClient
+                .from("anime_likes")
+                .insert({
+                    anime_id: animeId,
+                    user_id: currentUser.id
+                });
+
+            if (error) throw error;
+
+            myLikedIds.add(animeId);
+
+        }
+
+        await loadCardStats();
+        updateAllCardDisplays();
+
+    } catch (error) {
+
+        alert("Like Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+/* ==========================================
+   STAR RATING
+========================================== */
+
+async function handleRating(button) {
+
+    const animeId = button.dataset.animeId;
+    const rating = Number(button.dataset.rating);
+
+    if (!animeId || !currentUser) {
+        alert("Please sign in to rate anime.");
+        return;
+    }
+
+    if (rating < 1 || rating > 5) return;
+
+    button.disabled = true;
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("ratings")
+            .upsert({
+                anime_id: animeId,
+                user_id: currentUser.id,
+                rating: rating
+            }, {
+                onConflict: "anime_id,user_id"
+            });
+
+        if (error) throw error;
+
+        myRatings.set(animeId, rating);
+
+        await loadCardStats();
+        updateAllCardDisplays();
+
+    } catch (error) {
+
+        alert("Rating Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+/* ==========================================
+   CARD CLICK = VIEW COUNT
+========================================== */
+
+grid.addEventListener("click", async function(event) {
+
+    const likeButton = event.target.closest('[data-action="like"]');
+
+    if (likeButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        await handleLike(likeButton);
+        return;
+    }
+
+    const ratingButton = event.target.closest('[data-action="rate"]');
+
+    if (ratingButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        await handleRating(ratingButton);
+        return;
+    }
+
+    const card = event.target.closest(".anime-card");
+
+    if (!card) return;
+
+    const animeId = card.dataset.animeId;
+
+    if (!animeId) return;
+
+    event.preventDefault();
+
+    const destination = card.href;
+
+    try {
+
+        await supabaseClient.rpc("increment_anime_view", {
+            p_anime_id: animeId
+        });
+
+    } catch (error) {
+
+        console.error("View counter error:", error.message);
+
+    }
+
+    window.location.href = destination;
 
 });
+
+/* ==========================================
+   LIVE WEBSITE VISITORS
+   SUPABASE REALTIME PRESENCE
+========================================== */
+
+let liveChannel = null;
+
+async function startLiveVisitors() {
+
+    try {
+
+        if (typeof supabaseClient === "undefined") {
+            liveCount.textContent = "Unavailable";
+            return;
+        }
+
+        const visitorKey =
+            (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : "visitor-" + Date.now() + "-" +
+                  Math.random().toString(36).slice(2);
+
+        liveChannel = supabaseClient.channel(
+            "axs-homepage-live-visitors",
+            {
+                config: {
+                    presence: {
+                        key: visitorKey
+                    }
+                }
+            }
+        );
+
+        liveChannel.on(
+            "presence",
+            { event:"sync" },
+            function() {
+
+                const state = liveChannel.presenceState();
+
+                const visitors = Object.values(state).reduce(
+                    function(total, entries) {
+                        return total + (Array.isArray(entries) ? entries.length : 1);
+                    },
+                    0
+                );
+
+                liveCount.textContent = visitors.toLocaleString();
+
+            }
+        );
+
+        liveChannel.subscribe(async function(status) {
+
+            if (status === "SUBSCRIBED") {
+
+                await liveChannel.track({
+                    page:"homepage",
+                    online_at:new Date().toISOString()
+                });
+
+            }
+
+            if (status === "CHANNEL_ERROR" ||
+                status === "TIMED_OUT" ||
+                status === "CLOSED") {
+
+                liveCount.textContent = "Offline";
+
+            }
+
+        });
+
+        window.addEventListener("beforeunload", function() {
+
+            if (liveChannel) {
+                liveChannel.untrack();
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Live visitor error:", error.message);
+        liveCount.textContent = "Unavailable";
+
+    }
+
+}
+
+/* ==========================================
+   REFRESH USER SESSION IF LOGIN CHANGES
+========================================== */
+
+if (typeof supabaseClient !== "undefined") {
+
+    supabaseClient.auth.onAuthStateChange(async function() {
+
+        try {
+
+            await loadMyActions();
+            updateAllCardDisplays();
+
+        } catch (error) {
+
+            console.error("User session update error:", error.message);
+
+        }
+
+    });
+
+}
+
+/* ==========================================
+   START WEBSITE
+========================================== */
+
+async function startWebsite() {
+
+    if (typeof supabaseClient === "undefined") {
+
+        databaseStatus.textContent =
+            "Supabase not loaded. Check config.js and the Supabase URL.";
+
+        /* Still create the card layout for static cards */
+        Array.from(grid.querySelectorAll(".anime-card"))
+            .forEach(prepareCard);
+
+        updateAllCardDisplays();
+        filterAnimeCards();
+
+        return;
+    }
+
+    await Promise.allSettled([
+        loadPublishedAnime(),
+        startLiveVisitors()
+    ]);
+
+}
+
+startWebsite();
+
 </script>
 
 </body>
