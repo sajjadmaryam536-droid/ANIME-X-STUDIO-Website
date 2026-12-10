@@ -4,219 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLACK TORCH | Anime X Studio</title>
-
+<title>BLACK TORCH | ANIME X STUDIO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif}
+:root{--blue:#56aaff;--panel:#101a29;--border:#234c77;--muted:#b4c6dc}
+body{background:#070b12;color:#f4f7ff;font-family:Arial,sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-
-:root{
- --blue:#56aaff;
- --panel:#101a29;
- --border:#234c77;
-}
-
-header{
- padding:18px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#0b111c;
- border-bottom:1px solid #318bff55;
- position:sticky;
- top:0;
- z-index:10;
-}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#0b111c;border-bottom:1px solid #318bff55;position:sticky;top:0;z-index:10}
 .logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--blue)}
 .home{border:1px solid var(--blue);padding:10px 17px;border-radius:25px}
-
-.hero{
- min-height:590px;
- padding:80px 8%;
- display:flex;
- align-items:center;
- position:relative;
- overflow:hidden;
- background:
- linear-gradient(90deg,#050912 5%,#07101ee8 48%,#07101e55),
- url("https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg") center/cover no-repeat;
-}
-.hero:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(0deg,#070b12,transparent 35%);
- pointer-events:none;
-}
-.content{position:relative;z-index:2;max-width:650px}
-.tag{
- color:#83c6ff;
- border:1px solid var(--blue);
- padding:9px 15px;
- border-radius:25px;
- font-size:12px;
- letter-spacing:3px;
- display:inline-block;
-}
-h1{
- font-size:clamp(60px,10vw,110px);
- line-height:.9;
- margin:27px 0;
- text-shadow:0 0 30px #168fff66;
-}
-h1 span{color:var(--blue)}
-.hero p,.sub{color:#b4c6dc;line-height:1.8;margin:20px 0}
-.btn{
- display:inline-block;
- padding:14px 22px;
- background:#1685e9;
- color:white;
- border-radius:5px;
- font-weight:bold;
- margin:8px 8px 0 0;
-}
+.hero{min-height:590px;padding:80px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#050912 5%,#07101ee8 48%,#07101e55),url("https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg") center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b12,transparent 35%);pointer-events:none}
+.content{position:relative;z-index:2;max-width:680px}
+.tag{color:#83c6ff;border:1px solid var(--blue);padding:9px 15px;border-radius:25px;font-size:12px;letter-spacing:3px;display:inline-block}
+h1{font-size:clamp(60px,10vw,110px);line-height:.9;margin:27px 0;text-shadow:0 0 30px #168fff66;overflow-wrap:anywhere}
+h1 span,h2 span{color:var(--blue)}
+.hero p,.sub{color:var(--muted);line-height:1.8;margin:20px 0}
+.btn{display:inline-block;padding:14px 22px;background:#1685e9;color:white;border-radius:5px;font-weight:bold;margin:8px 8px 0 0;border:0}
 .outline{background:transparent;border:1px solid var(--blue)}
-
 section{padding:60px 8%}
 h2{font-size:30px;margin-bottom:12px}
-h2 span{color:var(--blue)}
-
-.story,.card,.episode,.player{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:10px;
- padding:23px;
-}
-.story{color:#c0d0e2;line-height:1.9}
-
-.info,.characters,.episodes{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:17px;
- margin-top:22px;
-}
+.story,.card,.episode,.player,.comments-panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:23px}
+.story{color:#c0d0e2;line-height:1.9;white-space:pre-wrap}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}
 .card small{display:block;color:#92a8c2;margin-bottom:9px}
-.card strong{color:#81c3ff}
-
-.characters .card{padding:0;overflow:hidden}
-.character-img{
- width:100%;
- height:270px;
- object-fit:contain;
- object-position:center bottom;
- background:linear-gradient(145deg,#142b48,#080e18);
- display:block;
-}
+.card strong{color:#81c3ff;overflow-wrap:anywhere}
+.characters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:22px}
+.character-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.character-img{width:100%;height:270px;object-fit:contain;object-position:center bottom;background:linear-gradient(145deg,#142b48,#080e18);display:block}
 .character-info{padding:20px}
 .character-info h3{color:#8bcaff}
-.character-info p{
- font-size:13px;
- color:#b4c6dc;
- line-height:1.7;
- margin-top:9px;
-}
-
+.character-info p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:9px}
 .dark{background:#0b111c}
-
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:17px;
- margin-top:22px;
-}
-.gallery img{
- width:100%;
- height:280px;
- object-fit:cover;
- border-radius:10px;
- border:1px solid var(--border);
- background:#101a29;
-}
-
-.controls{
- display:flex;
- gap:12px;
- margin:22px 0;
- flex-wrap:wrap;
-}
-input,select{
- padding:13px;
- background:#111e30;
- border:1px solid #32649b;
- color:white;
- border-radius:5px;
-}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:22px}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:var(--panel)}
+.controls{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+input,select,textarea{padding:13px;background:#111e30;border:1px solid #32649b;color:white;border-radius:5px}
 input{flex:1;min-width:190px}
-
-.episode{padding:0;overflow:hidden}
-.episode img{
- width:100%;
- height:175px;
- object-fit:cover;
- display:block;
- background:#09111e;
-}
+.episodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:22px}
+.episode{padding:0;overflow:hidden;min-width:0}
+.episode img,.episode-placeholder{width:100%;height:175px;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:#09111e;color:#8bcaff}
 .episode-info{padding:18px}
 .episode small{color:#69b7ff}
-.episode h3{margin:12px 0}
-.episode p{color:#b4c6dc;font-size:13px;line-height:1.6}
-
-button{
- margin-top:15px;
- padding:12px;
- width:100%;
- border:0;
- border-radius:5px;
- background:#1685e9;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-button:hover{background:#55b1ff}
-
-.player h3{color:#69b7ff;margin-bottom:15px}
-video{
- width:100%;
- background:#000;
- border-radius:6px;
-}
-iframe{
- width:100%;
- height:500px;
- border:0;
- border-radius:6px;
- background:#000;
-}
-.note{color:#92a8c2;font-size:13px;line-height:1.6;margin-top:12px}
-
-footer{
- text-align:center;
- background:#04070c;
- padding:27px;
- color:#8396aa;
- font-size:13px;
-}
+.episode h3{margin:12px 0;overflow-wrap:anywhere}
+.episode p{color:var(--muted);font-size:13px;line-height:1.6}
+.episode button,.social-button{margin-top:12px;padding:12px;width:100%;border:0;border-radius:5px;background:#1685e9;color:white;font-weight:bold}
+.episode button:hover,.social-button:hover{background:#55b1ff}
+.episode-metrics{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;color:#b4c6dc;font-size:11px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18}
+.episode-metrics span{white-space:nowrap}
+.player{padding:22px}
+.player-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.player h3{color:#69b7ff;overflow-wrap:anywhere}
+.live-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #287d53;background:#10291d;color:#a5f5c4;padding:8px 12px;border-radius:20px;font-size:12px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#39dc7e;box-shadow:0 0 10px #39dc7e}
+.screen-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.screen-controls button{background:#10233a;border:1px solid #356b9e;color:white;border-radius:5px;padding:10px 14px;font-size:13px}
+.screen-controls button.active{background:#1685e9;border-color:#56aaff;color:#fff}
+.screen-controls button:disabled{opacity:.4;cursor:not-allowed}
+.player-frame{width:100%;aspect-ratio:16/9;max-height:75vh;margin:0 auto;background:#000;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:width .2s,aspect-ratio .2s}
+.player-frame.portrait{width:min(100%,420px);aspect-ratio:9/16;max-height:75vh}
+.player-frame.landscape{width:100%;aspect-ratio:16/9;max-height:75vh}
+.player-frame video,.player-frame iframe{display:block;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.player-frame:fullscreen{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
+.player-frame:fullscreen video,.player-frame:fullscreen iframe{width:100%;height:100%;object-fit:contain}
+.player-note,.note{color:#92a8c2;font-size:13px;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
+.player-social{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.social-stat{padding:12px;background:#0b1421;border:1px solid #254568;border-radius:7px;text-align:center;color:#adcae7;font-size:12px}
+.social-stat strong{display:block;color:#83c6ff;font-size:20px;margin-top:5px}
+.player-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.player-actions button{flex:1;min-width:130px;border:1px solid #356b9e;background:#10233a;color:white;border-radius:6px;padding:12px}
+.player-actions button:disabled{opacity:.45;cursor:not-allowed}
+.player-actions .liked{background:#5b2032;border-color:#e65a7a}
+.star-row{display:flex;justify-content:center;gap:9px;margin-top:14px}
+.star-row button{background:transparent;color:#62758a;border:0;font-size:27px;padding:3px}
+.star-row button.active{color:#ffc34d}
+.star-row button:disabled{opacity:.4;cursor:not-allowed}
+.comments-panel{margin-top:18px}
+.comments-panel textarea{width:100%;min-height:85px;margin-top:10px;resize:vertical}
+.comment{padding:12px 0;border-bottom:1px solid #29405a;color:#d5e3f4;line-height:1.6;font-size:13px;overflow-wrap:anywhere}
+.comment small{display:block;color:#88a5c5;margin-bottom:5px}
+.empty{color:#92a8c2;padding:20px;text-align:center;grid-column:1/-1}
+footer{text-align:center;background:#04070c;padding:27px;color:#8396aa;font-size:13px}
 footer strong{color:var(--blue)}
-
-@media(max-width:700px){
- section{padding:45px 6%}
- .hero{padding:70px 6%;background-position:60% center}
- .info,.characters,.episodes{grid-template-columns:1fr 1fr}
- iframe{height:300px}
- .gallery img{height:190px}
- .character-img{height:230px}
-}
-@media(max-width:450px){
- .info,.characters,.episodes{grid-template-columns:1fr}
- .gallery{grid-template-columns:1fr}
- .gallery img{height:230px}
- .logo{font-size:17px}
-}
+@media(max-width:900px){.info{grid-template-columns:repeat(2,1fr)}.episodes{grid-template-columns:repeat(2,minmax(0,1fr))}.characters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){section{padding:45px 6%}.hero{padding:70px 6%;background-position:60% center}.player-frame.landscape{width:100%}.player-frame.portrait{width:min(100%,360px);max-height:72vh}.player-social{grid-template-columns:repeat(2,1fr)}.gallery img{height:190px}}
+@media(max-width:450px){.info,.characters,.episodes{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery img{height:230px}.logo{font-size:17px}.character-img{height:230px}.player{padding:13px}.player-frame.portrait{width:min(100%,320px);max-height:68vh}.player-frame.landscape{aspect-ratio:16/9}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -224,395 +101,1040 @@ footer strong{color:var(--blue)}
 <a class="home" href="index.html">⌂ Home</a>
 </header>
 
-<!-- HERO -->
-
-<div class="hero">
+<!-- BLACK TORCH HERO -->
+<div class="hero" id="hero">
 <div class="content">
 <div class="tag">ACTION • SUPERNATURAL • NINJA</div>
-
 <h1>BLACK<br><span>TORCH</span></h1>
-
-<p>
-Jiro Azuma is a young ninja descendant who can communicate
-with animals. His life changes after meeting Rago, a mysterious
-black cat who hides an extraordinary supernatural power.
-Together they enter a dangerous world of ninjas and Mononoke.
-</p>
-
+<p id="heroDescription">Jiro Azuma is a young ninja descendant who can communicate with animals. His life changes after meeting Rago, a mysterious black cat who hides an extraordinary supernatural power.</p>
 <a class="btn" href="#episodes">▶ Explore Episodes</a>
 <a class="btn outline" href="#details">View Details</a>
 </div>
 </div>
 
 <!-- DETAILS -->
-
 <section id="details">
 <h2>About <span>Black Torch</span></h2>
 <p class="sub">A supernatural action story filled with ninja powers and mysterious spirits.</p>
-
-<div class="story">
-Jiro Azuma comes from a family with a long ninja heritage.
-He has the unusual ability to communicate with animals.
-One day, he encounters a mysterious black cat named Rago.
-But Rago is no ordinary cat — he is a legendary Mononoke
-known as the Black Star of Doom.
-
-Their meeting pulls Jiro into a hidden battle against powerful
-supernatural beings and brings him into the secret organization
-known as BLACK TORCH.
-</div>
-
+<div class="story" id="storyText">Jiro Azuma comes from a family with a long ninja heritage. He has the unusual ability to communicate with animals. One day, he encounters a mysterious black cat named Rago. But Rago is no ordinary cat — he is a legendary Mononoke known as the Black Star of Doom. Their meeting pulls Jiro into a hidden battle against powerful supernatural beings and brings him into the secret organization known as BLACK TORCH.</div>
 <div class="info">
-<div class="card">
-<small>GENRE</small>
-<strong>Action / Supernatural</strong>
-</div>
-
-<div class="card">
-<small>MAIN CHARACTER</small>
-<strong>Jiro Azuma</strong>
-</div>
-
-<div class="card">
-<small>KEY COMPANION</small>
-<strong>Rago</strong>
-</div>
-
-<div class="card">
-<small>ORIGINAL CREATOR</small>
-<strong>Tsuyoshi Takaki</strong>
-</div>
-
-<div class="card">
-<small>ANIMATION STUDIO</small>
-<strong>100studio</strong>
-</div>
-
-<div class="card">
-<small>EPISODES</small>
-<strong>12 Episodes</strong>
-</div>
+<div class="card"><small>GENRE</small><strong>Action / Supernatural</strong></div>
+<div class="card"><small>MAIN CHARACTER</small><strong>Jiro Azuma</strong></div>
+<div class="card"><small>KEY COMPANION</small><strong>Rago</strong></div>
+<div class="card"><small>ORIGINAL CREATOR</small><strong>Tsuyoshi Takaki</strong></div>
+<div class="card"><small>ANIMATION STUDIO</small><strong>100studio</strong></div>
+<div class="card"><small>EPISODES</small><strong id="episodeTotal">Loading...</strong></div>
 </div>
 </section>
 
 <!-- CHARACTERS -->
-
 <section class="dark">
 <h2>Main <span>Characters</span></h2>
 <p class="sub">Meet the main characters of BLACK TORCH.</p>
-
 <div class="characters">
-
-<div class="card">
-<img
-class="character-img"
-src="https://de7i3bh7bgh0d.cloudfront.net/2026/03/16/18/11/42/b3ed5da4-cc2d-4269-9615-79fcaf97d0d3/Jiro%20V3.png"
-alt="Jiro Azuma"
-onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg'">
-
-<div class="character-info">
-<h3>Jiro Azuma</h3>
-<p>
-A young ninja descendant who can communicate with animals.
-He becomes involved in the supernatural world after meeting Rago.
-</p>
+<div class="character-card">
+<img class="character-img" src="https://de7i3bh7bgh0d.cloudfront.net/2026/03/16/18/11/42/b3ed5da4-cc2d-4269-9615-79fcaf97d0d3/Jiro%20V3.png" alt="Jiro Azuma">
+<div class="character-info"><h3>Jiro Azuma</h3><p>A young ninja descendant who can communicate with animals. He becomes involved in the supernatural world after meeting Rago.</p></div>
 </div>
+<div class="character-card">
+<img class="character-img" src="https://ami.animecharactersdatabase.com/uploads/chars/67712-1942033649.png" alt="Rago">
+<div class="character-info"><h3>Rago</h3><p>A mysterious black cat who is actually a legendary Mononoke. His enormous power makes him a target of dangerous spirits.</p></div>
 </div>
-
-<div class="card">
-<img
-class="character-img"
-src="https://ami.animecharactersdatabase.com/uploads/chars/67712-1942033649.png"
-alt="Rago"
-onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg'">
-
-<div class="character-info">
-<h3>Rago</h3>
-<p>
-A mysterious black cat who is actually a legendary Mononoke.
-His enormous power makes him a target of dangerous spirits.
-</p>
+<div class="character-card">
+<img class="character-img" src="https://prcdn.freetls.fastly.net/release_image/14827/8775/14827-8775-3dc6858bc04275401b0b3ffebc717e03-1358x1920.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&quality=85%2C75&width=536" alt="Ichika Kishimojin">
+<div class="character-info"><h3>Ichika Kishimojin</h3><p>A skilled member of the BLACK TORCH team who joins the fight against dangerous Mononoke.</p></div>
 </div>
-</div>
-
-<div class="card">
-<img
-class="character-img"
-src="https://prcdn.freetls.fastly.net/release_image/14827/8775/14827-8775-3dc6858bc04275401b0b3ffebc717e03-1358x1920.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&quality=85%2C75&width=536"
-alt="Ichika Kishimojin"
-onerror="this.src='https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg'">
-
-<div class="character-info">
-<h3>Ichika Kishimojin</h3>
-<p>
-A skilled member of the BLACK TORCH team who joins the fight
-against dangerous Mononoke.
-</p>
-</div>
-</div>
-
 </div>
 </section>
 
-<!-- IMAGE GALLERY -->
-
+<!-- GALLERY -->
 <section>
 <h2>Anime <span>Gallery</span></h2>
-<p class="sub">Official BLACK TORCH promotional artwork.</p>
-
+<p class="sub">BLACK TORCH promotional artwork.</p>
 <div class="gallery">
-<img
-src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg"
-alt="Black Torch official visual">
-
-<img
-src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg"
-alt="Black Torch character visual">
-
-<img
-src="https://img2.animatetimes.com/2026/06/0885659ea7a54581ed6c8dbfcf6295ce6a2235d4b49376_31411855_b2edd4d150b597ba9f019841c14ab84d0a3c1963.jpg"
-alt="Black Torch anime key visual">
-
-<img
-src="https://prcdn.freetls.fastly.net/release_image/14827/9424/14827-9424-9ed240bb7eab6ca7308c476429ec45ac-1280x901.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950"
-alt="Black Torch team visual">
+<img src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg" alt="Black Torch official visual">
+<img src="https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg" alt="Black Torch character visual">
+<img src="https://img2.animatetimes.com/2026/06/0885659ea7a54581ed6c8dbfcf6295ce6a2235d4b49376_31411855_b2edd4d150b597ba9f019841c14ab84d0a3c1963.jpg" alt="Black Torch anime key visual">
+<img src="https://prcdn.freetls.fastly.net/release_image/14827/9424/14827-9424-9ed240bb7eab6ca7308c476429ec45ac-1280x901.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950" alt="Black Torch team visual">
 </div>
 </section>
 
 <!-- EPISODES -->
-
 <section class="dark" id="episodes">
 <h2>Episode <span>Library</span></h2>
-<p class="sub">Select an episode to watch.</p>
-
+<p class="sub">Every episode has its own views, likes, rating and live watcher count.</p>
 <div class="controls">
-<input id="search" placeholder="Search episode...">
-
-<select id="season">
-<option value="all">All Seasons</option>
-<option value="1">Season 1</option>
+<input id="episodeSearch" placeholder="Search episode...">
+<select id="seasonFilter"><option value="all">All Seasons</option></select>
+<select id="episodeSort">
+<option value="default">Episode Order</option>
+<option value="views">Most Viewed</option>
+<option value="likes">Most Liked</option>
+<option value="rating">Highest Rated</option>
 </select>
 </div>
-
-<div class="episodes" id="grid"></div>
+<div class="episodes" id="episodeGrid"><p class="empty">Loading episodes...</p></div>
 </section>
 
-<!-- VIDEO PLAYER -->
-
+<!-- PLAYER -->
 <section id="watch">
 <h2>Watch <span>Now</span></h2>
-<p class="sub">Your selected episode will play here.</p>
-
+<p class="sub">Choose Portrait or Landscape screen mode. Full Screen is also available.</p>
 <div class="player">
+<div class="player-topline">
 <h3 id="playerTitle">BLACK TORCH — Select an Episode</h3>
+<div class="live-pill"><span class="live-dot"></span> LIVE WATCHING: <strong id="episodeLiveCount">0</strong></div>
+</div>
 
-<video id="video" controls playsinline style="display:none"></video>
+<!-- SCREEN MODE BUTTONS -->
+<div class="screen-controls" aria-label="Player screen modes">
+<button type="button" id="portraitMode">▯ Portrait</button>
+<button type="button" id="landscapeMode" class="active">▭ Landscape</button>
+<button type="button" id="fullScreenMode">⛶ Full Screen</button>
+</div>
 
-<iframe
-id="drivePlayer"
-style="display:none"
-allow="autoplay; fullscreen"
-allowfullscreen>
-</iframe>
+<div class="player-frame landscape" id="playerFrame">
+<video id="videoPlayer" controls playsinline style="display:none"></video>
+<iframe id="externalPlayer" style="display:none" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="BLACK TORCH episode player"></iframe>
+</div>
+<p class="player-note" id="playerNote">Select an episode to start watching.</p>
 
-<p class="note" id="playerNote">
-Select an episode to start watching.
-</p>
+<div class="player-social">
+<div class="social-stat">Episode Views<strong id="currentViews">0</strong></div>
+<div class="social-stat">Total Likes<strong id="currentLikes">0</strong></div>
+<div class="social-stat">Average Rating<strong id="currentAverage">0.0 / 5</strong></div>
+<div class="social-stat">Ratings<strong id="currentRatingCount">0</strong></div>
+</div>
+<div class="player-actions">
+<button id="episodeLikeButton" type="button" disabled>♥ Like Episode</button>
+<button id="prevEpisodeButton" type="button" disabled>← Previous Episode</button>
+<button id="nextEpisodeButton" type="button" disabled>Next Episode →</button>
+</div>
+<div class="star-row" id="episodeStars" aria-label="Rate this episode">
+<button type="button" data-rating="1" disabled>★</button>
+<button type="button" data-rating="2" disabled>★</button>
+<button type="button" data-rating="3" disabled>★</button>
+<button type="button" data-rating="4" disabled>★</button>
+<button type="button" data-rating="5" disabled>★</button>
+</div>
+<p class="note" id="socialNote">Sign in with your user account to Like or Rate this episode.</p>
+</div>
+
+<!-- COMMENTS -->
+<div class="comments-panel" style="margin-top:18px">
+<h3>Episode <span style="color:var(--blue)">Comments</span></h3>
+<p class="note">Comments for the selected episode are visible to everyone.</p>
+<form id="commentForm">
+<textarea id="commentInput" maxlength="2000" placeholder="Write a comment..." required></textarea>
+<button class="social-button" id="commentSubmit" type="submit">POST COMMENT</button>
+</form>
+<div id="commentList"><p class="note">Select an episode to view comments.</p></div>
 </div>
 </section>
 
-<footer>
-<strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved
-</footer>
+<footer><strong>ANIME X STUDIO</strong> © 2026 | All Rights Reserved</footer>
+
+<!-- Supabase: config.js is in the root folder beside this file -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <script>
+const $ = id => document.getElementById(id);
 
-/* ==================================
-   BLACK TORCH EPISODE VIDEO LINKS
-================================== */
+let anime = null;
+let seasons = [];
+let episodes = [];
+let currentEpisode = null;
+let currentUser = null;
+let episodeStats = new Map();
+let myEpisodeLikes = new Set();
+let myEpisodeRatings = new Map();
+let presenceChannel = null;
+let presenceCounts = new Map();
+let socialRefreshTimer = null;
+let activeScreenMode = window.matchMedia("(max-width:700px)").matches
+ ? "portrait" : "landscape";
 
-const episodes = [
-
-{
- number:1,
- title:"Episode 1",
- season:1,
- driveLink:"https://drive.google.com/file/d/1K1ZiAX9veN9TOn_NvInvmVIuhbXZRk5Q/view?usp=drive_link"
-},
-
-{number:2,title:"Episode 2",season:1,driveLink:"PASTE_EPISODE_2_GOOGLE_DRIVE_LINK"},
-{number:3,title:"Episode 3",season:1,driveLink:"PASTE_EPISODE_3_GOOGLE_DRIVE_LINK"},
-{number:4,title:"Episode 4",season:1,driveLink:"PASTE_EPISODE_4_GOOGLE_DRIVE_LINK"},
-{number:5,title:"Episode 5",season:1,driveLink:"PASTE_EPISODE_5_GOOGLE_DRIVE_LINK"},
-{number:6,title:"Episode 6",season:1,driveLink:"PASTE_EPISODE_6_GOOGLE_DRIVE_LINK"},
-{number:7,title:"Episode 7",season:1,driveLink:"PASTE_EPISODE_7_GOOGLE_DRIVE_LINK"},
-{number:8,title:"Episode 8",season:1,driveLink:"PASTE_EPISODE_8_GOOGLE_DRIVE_LINK"},
-{number:9,title:"Episode 9",season:1,driveLink:"PASTE_EPISODE_9_GOOGLE_DRIVE_LINK"},
-{number:10,title:"Episode 10",season:1,driveLink:"PASTE_EPISODE_10_GOOGLE_DRIVE_LINK"},
-{number:11,title:"Episode 11",season:1,driveLink:"PASTE_EPISODE_11_GOOGLE_DRIVE_LINK"},
-{number:12,title:"Episode 12",season:1,driveLink:"PASTE_EPISODE_12_GOOGLE_DRIVE_LINK"}
-
-];
-
-
-/* ==================================
-   PROMOTIONAL IMAGES
-================================== */
-
-const episodeImages = [
- "https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/ogp_en.jpg",
- "https://blacktorch-anime.com/wordpress/wp-content/themes/blacktorch/images/hero-image2.jpg",
- "https://img2.animatetimes.com/2026/06/0885659ea7a54581ed6c8dbfcf6295ce6a2235d4b49376_31411855_b2edd4d150b597ba9f019841c14ab84d0a3c1963.jpg",
- "https://de7i3bh7bgh0d.cloudfront.net/2026/03/16/18/11/42/b3ed5da4-cc2d-4269-9615-79fcaf97d0d3/Jiro%20V3.png"
-];
-
-
-/* ==================================
-   GOOGLE DRIVE LINK CONVERTER
-================================== */
-
-function getGoogleDrivePreview(link){
-
- if(!link) return "";
-
- if(link.includes("PASTE_EPISODE")) return "";
-
- const match = link.match(/\/file\/d\/([^/]+)/);
-
- if(match && match[1]){
-  return "https://drive.google.com/file/d/"+match[1]+"/preview";
- }
-
- return "";
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[ch]);
 }
 
+function numberText(value){
+ return Number(value || 0).toLocaleString();
+}
 
-/* ==================================
-   EPISODE DISPLAY
-================================== */
+function seasonForEpisode(ep){
+ return seasons.find(s=>s.id===ep.season_id)?.season_number || 1;
+}
 
-const grid=document.getElementById("grid");
+function safeUrl(value){
+ try{
+  const u=new URL(value);
+  return (u.protocol==="https:" || u.protocol==="http:") ? u.href : "";
+ }catch(e){
+  return "";
+ }
+}
 
-function render(){
+function showPageError(message){
+ $("episodeGrid").innerHTML =
+  '<p class="empty">'+escapeHTML(message)+'</p>';
+ $("playerNote").textContent=message;
+ $("episodeTotal").textContent="Unavailable";
+}
 
- const q=document.getElementById("search").value.toLowerCase();
- const selectedSeason=document.getElementById("season").value;
+/* Load BLACK TORCH from Supabase */
+async function loadAnime(){
 
- grid.innerHTML="";
+ if(typeof supabaseClient==="undefined"){
+  throw new Error("Supabase client not found. Check config.js and its root-folder path.");
+ }
 
- const found=episodes.filter(e=>{
+ const {data,error}=await supabaseClient
+  .from("anime")
+  .select("*")
+  .eq("slug","black-torch")
+  .eq("is_published",true)
+  .maybeSingle();
 
-  const matchesSearch =
-   e.title.toLowerCase().includes(q) ||
-   String(e.number).includes(q);
+ if(error)throw error;
+ if(!data){
+  throw new Error("BLACK TORCH is not published in Supabase yet. Run episode-social.sql in SQL Editor.");
+ }
 
-  const matchesSeason =
-   selectedSeason==="all" ||
-   String(e.season)===selectedSeason;
+ anime=data;
 
-  return matchesSearch && matchesSeason;
+ document.title=(anime.title || "BLACK TORCH")+" | ANIME X STUDIO";
 
+ if(anime.description){
+  $("heroDescription").textContent=anime.description;
+  $("storyText").textContent=anime.description;
+ }
+
+ const banner=safeUrl(anime.banner_url);
+
+ if(banner){
+  $("hero").style.backgroundImage=
+   `linear-gradient(90deg,#050912 5%,#07101ee8 48%,#07101e55),url("${banner}")`;
+ }
+
+ await loadSeasonsAndEpisodes();
+ await startPresence();
+ startSocialRefresh();
+}
+
+async function loadSeasonsAndEpisodes(){
+
+ const {data:seasonData,error:seasonError}=await supabaseClient
+  .from("seasons")
+  .select("id,anime_id,season_number,title")
+  .eq("anime_id",anime.id)
+  .order("season_number");
+
+ if(seasonError)throw seasonError;
+
+ seasons=seasonData || [];
+
+ const filter=$("seasonFilter");
+ filter.innerHTML='<option value="all">All Seasons</option>';
+
+ seasons.forEach(s=>{
+  const option=document.createElement("option");
+  option.value=s.id;
+  option.textContent=s.title || `Season ${s.season_number}`;
+  filter.appendChild(option);
  });
 
- if(!found.length){
-  grid.innerHTML="<p>No episodes found.</p>";
+ const ids=seasons.map(s=>s.id);
+
+ if(!ids.length){
+  episodes=[];
+  $("episodeTotal").textContent="0 Episodes";
+  renderEpisodes();
   return;
  }
 
- found.forEach(e=>{
+ const {data:episodeData,error:episodeError}=await supabaseClient
+  .from("episodes")
+  .select("id,season_id,episode_number,title,video_url,thumbnail_url,view_count,created_at")
+  .in("season_id",ids)
+  .order("episode_number");
 
-  const d=document.createElement("div");
-  d.className="episode";
+ if(episodeError)throw episodeError;
 
-  const image=episodeImages[(e.number-1)%episodeImages.length];
+ episodes=episodeData || [];
+ $("episodeTotal").textContent=episodes.length+" Episodes";
 
-  d.innerHTML=`
-   <img src="${image}" alt="BLACK TORCH promotional artwork">
-   <div class="episode-info">
-    <small>SEASON ${e.season} • EPISODE ${e.number}</small>
-    <h3>${e.title}</h3>
-    <p>BLACK TORCH — Season ${e.season}</p>
-    <button type="button">▶ WATCH NOW</button>
-   </div>
-  `;
-
-  d.querySelector("button").onclick=()=>play(e);
-
-  grid.appendChild(d);
-
- });
-
+ await loadEpisodeStats();
+ await loadMyActions();
+ renderEpisodes();
 }
 
+async function loadEpisodeStats(){
 
-/* ==================================
-   PLAY EPISODE
-================================== */
+ const {data,error}=await supabaseClient.rpc("get_episode_stats");
 
-function play(e){
+ if(error)throw error;
 
- const video=document.getElementById("video");
- const drivePlayer=document.getElementById("drivePlayer");
- const title=document.getElementById("playerTitle");
- const note=document.getElementById("playerNote");
+ episodeStats=new Map((data || []).map(row=>[row.episode_id,row]));
+}
 
- title.textContent="BLACK TORCH — "+e.title;
+async function loadMyActions(){
 
- const previewUrl=getGoogleDrivePreview(e.driveLink);
+ const {data:sessionData,error:sessionError}=
+  await supabaseClient.auth.getSession();
 
- /* Stop previous video */
+ if(sessionError)throw sessionError;
+
+ currentUser=sessionData.session?.user || null;
+ myEpisodeLikes=new Set();
+ myEpisodeRatings=new Map();
+
+ if(!currentUser || !episodes.length)return;
+
+ const ids=episodes.map(ep=>ep.id);
+
+ const [likes,ratings]=await Promise.all([
+
+  supabaseClient.from("episode_likes")
+   .select("episode_id")
+   .eq("user_id",currentUser.id)
+   .in("episode_id",ids),
+
+  supabaseClient.from("episode_ratings")
+   .select("episode_id,rating")
+   .eq("user_id",currentUser.id)
+   .in("episode_id",ids)
+
+ ]);
+
+ if(likes.error)throw likes.error;
+ if(ratings.error)throw ratings.error;
+
+ (likes.data || []).forEach(row=>myEpisodeLikes.add(row.episode_id));
+
+ (ratings.data || []).forEach(row=>
+  myEpisodeRatings.set(row.episode_id,Number(row.rating))
+ );
+}
+
+function statsFor(id){
+ return episodeStats.get(id) || {
+  view_count:0,
+  like_count:0,
+  rating_average:0,
+  rating_count:0,
+  comment_count:0
+ };
+}
+
+/* Episode cards */
+function renderEpisodes(){
+
+ const query=$("episodeSearch").value.toLowerCase().trim();
+ const seasonId=$("seasonFilter").value;
+
+ let list=episodes.filter(ep=>{
+  const title=(ep.title || "").toLowerCase()+" "+ep.episode_number;
+  return title.includes(query) &&
+   (seasonId==="all" || seasonId===ep.season_id);
+ });
+
+ const sort=$("episodeSort").value;
+
+ if(sort!=="default"){
+  list.sort((a,b)=>{
+   const A=statsFor(a.id),B=statsFor(b.id);
+
+   if(sort==="views")return Number(B.view_count)-Number(A.view_count);
+   if(sort==="likes")return Number(B.like_count)-Number(A.like_count);
+
+   if(sort==="rating"){
+    return Number(B.rating_average)-Number(A.rating_average) ||
+     Number(B.rating_count)-Number(A.rating_count);
+   }
+
+   return 0;
+  });
+ }
+
+ const target=$("episodeGrid");
+ target.innerHTML="";
+
+ if(!list.length){
+  target.innerHTML='<p class="empty">No episodes found. Add them from Admin Panel.</p>';
+  return;
+ }
+
+ list.forEach(ep=>{
+
+  const s=statsFor(ep.id);
+  const season=seasonForEpisode(ep);
+
+  const article=document.createElement("article");
+  article.className="episode";
+
+  const thumbnail=safeUrl(ep.thumbnail_url);
+
+  const image=thumbnail
+   ? `<img loading="lazy" src="${escapeHTML(thumbnail)}" alt="${escapeHTML(ep.title || "Episode")}">`
+   : `<div class="episode-placeholder">BLACK TORCH<br>Episode ${ep.episode_number}</div>`;
+
+  article.innerHTML=`
+   ${image}
+   <div class="episode-info">
+    <small>SEASON ${season} • EPISODE ${ep.episode_number}</small>
+    <h3>${escapeHTML(ep.title || "Episode "+ep.episode_number)}</h3>
+    <p>BLACK TORCH — Season ${season}</p>
+
+    <div class="episode-metrics">
+     <span>👁 ${numberText(s.view_count)}</span>
+     <span>♥ ${numberText(s.like_count)}</span>
+     <span>★ ${Number(s.rating_average||0).toFixed(1)} (${numberText(s.rating_count)})</span>
+     <span>💬 ${numberText(s.comment_count)}</span>
+     <span>🟢 Live <b data-live-episode="${escapeHTML(ep.id)}">${numberText(presenceCounts.get(ep.id)||0)}</b></span>
+    </div>
+
+    <button type="button" data-play="${escapeHTML(ep.id)}">▶ WATCH NOW</button>
+   </div>`;
+
+  target.appendChild(article);
+ });
+
+ updateLiveCounts();
+}
+
+/* Portrait / Landscape screen controls */
+function setScreenMode(mode){
+
+ if(!["portrait","landscape"].includes(mode))return;
+
+ activeScreenMode=mode;
+
+ const frame=$("playerFrame");
+
+ frame.classList.remove("portrait","landscape");
+ frame.classList.add(mode);
+
+ $("portraitMode").classList.toggle("active",mode==="portrait");
+ $("landscapeMode").classList.toggle("active",mode==="landscape");
+
+ $("playerNote").textContent=mode==="portrait"
+  ? "Portrait screen selected. The video is fitted without forced cropping."
+  : "Landscape screen selected. The video is fitted without forced cropping.";
+}
+
+$("portraitMode").addEventListener("click",()=>setScreenMode("portrait"));
+$("landscapeMode").addEventListener("click",()=>setScreenMode("landscape"));
+
+$("fullScreenMode").addEventListener("click",async()=>{
+
+ try{
+
+  if(!document.fullscreenElement){
+   await $("playerFrame").requestFullscreen();
+  }else{
+   await document.exitFullscreen();
+  }
+
+ }catch(error){
+
+  alert("Full Screen is not available in this browser: "+error.message);
+
+ }
+
+});
+
+setScreenMode(activeScreenMode);
+
+document.addEventListener("fullscreenchange",()=>{
+
+ $("fullScreenMode").classList.toggle("active",!!document.fullscreenElement);
+
+ $("fullScreenMode").textContent=
+  document.fullscreenElement ? "⛶ Exit Full Screen" : "⛶ Full Screen";
+
+});
+
+/* Google Drive link converter */
+function drivePreview(link){
+
+ const url=safeUrl(link);
+ if(!url)return "";
+
+ let match=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+
+ if(!match){
+  try{
+   const parsed=new URL(url);
+   match=[null,parsed.searchParams.get("id")];
+  }catch(e){}
+ }
+
+ return match && match[1]
+  ? `https://drive.google.com/file/d/${match[1]}/preview`
+  : "";
+}
+
+function stopCurrentMedia(){
+
+ const video=$("videoPlayer");
+ const iframe=$("externalPlayer");
 
  video.pause();
  video.removeAttribute("src");
  video.load();
 
- drivePlayer.src="";
+ iframe.src="about:blank";
 
- if(previewUrl){
+ video.style.display="none";
+ iframe.style.display="none";
+}
 
-  /* Google Drive video */
+/* Live episode viewers */
+async function startPresence(){
 
-  video.style.display="none";
-  drivePlayer.style.display="block";
-  drivePlayer.src=previewUrl;
+ if(presenceChannel || !anime)return;
 
-  note.textContent=
-   "Playing Google Drive video. If it does not load, check that sharing is set to Anyone with the link – Viewer.";
+ const visitorKey=(window.crypto && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : "viewer-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+
+ presenceChannel=supabaseClient.channel(
+  "axs-black-torch-watch-"+anime.id,
+  {config:{presence:{key:visitorKey}}}
+ );
+
+ presenceChannel.on("presence",{event:"sync"},updateLiveCounts);
+
+ presenceChannel.subscribe(async status=>{
+
+  if(status==="SUBSCRIBED"){
+   if(currentEpisode)await trackCurrentEpisode();
+   updateLiveCounts();
+  }
+
+  if(status==="CHANNEL_ERROR" || status==="TIMED_OUT"){
+   $("episodeLiveCount").textContent="Unavailable";
+  }
+
+ });
+}
+
+async function trackCurrentEpisode(){
+
+ if(!presenceChannel)return;
+
+ try{
+
+  if(!currentEpisode){
+   await presenceChannel.untrack();
+   return;
+  }
+
+  await presenceChannel.track({
+   anime_id:anime.id,
+   episode_id:currentEpisode.id,
+   online_at:new Date().toISOString()
+  });
+
+ }catch(error){
+
+  console.warn("Presence error:",error.message);
+
+ }
+
+ updateLiveCounts();
+}
+
+function updateLiveCounts(){
+
+ presenceCounts=new Map();
+
+ if(presenceChannel){
+
+  const state=presenceChannel.presenceState();
+
+  Object.values(state).forEach(entries=>{
+
+   (Array.isArray(entries)?entries:[]).forEach(entry=>{
+
+    if(entry && entry.episode_id){
+
+     const id=entry.episode_id;
+
+     presenceCounts.set(
+      id,
+      (presenceCounts.get(id)||0)+1
+     );
+
+    }
+
+   });
+
+  });
+
+ }
+
+ document.querySelectorAll("[data-live-episode]").forEach(node=>{
+
+  node.textContent=numberText(
+   presenceCounts.get(node.dataset.liveEpisode)||0
+  );
+
+ });
+
+ $("episodeLiveCount").textContent=currentEpisode
+  ? numberText(presenceCounts.get(currentEpisode.id)||0)
+  : "0";
+}
+
+/* Play episode */
+async function playEpisode(ep){
+
+ currentEpisode=ep;
+
+ stopCurrentMedia();
+ await trackCurrentEpisode();
+
+ $("playerTitle").textContent=
+  "BLACK TORCH — "+(ep.title || "Episode "+ep.episode_number);
+
+ $("playerNote").textContent="Loading episode player...";
+
+ const raw=safeUrl(ep.video_url);
+ const drive=drivePreview(raw);
+
+ const video=$("videoPlayer");
+ const iframe=$("externalPlayer");
+
+ if(drive){
+
+  iframe.src=drive;
+  iframe.style.display="block";
+
+  $("playerNote").textContent=
+   "Google Drive video. Sharing must be set to Anyone with the link — Viewer.";
+
+ }else if(raw && /\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)){
+
+  video.src=raw;
+  video.style.display="block";
+
+  $("playerNote").textContent="Direct video source.";
+
+  video.play().catch(()=>{});
+
+ }else if(raw){
+
+  iframe.src=raw;
+  iframe.style.display="block";
+
+  $("playerNote").textContent=
+   "External video embed. Playback depends on the provider allowing embedding.";
 
  }else{
 
-  /* Local MP4 fallback */
+  video.src=
+   `videos/black-torch/season-${seasonForEpisode(ep)}/episode-${ep.episode_number}.mp4`;
 
-  drivePlayer.style.display="none";
   video.style.display="block";
 
-  video.src=`videos/black-torch/season-${e.season}/episode-${e.number}.mp4`;
-
-  video.load();
-
-  note.textContent=
-   "Google Drive link not added. Trying the local MP4 video.";
+  $("playerNote").textContent=
+   "No online video URL is saved. Trying the local MP4 fallback.";
 
   video.play().catch(()=>{});
 
  }
 
- document.getElementById("watch").scrollIntoView({
-  behavior:"smooth"
+ const {error:viewError}=await supabaseClient.rpc(
+  "increment_episode_view",
+  {p_episode_id:ep.id}
+ );
+
+ if(viewError){
+  console.error("Episode view error:",viewError.message);
+ }
+
+ await refreshStats();
+ await loadComments();
+
+ updatePlayerStats();
+ updatePrevNext();
+
+ $("watch").scrollIntoView({behavior:"smooth"});
+}
+
+/* Refresh episode statistics */
+async function refreshStats(){
+
+ const {data,error}=await supabaseClient.rpc("get_episode_stats");
+
+ if(error)throw error;
+
+ episodeStats=new Map((data||[]).map(row=>[row.episode_id,row]));
+
+ renderEpisodes();
+ updatePlayerStats();
+}
+
+function updatePlayerStats(){
+
+ if(!currentEpisode)return;
+
+ const s=statsFor(currentEpisode.id);
+ const liked=myEpisodeLikes.has(currentEpisode.id);
+ const rating=myEpisodeRatings.get(currentEpisode.id)||0;
+
+ $("currentViews").textContent=numberText(s.view_count);
+ $("currentLikes").textContent=numberText(s.like_count);
+
+ $("currentAverage").textContent=
+  Number(s.rating_average||0).toFixed(1)+" / 5";
+
+ $("currentRatingCount").textContent=numberText(s.rating_count);
+
+ $("episodeLikeButton").textContent=
+  liked ? "♥ Liked — Remove Like" : "♥ Like Episode";
+
+ $("episodeLikeButton").classList.toggle("liked",liked);
+ $("episodeLikeButton").disabled=!currentUser;
+
+ document.querySelectorAll("#episodeStars button").forEach(button=>{
+
+  const n=Number(button.dataset.rating);
+
+  button.classList.toggle("active",n<=rating);
+  button.disabled=!currentUser;
+
+ });
+
+ $("socialNote").textContent=currentUser
+  ? (rating
+   ? `Your rating: ${rating}/5. The average rating is public.`
+   : "Your Like and Rating are saved to your account.")
+  : "Sign in to your user account to Like or Rate this episode.";
+
+}
+
+function updatePrevNext(){
+
+ if(!currentEpisode)return;
+
+ const index=episodes.findIndex(ep=>ep.id===currentEpisode.id);
+
+ const prev=episodes[index-1];
+ const next=episodes[index+1];
+
+ $("prevEpisodeButton").disabled=!prev;
+ $("nextEpisodeButton").disabled=!next;
+
+ $("prevEpisodeButton").onclick=()=>prev&&playEpisode(prev);
+ $("nextEpisodeButton").onclick=()=>next&&playEpisode(next);
+
+}
+
+/* Like / unlike episode */
+async function toggleLike(){
+
+ if(!currentEpisode)return;
+
+ if(!currentUser){
+  alert("Please sign in to Like an episode.");
+  return;
+ }
+
+ const id=currentEpisode.id;
+ const button=$("episodeLikeButton");
+
+ button.disabled=true;
+
+ try{
+
+  if(myEpisodeLikes.has(id)){
+
+   const {error}=await supabaseClient
+    .from("episode_likes")
+    .delete()
+    .eq("episode_id",id)
+    .eq("user_id",currentUser.id);
+
+   if(error)throw error;
+
+   myEpisodeLikes.delete(id);
+
+  }else{
+
+   const {error}=await supabaseClient
+    .from("episode_likes")
+    .insert({
+     episode_id:id,
+     user_id:currentUser.id
+    });
+
+   if(error)throw error;
+
+   myEpisodeLikes.add(id);
+
+  }
+
+  await refreshStats();
+
+ }catch(error){
+
+  alert("Like error: "+error.message);
+
+ }finally{
+
+  button.disabled=!currentUser;
+
+ }
+
+}
+
+/* Rate episode */
+async function rateEpisode(rating){
+
+ if(!currentEpisode)return;
+
+ if(!currentUser){
+  alert("Please sign in to rate an episode.");
+  return;
+ }
+
+ try{
+
+  const {error}=await supabaseClient
+   .from("episode_ratings")
+   .upsert({
+    episode_id:currentEpisode.id,
+    user_id:currentUser.id,
+    rating:rating,
+    updated_at:new Date().toISOString()
+   },{
+    onConflict:"episode_id,user_id"
+   });
+
+  if(error)throw error;
+
+  myEpisodeRatings.set(currentEpisode.id,rating);
+
+  await refreshStats();
+
+ }catch(error){
+
+  alert("Rating error: "+error.message);
+
+ }
+
+}
+
+/* Comments */
+async function loadComments(){
+
+ if(!currentEpisode)return;
+
+ const target=$("commentList");
+
+ target.innerHTML='<p class="note">Loading comments...</p>';
+
+ const {data,error}=await supabaseClient
+  .from("episode_comments")
+  .select("id,user_id,comment,created_at")
+  .eq("episode_id",currentEpisode.id)
+  .order("created_at",{ascending:false})
+  .limit(50);
+
+ if(error){
+
+  target.innerHTML=
+   '<p class="note">Comments unavailable: '+
+   escapeHTML(error.message)+'</p>';
+
+  return;
+ }
+
+ target.innerHTML="";
+
+ if(!data || !data.length){
+
+  target.innerHTML=
+   '<p class="note">No comments yet. Be the first to comment.</p>';
+
+  return;
+ }
+
+ data.forEach(row=>{
+
+  const item=document.createElement("div");
+  item.className="comment";
+
+  const date=new Date(row.created_at).toLocaleString();
+
+  item.innerHTML=
+   `<small>${escapeHTML(row.user_id.slice(0,8))} • ${escapeHTML(date)}</small>${escapeHTML(row.comment)}`;
+
+  target.appendChild(item);
+
  });
 
 }
 
+/* Events */
+$("episodeLikeButton").addEventListener("click",toggleLike);
 
-/* ==================================
-   SEARCH AND SEASON FILTER
-================================== */
+document.querySelectorAll("#episodeStars button").forEach(button=>{
 
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("season").addEventListener("change",render);
+ button.addEventListener("click",()=>{
+  rateEpisode(Number(button.dataset.rating));
+ });
 
-render();
+});
 
+$("episodeGrid").addEventListener("click",event=>{
+
+ const button=event.target.closest("[data-play]");
+
+ if(!button)return;
+
+ const ep=episodes.find(item=>item.id===button.dataset.play);
+
+ if(ep)playEpisode(ep);
+
+});
+
+$("episodeSearch").addEventListener("input",renderEpisodes);
+$("seasonFilter").addEventListener("change",renderEpisodes);
+$("episodeSort").addEventListener("change",renderEpisodes);
+
+$("commentForm").addEventListener("submit",async event=>{
+
+ event.preventDefault();
+
+ if(!currentEpisode){
+  alert("Select an episode first.");
+  return;
+ }
+
+ if(!currentUser){
+  alert("Please sign in before commenting.");
+  return;
+ }
+
+ const comment=$("commentInput").value.trim();
+
+ if(!comment)return;
+
+ const button=$("commentSubmit");
+ button.disabled=true;
+
+ try{
+
+  const {error}=await supabaseClient
+   .from("episode_comments")
+   .insert({
+    episode_id:currentEpisode.id,
+    user_id:currentUser.id,
+    comment:comment
+   });
+
+  if(error)throw error;
+
+  $("commentInput").value="";
+
+  await loadComments();
+  await refreshStats();
+
+ }catch(error){
+
+  alert("Comment error: "+error.message);
+
+ }finally{
+
+  button.disabled=false;
+
+ }
+
+});
+
+/* Refresh public counts every 15 seconds */
+function startRefresh(){
+
+ if(socialRefreshTimer)clearInterval(socialRefreshTimer);
+
+ socialRefreshTimer=setInterval(async()=>{
+
+  try{
+
+   await refreshStats();
+
+   if(currentEpisode){
+    await loadComments();
+   }
+
+  }catch(error){
+
+   console.warn("Refresh error:",error.message);
+
+  }
+
+ },15000);
+
+}
+
+/* Refresh user login state */
+if(typeof supabaseClient!=="undefined"){
+
+ supabaseClient.auth.onAuthStateChange(async()=>{
+
+  try{
+
+   await loadMyActions();
+   updatePlayerStats();
+
+  }catch(error){
+
+   console.error("Session update:",error.message);
+
+  }
+
+ });
+
+}
+
+/* Cleanup */
+window.addEventListener("beforeunload",()=>{
+
+ if(presenceChannel){
+  presenceChannel.untrack();
+ }
+
+ if(socialRefreshTimer){
+  clearInterval(socialRefreshTimer);
+ }
+
+});
+
+/* START */
+async function start(){
+
+ try{
+
+  await loadAnime();
+
+ }catch(error){
+
+  console.error(error);
+
+  showPageError(error.message || "Could not load BLACK TORCH.");
+
+ }
+
+}
+
+start();
 </script>
 
 </body>
